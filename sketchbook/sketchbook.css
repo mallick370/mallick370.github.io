@@ -178,7 +178,8 @@ body.cnv .tb-zoom { opacity: 1; }
 .pg-toc i { flex: 1; border-bottom: .06em dotted #8b857c; transform: translateY(-.2em); }
 .pg-toc b { font-weight: 600; }
 .pg-doodle { margin-top: auto; width: 11em; height: auto; fill: none; stroke: #6b665e; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: .75; }
-.pg-sig { margin: .2em 0 0; align-self: flex-end; font-size: 1.4em; color: #1d2a6b; }
+.pg-sig { margin: .2em 0 0; align-self: stretch; display: flex; justify-content: space-between; align-items: baseline; font-size: 1.4em; color: #1d2a6b; }
+.pg-sig span { font-size: .62em; color: #6b655d; transform: rotate(-2deg); }
 
 /* ---------- canvas ---------- */
 .cv {
@@ -241,6 +242,7 @@ body.cnv .cv { visibility: visible; }
 .sticky.g { --c: #c9efb7; }
 .sticky.b { --c: #c4e2ff; }
 .sticky.cover-note p { font-size: 27px; line-height: .95; }
+.sticky.cover-note small { font-size: 19px; color: #5b5244; }
 .sticky.big { width: 720px; height: 720px; padding: 56px 56px 48px; }
 .sticky.big .n { font: 700 230px/.9 var(--hand); letter-spacing: -.01em; margin: -10px 0 22px; }
 .sticky.big p:not(.n) { font-size: 62px; line-height: 1; }
@@ -269,7 +271,8 @@ body.cnv .cv { visibility: visible; }
 .hi-k { margin: 0; font: 400 30px/1 var(--mono); color: var(--muted); }
 .hi-say { margin: 40px 0 0; font: 500 190px/.95 var(--font); letter-spacing: -.045em; text-decoration: none; color: var(--ink); }
 .hi-say:hover { color: var(--me); }
-.hi-links { margin-top: 56px; display: flex; flex-wrap: wrap; gap: 20px; }
+.hi-sub { margin: 18px 0 0; font-size: 58px; line-height: 1; color: #3b3732; }
+.hi-links { margin-top: 44px; display: flex; flex-wrap: wrap; gap: 20px; }
 .hi-btn { font: 500 38px/1 var(--font); text-decoration: none; padding: 26px 34px; border-radius: 16px; background: var(--ink); color: #fff; }
 .hi-btn.ghost { background: #f1eee8; color: var(--ink); }
 .hi-btn:hover { background: var(--me); color: #fff; }
@@ -299,6 +302,8 @@ body.cnv .cv { visibility: visible; }
 }
 .cur .chat.show { opacity: 1; transform: none; }
 .cur.flip .chat { left: auto; right: 2px; border-radius: 14px 3px 14px 14px; transform-origin: 100% 0; }
+.cur.up .chat { top: auto; bottom: 26px; border-radius: 14px 14px 14px 3px; transform-origin: 0 100%; }
+.cur.up.flip .chat { border-radius: 14px 14px 3px 14px; transform-origin: 100% 100%; }
 @media (max-width: 640px) { .cur .chat { max-width: 210px; } }
 
 /* following ring, as when you follow someone in a shared file */
