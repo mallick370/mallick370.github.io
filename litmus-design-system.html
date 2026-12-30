@@ -1,157 +1,70 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Litmus Design System · Case study · Mayukh Mallick</title>
+<meta name="description" content="Building a resilient design system for LitmusChaos at ChaosNative, acquired by Harness. A case study by Mayukh Mallick.">
+<meta name="theme-color" content="#1d1c1b">
+<meta property="og:title" content="Litmus Design System · Mayukh Mallick">
+<meta property="og:description" content="Building a resilient design system for LitmusChaos at ChaosNative, acquired by Harness. A case study by Mayukh Mallick.">
+<meta property="og:image" content="https://mallick370.github.io/assets/work/fV4goKh9ADugt5x0AKAUuxVpZ3U.png">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
-<link rel="icon" type="image/png" sizes="192x192" href="assets/icons/favicon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/favicon-180.png">
-<title>Litmus Design System · Case Study</title>
-<meta name="description" content="Building a resilient design system for LitmusChaos at ChaosNative, 2021. A case study by Mayukh Mallick." />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="chrome.css?v=20261019s" />
-<link rel="stylesheet" href="crt.css?v=20261019s" />
-<link rel="stylesheet" href="case.css?v=20261019s" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..600&family=Fragment+Mono&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/work/fV4goKh9ADugt5x0AKAUuxVpZ3U.png" fetchpriority="high">
+<link rel="stylesheet" href="chrome.css?v=20261230e">
+<link rel="stylesheet" href="study.css?v=20261230e">
 </head>
-<body class="on-dark">
+<body class="cs">
+<div class="cs-wrap">
 
-<div class="crumb"><a href="index.html">Mayukh Mallick</a><span class="sep">/</span><a href="index.html#litmus-design-system">Works</a><span class="sep">/</span><span class="here">Litmus Design System</span></div>
-<div class="tools" id="chrome-controls">
-  <a class="tool" href="https://www.linkedin.com/in/mayukh-mallick-a7460916b/" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn">
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM10 9h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.3c0-1.3 0-2.9-1.8-2.9s-2.1 1.4-2.1 2.8V21h-4z"/></svg>
-  </a>
-  <a class="tool" href="mailto:mallick370@gmail.com" title="Email" aria-label="Email">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
-  </a>
-  <a class="tool" href="https://drive.google.com/file/d/1-JZFGbHOA5dz-EjMepoAYr3hyfAK_iZG/view?usp=sharing" target="_blank" rel="noopener" title="Resume" aria-label="Resume">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M9.5 13h5M9.5 16.5h5"/></svg>
-  </a>
-  <span class="gap"></span>
+<aside class="cs-side">
+  <div class="cs-bar">
+    <a class="cs-wm" href="index.html">Mayukh Mallick</a>
+    <p class="mono cs-crumb"><a href="index.html#work">Work</a> / Litmus Design System</p>
+    <button class="cs-btn" id="contactBtn" type="button">Get in touch</button>
+  </div>
+  <div class="cs-ttl">
+    <h1>Litmus Design System<span>One language for every screen</span></h1>
+    <p class="mono">ChaosNative · 2021 – 2022</p>
+  </div>
+  <nav class="cs-toc" aria-label="Sections"><a href="#overview">Overview</a><a href="#problem">Problem</a><a href="#why">Why a system</a><a href="#start">Getting started</a><a href="#foundation">Step 1: Foundation</a><a href="#components">Step 2: Components</a><a href="#library">Step 3: Library</a><a href="#lessons">Lessons learned</a></nav>
+  <p class="mono cs-back"><a href="index.html#litmus-design-system">← All work</a></p>
+</aside>
+
+<main class="cs-main">
+<figure class="f hero"><div class="m"><img src="assets/work/fV4goKh9ADugt5x0AKAUuxVpZ3U.png" alt="LitmusChaos design system cover" fetchpriority="high" decoding="async"></div></figure>
+<section class="s" id="overview"><div class="row"><h2 class="t">Building a resilient design system</h2><div class="body"><p class="lede">Behind the scenes of the LitmusChaos design system: how two engineers and I turned a scatter of one-off screens into a shared language, a colour system, a component library and a theme that re-skins the product in a snap.</p><dl class="facts"><dt>My role</dt><dd>Researching existing design systems and laying the foundation for ours</dd><dt>The team</dt><dd>1 designer and 2 engineers</dd><dt>Timeline</dt><dd>May 2021 – Feb 2022</dd><dt>Company</dt><dd>ChaosNative, acquired by Harness</dd><dt>Preview</dt><dd><a href="https://www.figma.com/community/file/975850110250041216" target="_blank" rel="noopener">Open the file in Figma Community ↗</a></dd></dl></div></div></section>
+<section class="s" id="problem"><div class="row"><p class="mono lab">Problem</p><div class="body"><h2 class="t">A unified system builds better and faster.</h2><p class="lede">In software development and design we often have to ship one-off solutions. Sometimes we’re working against the clock; sometimes we simply haven’t agreed on a way forward yet.</p><p>Those one-offs aren’t inherently bad, but when they aren’t built on a solid foundation we eventually end up paying back accumulated technical and design debt.</p><p>Visual language is like any other language. Misunderstandings arise when it isn’t shared and understood by everyone using it, and as a product or team grows, those gaps compound.</p><p>Design has always been largely about systems, and about creating products in a scalable, repeatable way. A unified design system is essential for building better, because a consistent experience is more easily understood by users, and faster, because it gives everyone a common language to work with.</p></div></div></section>
+<section class="s" id="why"><div class="row"><p class="mono lab">Why a system</p><div class="body"><h2 class="t">Why we need a design system</h2><p class="lede">The company had grown a lot over the years, and we clearly needed more efficient ways to guide and use our collective effort. These challenges showed up inside the organisation, but they are symptoms of wider software-industry problems.</p><div class="duo"><div><h3>Multiple designers and stakeholders</h3><p>Software is built by teams, sometimes very large ones. The challenge of creating coherent experiences grows dramatically as more people are involved. And over time, no matter how consistent or small a team is, different people contribute new solutions and styles, and the experience drifts apart.</p></div><div><h3>Software as a continuum</h3><p>Unlike physical products, software doesn’t wear out and get replaced. Code and designs made years ago still exist in many places, long after the company and its product have moved on. That demands constant maintenance and updating.</p></div></div></div></div></section>
+<section class="s" id="start"><div class="row"><p class="mono lab">Getting started</p><div class="body"><h2 class="t">Two weeks, every screen</h2><p class="lede">To work through these challenges and keep decisions fast, I teamed up with two talented front-end developers who explained the programming and technology constraints: how JavaScript objects and variables work, and how React theming does.</p><p>We cleared our calendars and for around two weeks went through every design of every product, noting the common elements and colour schemes, and then planned the system.</p></div></div></section>
+<section class="s" id="foundation"><div class="row"><p class="mono lab">Step 1: Foundation</p><div class="body"><h2 class="t">Laying the foundation</h2><p>Looking across the products, the same things kept appearing: buttons, input fields and so on, differing only in colour, iconography and small details. So we needed common ground for all of them, and created a colour system, shadows and iconography.</p></div></div><figure class="f"><div class="m"><img src="assets/work/EbQnMl1hU38bJR0YaWKt1hLXsA.png" alt="Colour palette, shadows and icon foundations" loading="lazy" decoding="async"></div><figcaption class="mono">Colours, shadows and icons</figcaption></figure></section>
+<section class="s" id="components"><div class="row"><p class="mono lab">Step 2: Components</p><div class="body"><h2 class="t">Creating the components</h2><p>There can be many components, and we couldn’t tell how each team had built theirs: one product had a <strong>container</strong> component where another used a <strong>grid</strong>. The developers suggested standardising on a common JavaScript library, and we chose <strong>Material Design</strong>. Reading through its component guide made it easy to know which components we definitely needed, assign their properties and create variants.</p></div></div><figure class="f"><div class="m"><img src="assets/work/3bQ8uD9T7zEdpZgSrlfvugt4ug.png" alt="Component sheet: buttons, inputs, tables" loading="lazy" decoding="async"></div><figcaption class="mono">Components and variants</figcaption></figure></section>
+<section class="s" id="library"><div class="row"><p class="mono lab">Step 3: Library</p><div class="body"><h2 class="t">Compiling the library</h2><p>As we created components we collected them in a master file, the library, which we referred to throughout the design process. Within a week or two we saw huge leaps in productivity when iterating on designs.</p><p>It became easy to re-skin the product to a partner company’s colour guide, like Accenture’s <strong>asure</strong> or Nagarro’s <strong>nsure</strong>. Re-colouring every element used to take weeks; now it takes a snap of the fingers, Thanos-style. The library also guides the design of upcoming products.</p></div></div><figure class="f"><div class="m"><img src="assets/work/ZRXB1Z1BoVmjm98qpnJT2pjKBg.png" alt="The compiled component library" loading="lazy" decoding="async"></div><figcaption class="mono">The library</figcaption></figure></section>
+<section class="s" id="lessons"><div class="row"><p class="mono lab">Lessons learned</p><div class="body"><h2 class="t">Worth the investment</h2><p class="lede">We knew this was a challenging project. It meant redesigning and rebuilding the majority of the views in our software, and like any project there are things we’d do differently.</p><p>It was a monumental task that needed effort from many product teams, but creating our design language system was worth the investment and a huge leap forward. Because the design language and code are shared, we can now build and release features on all platforms at roughly the same time.</p><p>Development is faster, since product engineers focus on feature logic rather than view code, and engineers and designers now share a common language. With these systems in place we can focus on the actual user experiences and concepts we want to create next.</p></div></div></section>
+
+<section class="next" aria-labelledby="next-h">
+  <p class="mono" id="next-h">Next up</p>
+  <div class="body" style="max-width:none">
+    <a class="nx" href="backstage-catalog.html"><b>Backstage Catalog<span>A catalog teams shape themselves</span></b><div class="m"><img src="assets/work/Hr4E5qZ7QXL4Xa25uwFbxmsG1vA.png" alt="" loading="lazy" decoding="async"></div></a>
+  </div>
+</section>
+<div class="cs-end">
+  <p class="mono">© 2026 Mayukh Mallick · Bengaluru, India</p>
+  <div class="links" style="display:flex;gap:8px;flex-wrap:wrap">
+    <a class="pill" href="index.html#work">All work</a>
+    <a class="pill" href="about.html">About</a>
+    <a class="pill" href="https://drive.google.com/file/d/1-JZFGbHOA5dz-EjMepoAYr3hyfAK_iZG/view?usp=sharing" target="_blank" rel="noopener">Resume</a>
+  </div>
 </div>
-<div class="chip" id="chip" aria-hidden="true"><i></i><span>Introduction</span></div>
-
-<main id="page">
-  <article>
-
-    <header class="hero wrap" data-chip="Introduction">
-      <div class="kicker r">LitmusChaos design system · ChaosNative, acquired by Harness · 2021</div>
-      <h1 class="display r title" style="--d:.05s">Building a resilient design system</h1>
-      <div class="grid">
-        <p class="lede r" style="--d:.15s">Behind the scenes of the LitmusChaos design system: how two engineers and I turned a scatter of one-off screens into a shared language, a colour system, a component library and a theme that re-skins the product in a snap.</p>
-        <dl class="meta r" style="--d:.25s">
-          <dt>My role</dt><dd>Researching existing design systems and laying the foundation for ours</dd>
-          <dt>The team</dt><dd>1 designer and 2 engineers</dd>
-          <dt>Timeline</dt><dd>May 2021 – Feb 2022</dd>
-          <dt>Preview</dt><dd><a href="https://www.figma.com/community/file/975850110250041216" target="_blank" rel="noopener">Open the file in Figma Community ↗</a></dd>
-        </dl>
-      </div>
-      <figure class="shot hero-shot glow tilt r light contain" style="--d:.3s">
-        <img src="assets/work/fV4goKh9ADugt5x0AKAUuxVpZ3U.png" alt="LitmusChaos design system cover" />
-      </figure>
-    </header>
-
-    <section class="band wrap" data-chip="The problem">
-      <p class="no r no">00</p>
-      <h2 class="display r title">The problem</h2>
-      <p class="lede wide r" style="--d:.1s">In software development and design we often have to ship one-off solutions. Sometimes we're working against the clock; sometimes we simply haven't agreed on a way forward yet.</p>
-      <p class="r">Those one-offs aren't inherently bad, but when they aren't built on a solid foundation we eventually end up paying back accumulated technical and design debt.</p>
-      <p class="r">Visual language is like any other language. Misunderstandings arise when it isn't shared and understood by everyone using it, and as a product or team grows, those gaps compound.</p>
-      <p class="quote display r" style="--d:.2s">A unified system builds better and faster.</p>
-      <p class="r">Design has always been largely about systems, and about creating products in a scalable, repeatable way. A unified design system is essential for building better, because a consistent experience is more easily understood by users, and faster, because it gives everyone a common language to work with.</p>
-    </section>
-
-    <section class="band wrap" data-chip="Why a system">
-      <p class="no r no">01</p>
-      <h2 class="display r title">Why we need a design system</h2>
-      <p class="lede wide r" style="--d:.1s">The company had grown a lot over the years, and we clearly needed more efficient ways to guide and use our collective effort. These challenges showed up inside the organisation, but they are symptoms of wider software-industry problems.</p>
-      <div class="cols">
-        <div class="r" style="--d:.1s"><h3>Multiple designers and stakeholders</h3><p>Software is built by teams, sometimes very large ones. The challenge of creating coherent experiences grows dramatically as more people are involved. And over time, no matter how consistent or small a team is, different people contribute new solutions and styles, and the experience drifts apart.</p></div>
-        <div class="r" style="--d:.2s"><h3>Software as a continuum</h3><p>Unlike physical products, software doesn't wear out and get replaced. Code and designs made years ago still exist in many places, long after the company and its product have moved on. That demands constant maintenance and updating.</p></div>
-      </div>
-    </section>
-
-    <section class="band wrap" data-chip="Getting started">
-      <p class="no r no">02</p>
-      <h2 class="display r title">Getting started</h2>
-      <p class="lede wide r" style="--d:.1s">To work through these challenges and keep decisions fast, I teamed up with two talented front-end developers who explained the programming and technology constraints: how JavaScript objects and variables work, and how React theming does.</p>
-      <p class="r">We cleared our calendars and for around two weeks went through every design of every product, noting the common elements and colour schemes, and then planned the system.</p>
-
-      <div class="feature">
-        <div class="tag r">Step 1</div>
-        <h3 class="r">Laying the foundation</h3>
-        <p class="r">Looking across the products, the same things kept appearing: buttons, input fields and so on, differing only in colour, iconography and small details. So we needed common ground for all of them, and created a colour system, shadows and iconography.</p>
-        <figure class="shot light tilt r">
-          <img src="assets/work/EbQnMl1hU38bJR0YaWKt1hLXsA.png" alt="Colour palette, shadows and icon foundations" />
-          <figcaption class="cap">Colours, shadows and icons</figcaption>
-        </figure>
-      </div>
-
-      <div class="feature">
-        <div class="tag r">Step 2</div>
-        <h3 class="r">Creating the components</h3>
-        <p class="r">There can be many components, and we couldn't tell how each team had built theirs: one product had a <strong>container</strong> component where another used a <strong>grid</strong>. The developers suggested standardising on a common JavaScript library, and we chose <strong>Material Design</strong>. Reading through its component guide made it easy to know which components we definitely needed, assign their properties and create variants.</p>
-        <figure class="shot light tilt r">
-          <img src="assets/work/3bQ8uD9T7zEdpZgSrlfvugt4ug.png" alt="Component sheet: buttons, inputs, tables" />
-          <figcaption class="cap">Components and variants</figcaption>
-        </figure>
-      </div>
-
-      <div class="feature">
-        <div class="tag r">Step 3</div>
-        <h3 class="r">Compiling the library</h3>
-        <p class="r">As we created components we collected them in a master file, the library, which we referred to throughout the design process. Within a week or two we saw huge leaps in productivity when iterating on designs.</p>
-        <p class="r">It became easy to re-skin the product to a partner company's colour guide, like Accenture's <strong>asure</strong> or Nagarro's <strong>nsure</strong>. Re-colouring every element used to take weeks; now it takes a snap of the fingers, Thanos-style. The library also guides the design of upcoming products.</p>
-        <figure class="shot light tilt r">
-          <img src="assets/work/ZRXB1Z1BoVmjm98qpnJT2pjKBg.png" alt="The compiled component library" />
-          <figcaption class="cap">The library</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="band wrap" data-chip="Lessons learned">
-      <p class="no r no">03</p>
-      <h2 class="display r title">Lessons learned</h2>
-      <p class="lede wide r" style="--d:.1s">We knew this was a challenging project. It meant redesigning and rebuilding the majority of the views in our software, and like any project there are things we'd do differently.</p>
-      <p class="r">It was a monumental task that needed effort from many product teams, but creating our design language system was worth the investment and a huge leap forward. Because the design language and code are shared, we can now build and release features on all platforms at roughly the same time.</p>
-      <p class="r">Development is faster, since product engineers focus on feature logic rather than view code, and engineers and designers now share a common language. With these systems in place we can focus on the actual user experiences and concepts we want to create next.</p>
-    </section>
-
-    <section class="outro" data-chip="Next">
-      <div class="wrap">
-        <div class="next r">Next case study</div>
-        <a class="next-link r" href="backstage-catalog.html" style="--d:.1s"><b class="display">Backstage Catalog →</b></a>
-      </div>
-    </section>
-    <div class="foot wrap">© 2026 Mayukh Mallick</div>
-
-  </article>
 </main>
 
-<nav class="bar" aria-label="Pages">
-  <a href="index.html#litmus-design-system" class="on" aria-current="page">Works</a>
-  <a href="about.html">About</a>
-  <button id="contactBtn" type="button">Contact</button>
-  <span class="divider"></span>
-  <button id="helpBtn" type="button" aria-label="Help">?</button>
-</nav>
-<div class="help" id="help" role="status">Scroll to read · the panels tilt as they pass · <kbd>Works</kbd> takes you back to the billboard</div>
-
-<script src="case.js?v=20261019s"></script>
-<script src="chrome.js?v=20261019s"></script>
-<script type="importmap">
-{
-  "imports": {
-    "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
-    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
-  }
-}
-</script>
-<script type="module">
-  import { initCRT } from './crt.js?v=20261019s';
-  initCRT({ target: '#page', mount: '#chrome-controls' });
-</script>
+</div>
+<script src="chrome.js?v=20261230e"></script>
+<script src="study.js?v=20261230e"></script>
 </body>
 </html>

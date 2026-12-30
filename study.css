@@ -1,0 +1,163 @@
+/* ---------- case studies ----------
+   After Koto's project pages: a still column on the left holds the title and the section index,
+   the work runs down the right. Every section opens on a rule with its label on the left
+   and its headline and words on the right, then the pictures. Same type as the home page. */
+
+:root {
+  --bg: #1d1c1b;
+  --panel: #2a2725;
+  --paper: #efedea;
+  --ink: #fff;
+  --ink-2: rgba(255, 255, 255, .74);
+  --ink-3: rgba(255, 255, 255, .54);
+  --line: rgba(255, 255, 255, .14);
+  --side: 336px;
+  --pad: 16px;
+  --font: "Host Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --mono: "Fragment Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: var(--pad); }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body.cs {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 400 16px/1.5 var(--font); font-synthesis-weight: none;
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 4px; }
+.mono { margin: 0; font: 400 13px/1.4 var(--mono); letter-spacing: -.01em; color: var(--ink-3); }
+
+/* ---------- the frame: still column + the work ---------- */
+.cs-wrap { display: grid; grid-template-columns: var(--side) minmax(0, 1fr); gap: var(--pad); padding: var(--pad); }
+.cs-side {
+  position: sticky; top: var(--pad); height: calc(100svh - 2 * var(--pad));
+  display: flex; flex-direction: column; gap: 56px; overflow-y: auto; scrollbar-width: none;
+}
+.cs-side::-webkit-scrollbar { display: none; }
+
+.cs-bar { display: flex; align-items: center; gap: 12px; height: 48px; padding: 0 6px 0 14px; border-radius: 6px; background: var(--panel); flex: none; }
+.cs-wm { font-weight: 500; font-size: 15px; letter-spacing: -.015em; text-decoration: none; white-space: nowrap; }
+.cs-crumb { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cs-crumb a { color: var(--ink-2); text-decoration: none; }
+.cs-crumb a:hover { color: var(--ink); }
+.cs-btn {
+  appearance: none; flex: none; border: 0; border-radius: 5px; background: #fff; color: #161514; cursor: pointer;
+  font: 500 13px/1 var(--font); letter-spacing: -.01em; padding: 10px 11px; transition: transform .1s ease-out;
+}
+.cs-btn:active { transform: scale(.97); }
+
+.cs-ttl { padding: 0 12px; }
+.cs-ttl h1 { margin: 0; font-weight: 500; font-size: 28px; line-height: 1.1; letter-spacing: -.035em; }
+.cs-ttl h1 span { display: block; color: var(--ink-3); }
+.cs-ttl .mono { margin-top: 14px; }
+
+.cs-toc { display: grid; padding: 0 12px; }
+.cs-toc a {
+  position: relative; display: block; padding: 6px 0; color: var(--ink-3); text-decoration: none;
+  font-size: 15px; line-height: 1.35; letter-spacing: -.01em; transition: color .2s ease;
+}
+.cs-toc a:hover, .cs-toc a.on { color: var(--ink); }
+.cs-toc a::before {
+  content: ""; position: absolute; left: -11px; top: 50%; width: 4px; height: 4px; margin-top: -2px;
+  border-radius: 50%; background: #fff; opacity: 0; transition: opacity .2s ease;
+}
+.cs-toc a.on::before { opacity: 1; }
+.cs-back { margin-top: auto; padding: 0 12px 4px; }
+.cs-back a { text-decoration: none; }
+.cs-back a:hover { color: var(--ink); }
+
+/* ---------- pictures ---------- */
+.cs-main { min-width: 0; }
+.f { margin: 0 0 12px; }
+.m { position: relative; overflow: hidden; border-radius: 6px; background: var(--panel); }
+.m img { width: 100%; height: auto; }
+.m.pad { --p: clamp(16px, 4vw, 56px); background: var(--paper); padding: var(--p); display: grid; place-items: center; }
+.m.pad img { width: auto; max-height: min(72svh, 760px); object-fit: contain; }
+.m.pad.sm img { max-height: 260px; }
+.m.pad.strip { --p: clamp(14px, 2.4vw, 32px); }
+.m.pad.strip img { width: 100%; max-height: none; }
+.f figcaption { padding: 10px 2px 0; }
+.g2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 12px; }
+.g2 > .f { margin: 0; display: flex; flex-direction: column; }
+.g2 > .f > .m { flex: 1; }
+.g2 .m.pad { height: auto; aspect-ratio: 4 / 3; }
+.g2 .m.pad img { position: absolute; inset: var(--p); width: calc(100% - 2 * var(--p)); height: calc(100% - 2 * var(--p)); max-height: none; }
+
+/* ---------- a section: rule, label, headline and words ---------- */
+.s { scroll-margin-top: var(--pad); }
+.row {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px;
+  margin-top: 64px; padding: 22px 24px 72px; border-top: 1px solid var(--line);
+}
+.hero + .s .row { margin-top: 12px; }
+.row.more { margin-top: 0; padding-top: 22px; }
+.t { margin: 0 0 18px; font-weight: 500; font-size: 26px; line-height: 1.15; letter-spacing: -.03em; text-wrap: balance; }
+.row > .t { max-width: 15em; }
+.body { max-width: 520px; }
+.body > :last-child { margin-bottom: 0; }
+.body p { margin: 0 0 14px; color: var(--ink-2); text-wrap: pretty; }
+.body .lede { color: var(--ink); font-size: 19px; line-height: 1.42; letter-spacing: -.012em; }
+.body strong { color: var(--ink); font-weight: 500; }
+.body h3 { margin: 32px 0 8px; font-size: 18px; font-weight: 500; line-height: 1.3; letter-spacing: -.015em; }
+.body h3:first-child { margin-top: 0; }
+.body ol { margin: 0 0 14px; padding-left: 1.3em; color: var(--ink-2); }
+.body li { margin-bottom: 6px; padding-left: .2em; }
+.body li::marker { font: 400 13px var(--mono); color: var(--ink-3); }
+.body a { text-underline-offset: .18em; }
+
+.facts { display: grid; grid-template-columns: auto 1fr; gap: 12px 24px; margin: 28px 0 0; padding-top: 20px; border-top: 1px solid var(--line); }
+.facts dt { font: 400 13px/1.5 var(--mono); color: var(--ink-3); }
+.facts dd { margin: 0; font-size: 15px; line-height: 1.45; color: var(--ink-2); }
+
+.duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin: 24px 0 14px; }
+.duo h3 { margin: 0 0 6px; }
+.duo p { margin: 0; font-size: 15px; }
+
+.say { margin: 24px 0; font-size: 24px; line-height: 1.25; letter-spacing: -.025em; font-weight: 500; text-wrap: balance; }
+.stat { margin: 0 0 28px; }
+.stat b { display: block; font-weight: 500; font-size: clamp(72px, 8vw, 128px); line-height: .88; letter-spacing: -.06em; font-variant-numeric: tabular-nums; }
+.stat span { display: block; margin-top: 12px; color: var(--ink-2); }
+.tq { margin: 32px 0 0; padding-top: 20px; border-top: 1px solid var(--line); }
+.tq p { margin: 0 0 14px; color: var(--ink); font-size: 20px; line-height: 1.35; letter-spacing: -.015em; font-weight: 500; }
+
+/* ---------- next up ---------- */
+.next { margin-top: 96px; border-top: 1px solid var(--line); padding: 22px 24px 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.next .nx { display: grid; align-content: start; gap: 14px; text-decoration: none; }
+.next .nx b { font-weight: 500; font-size: clamp(36px, 4.6vw, 72px); line-height: .96; letter-spacing: -.05em; }
+.next .nx b span { display: block; color: var(--ink-3); }
+.next .nx .m { margin-top: 10px; aspect-ratio: 16 / 9; }
+.next .nx .m img { position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: 50% 0; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.next .nx:hover .m img { transform: scale(1.025); }
+.next .nx:hover b { text-decoration: underline; text-decoration-thickness: .04em; text-underline-offset: .1em; }
+.next .links { display: flex; flex-wrap: wrap; gap: 8px; align-content: start; }
+.pill { display: inline-flex; align-items: center; height: 40px; padding: 0 14px; border-radius: 6px; background: var(--panel); text-decoration: none; font-size: 15px; font-weight: 500; letter-spacing: -.01em; }
+.pill:hover { background: #34302d; }
+.cs-end { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 96px; padding: 16px 24px 8px; border-top: 1px solid var(--line); }
+
+/* ---------- narrower screens: the still column becomes the top of the page ---------- */
+@media (max-width: 960px) {
+  .cs-wrap { grid-template-columns: minmax(0, 1fr); }
+  .cs-side { position: static; height: auto; gap: 40px; overflow: visible; padding-bottom: 12px; }
+  .cs-toc, .cs-back { display: none; }
+  .cs-ttl h1 { font-size: 32px; }
+}
+@media (max-width: 640px) {
+  .row, .next { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 18px 4px 48px; margin-top: 40px; }
+  .row.more { padding-top: 18px; }
+  .next { gap: 28px; }
+  .g2, .duo { grid-template-columns: minmax(0, 1fr); }
+  .g2 .m.pad { aspect-ratio: 1 / 1; }
+  .t { font-size: 24px; }
+  .cs-crumb { display: none; }
+  .cs-end { padding: 16px 4px 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .next .nx .m img, .cs-toc a, .cs-toc a::before { transition: none; }
+}
+@media (prefers-contrast: more) {
+  :root { --ink-2: rgba(255, 255, 255, .88); --ink-3: rgba(255, 255, 255, .78); --line: rgba(255, 255, 255, .4); }
+}

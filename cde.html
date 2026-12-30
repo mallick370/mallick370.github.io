@@ -1,211 +1,72 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cloud Dev Environments · Case study · Mayukh Mallick</title>
+<meta name="description" content="Building the next-generation tool for coding in the cloud: product design for Harness Cloud Development Environments. A case study by Mayukh Mallick.">
+<meta name="theme-color" content="#1d1c1b">
+<meta property="og:title" content="Cloud Dev Environments · Mayukh Mallick">
+<meta property="og:description" content="Building the next-generation tool for coding in the cloud: product design for Harness Cloud Development Environments. A case study by Mayukh Mallick.">
+<meta property="og:image" content="https://mallick370.github.io/assets/work/oONAxX7yo8MstWz8AGh56ikWK8.png">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
-<link rel="icon" type="image/png" sizes="192x192" href="assets/icons/favicon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/favicon-180.png">
-<title>Cloud Development Environments · Case Study</title>
-<meta name="description" content="Building the next-generation tool for coding in the cloud — product design for Harness CDE. A case study by Mayukh Mallick." />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="chrome.css?v=20261019s" />
-<link rel="stylesheet" href="crt.css?v=20261019s" />
-<link rel="stylesheet" href="case.css?v=20261019s" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..600&family=Fragment+Mono&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/work/oONAxX7yo8MstWz8AGh56ikWK8.png" fetchpriority="high">
+<link rel="stylesheet" href="chrome.css?v=20261230e">
+<link rel="stylesheet" href="study.css?v=20261230e">
 </head>
-<body class="on-dark">
+<body class="cs">
+<div class="cs-wrap">
 
-<div class="crumb"><a href="index.html">Mayukh Mallick</a><span class="sep">/</span><a href="index.html#cde">Works</a><span class="sep">/</span><span class="here">Cloud Dev Environments</span></div>
-<div class="tools" id="chrome-controls">
-  <a class="tool" href="https://www.linkedin.com/in/mayukh-mallick-a7460916b/" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn">
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM10 9h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.3c0-1.3 0-2.9-1.8-2.9s-2.1 1.4-2.1 2.8V21h-4z"/></svg>
-  </a>
-  <a class="tool" href="mailto:mallick370@gmail.com" title="Email" aria-label="Email">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
-  </a>
-  <a class="tool" href="https://drive.google.com/file/d/1-JZFGbHOA5dz-EjMepoAYr3hyfAK_iZG/view?usp=sharing" target="_blank" rel="noopener" title="Resume" aria-label="Resume">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M9.5 13h5M9.5 16.5h5"/></svg>
-  </a>
-  <span class="gap"></span>
+<aside class="cs-side">
+  <div class="cs-bar">
+    <a class="cs-wm" href="index.html">Mayukh Mallick</a>
+    <p class="mono cs-crumb"><a href="index.html#work">Work</a> / Cloud Dev Environments</p>
+    <button class="cs-btn" id="contactBtn" type="button">Get in touch</button>
+  </div>
+  <div class="cs-ttl">
+    <h1>Cloud Dev Environments<span>The editor is the loading screen</span></h1>
+    <p class="mono">Harness · 2024 – 2025</p>
+  </div>
+  <nav class="cs-toc" aria-label="Sections"><a href="#overview">Overview</a><a href="#why">Why build it</a><a href="#what">What is a CDE</a><a href="#design">Final design</a><a href="#discover">Process: Discover</a><a href="#define">Process: Define</a><a href="#develop">Process: Develop</a><a href="#deliver">Process: Deliver</a><a href="#waiting">The waiting state</a><a href="#results">Results</a></nav>
+  <p class="mono cs-back"><a href="index.html#cde">← All work</a></p>
+</aside>
+
+<main class="cs-main">
+<figure class="f hero"><div class="m"><img src="assets/work/oONAxX7yo8MstWz8AGh56ikWK8.png" alt="Harness Cloud Development Environments: start coding, no setup required" fetchpriority="high" decoding="async"></div></figure>
+<section class="s" id="overview"><div class="row"><h2 class="t">Building the next-generation tool for coding in the cloud</h2><div class="body"><p class="lede">Early 2024, Harness announced a new product: Cloud Development Environments (CDE). They let developers code instantly from any location, improve collaboration, accelerate onboarding, and strengthen security through centralised control and consistent setups.</p><dl class="facts"><dt>My role</dt><dd>Research, conceptualisation, design and delivery of key feature areas, plus the product’s marketing site</dd><dt>The team</dt><dd>1 designer, 1 product manager and 3 engineers</dd><dt>Timeline</dt><dd>Jan 2024 – Oct 2025</dd></dl></div></div></section>
+<section class="s" id="why"><div class="row"><p class="mono lab">Why build it</p><div class="body"><h2 class="t">Why the business invested in it</h2><p class="lede">Cloud Development Environments set out to solve four things for developers and large companies.</p><div class="duo"><div><h3>Optimise developer experience</h3><p>Empower developers to code, build and test instantly from any location, using their preferred, properly configured tools.</p></div><div><h3>Improve collaboration and productivity</h3><p>Reduce setup time and provide consistent environments so teams get to coding faster, share configurations and collaborate seamlessly.</p></div><div><h3>Accelerate developer onboarding</h3><p>Cut onboarding from weeks to minutes, dramatically reducing ramp-up time for new developers, contractors and remote teams.</p></div><div><h3>Enhance security and governance</h3><p>Centralised control reduces security risk, ensures compliance, protects intellectual property and simplifies administration.</p></div></div></div></div></section>
+<section class="s" id="what"><div class="row"><p class="mono lab">What is a CDE</p><div class="body"><h2 class="t">What is a cloud development environment?</h2><p class="lede">Developers write, run and debug code in the cloud, free from the resource limits of a local laptop.</p></div></div><figure class="f"><div class="m pad"><img src="assets/work/ioLyboSEUa2Qow2ncPu3IPctSQ.png" alt="Diagram of a cloud development environment" loading="lazy" decoding="async"></div></figure></section>
+<section class="s" id="design"><div class="row"><p class="mono lab">Final design</p><div class="body"><h2 class="t">The marquee screens of the product</h2><p>Creating a Gitspace, and the detail page that follows it.</p></div></div><figure class="f"><div class="m"><img src="assets/work/qpC2xf4RxevmN3xYi2svROD2E.png" alt="The Create Gitspace screen" loading="lazy" decoding="async"></div><figcaption class="mono">Create Gitspace screen</figcaption></figure><figure class="f"><div class="m"><img src="assets/work/iIXJLSgpq1GyqfaTicp7SMiwMNE.png" alt="The Gitspace detail page with logs" loading="lazy" decoding="async"></div><figcaption class="mono">Gitspace detail page with logs</figcaption></figure><div class="g2"><figure class="f"><div class="m"><img src="assets/work/Wwo7YuInFo1C14Xs9cn9tFrmgkQ.png" alt="Setting up your own infrastructure to provision Gitspaces" loading="lazy" decoding="async"></div></figure><figure class="f"><div class="m"><img src="assets/work/ntrFVrvrvOFaf07pf37slIobc2c.png" alt="List view of all Gitspaces" loading="lazy" decoding="async"></div></figure></div></section>
+<section class="s" id="discover"><div class="row"><p class="mono lab">Process: Discover</p><div class="body"><h2 class="t">Competitor analysis</h2><p class="lede">We took a double-diamond approach to reach our initial beta offering.</p><p>We did a thorough analysis of GitHub Codespaces, Coder and Gitpod. From a feature standpoint, these were the places we could compete:</p><ol><li>Integrating with all Git tools</li><li>A cost-effective solution, using providers like OVH Cloud instead of expensive AWS or GCP capacity</li><li>Granular role-based access control to prevent code leaking to the wrong people</li></ol></div></div><figure class="f"><div class="m pad"><img src="assets/work/G5LndMtkbX99ikEUxcDxbX7BfoI.png" alt="Double diamond: discover, define, develop, deliver" loading="lazy" decoding="async"></div></figure></section>
+<section class="s" id="define"><div class="row"><p class="mono lab">Process: Define</p><div class="body"><h2 class="t">Target personas and primary flows</h2><div class="duo" style="margin-top:0"><div><h3>Developers</h3><p>The primary users of CDEs. They write, test and debug code without managing the underlying infrastructure, and need seamless integration with version control, CI/CD pipelines and other development tools.</p></div><div><h3>Platform engineers</h3><p>DevOps engineers automate and streamline the processes between development and IT. They use CDEs to configure infrastructure as code, manage deployment pipelines, monitor applications and keep cloud applications running smoothly.</p></div></div><p>Then we created an initial flow diagram.</p></div></div><figure class="f"><div class="m pad"><img src="assets/work/Z8OrlIoOX4yIGYXgUHoRXQYalA.png" alt="Initial user flow diagram for Gitspaces" loading="lazy" decoding="async"></div></figure></section>
+<section class="s" id="develop"><div class="row"><p class="mono lab">Process: Develop</p><div class="body"><h2 class="t">The minimum sellable product</h2><p>In this phase we focused on the features that were absolutely needed, what we call the MSP phase. The goal is to design just enough to showcase the product’s capability to customers and get the conversation going.</p></div></div></section>
+<section class="s" id="deliver"><div class="row"><p class="mono lab">Process: Deliver</p><div class="body"><h2 class="t">Beta at Unscripted</h2><p>After validating the designs with a few existing Harness customers, we handed off for development. By September 2024 we launched the beta offering at the Unscripted conference.</p></div></div></section>
+<section class="s" id="waiting"><div class="row"><p class="mono lab">The waiting state</p><div class="body"><h2 class="t">Competing against a short attention span</h2><p class="lede">Bringing up a cloud editor took around four to five minutes, and we were seeing drop-off.</p><p>One developer said that because the code takes time to load in the cloud, he’d rather open VS Code locally and pull the repository with a single command. We were effectively doing the same thing, but I had designed a rather boring waiting state before the editor came to life.</p><p>The engineers had ideas for optimising the time with network protocol work, and brought it down to about two minutes on average. The waiting state was mine to fix.</p></div></div><div class="g2"><figure class="f"><div class="m"><img src="assets/work/ETEJlgK1BtLj0hCgl3WLlXus8U.png" alt="Create Gitspace form" loading="lazy" decoding="async"></div><figcaption class="mono">Before · The user provides details to create a Gitspace</figcaption></figure><figure class="f"><div class="m"><img src="assets/work/QEX8TpagzeWZZ5ySUBVKs0JkJA.png" alt="The old waiting screen showing logs" loading="lazy" decoding="async"></div><figcaption class="mono">Before · Then waits on a screen of logs before seeing the editor</figcaption></figure></div><div class="g2"><figure class="f"><div class="m"><img src="assets/work/ETEJlgK1BtLj0hCgl3WLlXus8U.png" alt="Create Gitspace form" loading="lazy" decoding="async"></div><figcaption class="mono">After · The user provides details to create a Gitspace</figcaption></figure><figure class="f"><div class="m"><img src="assets/work/QuczIygrU5W1yflKL12ewYKgcnM.png" alt="The new waiting state: the editor opens immediately and the code streams in" loading="lazy" decoding="async"></div><figcaption class="mono">After · And is taken straight to the code editor while the code loads</figcaption></figure></div><div class="row more"><span></span><div class="body"><p>Developers wanted to see the editor open as their waiting state. It gives a sense that things are working and the Gitspace is coming up, like a skeleton UI that signals something is loading correctly.</p><p>This brought drop-off to almost zero. Users still wait for the code to load, but it feels like the familiar wait of a local setup on their own machine.</p><div class="stat" style="margin:28px 0 0"><b>≈0</b><span>drop-off after the editor became the waiting state, down from a wait of 4–5 minutes</span></div></div></div></section>
+<section class="s" id="results"><div class="row"><p class="mono lab">Results</p><div class="body"><h2 class="t">Three design partners at launch</h2><div class="stat"><b>3</b><span>design-partner customers by the September 2024 launch</span></div><p>They saw the potential in the product and are actively collaborating with us, giving valuable feedback that keeps improving its features and usability.</p></div></div></section>
+
+<section class="next" aria-labelledby="next-h">
+  <p class="mono" id="next-h">Next up</p>
+  <div class="body" style="max-width:none">
+    <a class="nx" href="litmus-design-system.html"><b>Litmus Design System<span>One language for every screen</span></b><div class="m"><img src="assets/work/fV4goKh9ADugt5x0AKAUuxVpZ3U.png" alt="" loading="lazy" decoding="async"></div></a>
+  </div>
+</section>
+<div class="cs-end">
+  <p class="mono">© 2026 Mayukh Mallick · Bengaluru, India</p>
+  <div class="links" style="display:flex;gap:8px;flex-wrap:wrap">
+    <a class="pill" href="index.html#work">All work</a>
+    <a class="pill" href="about.html">About</a>
+    <a class="pill" href="https://drive.google.com/file/d/1-JZFGbHOA5dz-EjMepoAYr3hyfAK_iZG/view?usp=sharing" target="_blank" rel="noopener">Resume</a>
+  </div>
 </div>
-<div class="chip" id="chip" aria-hidden="true"><i></i><span>Introduction</span></div>
-
-<main id="page">
-  <article>
-
-    <header class="hero wrap" data-chip="Introduction">
-      <div class="kicker r">Product design for Harness · 2024 – 2025</div>
-      <h1 class="display r title" style="--d:.05s">Building the next-generation tool for coding in the cloud</h1>
-      <div class="grid">
-        <p class="lede r" style="--d:.15s">Early 2024, Harness announced a new product: Cloud Development Environments (CDE). They let developers code instantly from any location, improve collaboration, accelerate onboarding, and strengthen security through centralised control and consistent setups.</p>
-        <dl class="meta r" style="--d:.25s">
-          <dt>My role</dt><dd>Research, conceptualisation, design and delivery of key feature areas, plus the product's marketing site</dd>
-          <dt>The team</dt><dd>1 designer, 1 product manager and 3 engineers</dd>
-          <dt>Timeline</dt><dd>Jan 2024 – Oct 2025</dd>
-        </dl>
-      </div>
-      <figure class="shot hero-shot glow tilt r" style="--d:.3s">
-        <img src="assets/work/oONAxX7yo8MstWz8AGh56ikWK8.png" alt="Harness Cloud Development Environments: start coding, no setup required" />
-      </figure>
-    </header>
-
-    <section class="band wrap" data-chip="Why build it">
-      <p class="no r no">00</p>
-      <h2 class="display r title">Why the business invested in it</h2>
-      <p class="lede wide r" style="--d:.1s">Cloud Development Environments set out to solve four things for developers and large companies.</p>
-      <div class="cols">
-        <div class="r" style="--d:.1s"><h3>Optimise developer experience</h3><p>Empower developers to code, build and test instantly from any location, using their preferred, properly configured tools.</p></div>
-        <div class="r" style="--d:.15s"><h3>Improve collaboration and productivity</h3><p>Reduce setup time and provide consistent environments so teams get to coding faster, share configurations and collaborate seamlessly.</p></div>
-        <div class="r" style="--d:.2s"><h3>Accelerate developer onboarding</h3><p>Cut onboarding from weeks to minutes, dramatically reducing ramp-up time for new developers, contractors and remote teams.</p></div>
-        <div class="r" style="--d:.25s"><h3>Enhance security and governance</h3><p>Centralised control reduces security risk, ensures compliance, protects intellectual property and simplifies administration.</p></div>
-      </div>
-    </section>
-
-    <section class="band wrap" data-chip="What is a CDE">
-      <p class="no r no">01</p>
-      <h2 class="display r title">What is a cloud development environment?</h2>
-      <p class="lede wide r" style="--d:.1s">Developers write, run and debug code in the cloud, free from the resource limits of a local laptop.</p>
-      <figure class="shot light contain tilt r">
-        <img src="assets/work/ioLyboSEUa2Qow2ncPu3IPctSQ.png" alt="Diagram of a cloud development environment" />
-      </figure>
-    </section>
-
-    <section class="band wrap" data-chip="Final design">
-      <p class="no r no">02</p>
-      <h2 class="display r title">The final design</h2>
-      <p class="lede wide r" style="--d:.1s">The marquee screens of the product.</p>
-      <div class="feature" style="margin-top:40px">
-        <div class="tag r">Create a Gitspace</div>
-        <figure class="shot glow tilt r">
-          <img src="assets/work/qpC2xf4RxevmN3xYi2svROD2E.png" alt="The Create Gitspace screen" />
-          <figcaption class="cap">Create Gitspace screen</figcaption>
-        </figure>
-      </div>
-      <div class="feature">
-        <div class="tag r">Gitspace detail</div>
-        <figure class="shot glow tilt r">
-          <img src="assets/work/iIXJLSgpq1GyqfaTicp7SMiwMNE.png" alt="The Gitspace detail page with logs" />
-          <figcaption class="cap">Gitspace detail page with logs</figcaption>
-        </figure>
-      </div>
-      <div class="split" style="margin-top:48px">
-        <figure class="shot tilt r"><img src="assets/work/Wwo7YuInFo1C14Xs9cn9tFrmgkQ.png" alt="Gitspace screen" /></figure>
-        <figure class="shot tilt r" style="--d:.1s"><img src="assets/work/ntrFVrvrvOFaf07pf37slIobc2c.png" alt="Gitspace screen" /></figure>
-      </div>
-    </section>
-
-    <section class="band wrap" data-chip="Process">
-      <p class="no r no">03</p>
-      <h2 class="display r title">Process</h2>
-      <p class="lede wide r" style="--d:.1s">We took a double-diamond approach to reach our initial beta offering.</p>
-      <figure class="shot light contain tilt r">
-        <img src="assets/work/G5LndMtkbX99ikEUxcDxbX7BfoI.png" alt="Double diamond: discover, define, develop, deliver" />
-      </figure>
-
-      <div class="feature">
-        <div class="tag r">Discover</div>
-        <h3 class="r">Competitor analysis</h3>
-        <p class="r">We did a thorough analysis of GitHub Codespaces, Coder and Gitpod. From a feature standpoint, these were the places we could compete:</p>
-        <ol class="list r">
-          <li>Integrating with all Git tools</li>
-          <li>A cost-effective solution, using providers like OVH Cloud instead of expensive AWS or GCP capacity</li>
-          <li>Granular role-based access control to prevent code leaking to the wrong people</li>
-        </ol>
-      </div>
-
-      <div class="feature">
-        <div class="tag r">Define</div>
-        <h3 class="r">Target personas and primary flows</h3>
-        <div class="cols" style="margin-top:20px">
-          <div class="r"><h3 style="font-size:24px">Developers</h3><p>The primary users of CDEs. They write, test and debug code without managing the underlying infrastructure, and need seamless integration with version control, CI/CD pipelines and other development tools.</p></div>
-          <div class="r" style="--d:.1s"><h3 style="font-size:24px">Platform engineers</h3><p>DevOps engineers automate and streamline the processes between development and IT. They use CDEs to configure infrastructure as code, manage deployment pipelines, monitor applications and keep cloud applications running smoothly.</p></div>
-        </div>
-        <p class="r" style="margin-top:28px">Then we created an initial flow diagram.</p>
-        <figure class="shot light contain tilt r">
-          <img src="assets/work/Z8OrlIoOX4yIGYXgUHoRXQYalA.png" alt="Initial user flow diagram for Gitspaces" />
-        </figure>
-      </div>
-
-      <div class="feature">
-        <div class="tag r">Develop</div>
-        <h3 class="r">The minimum sellable product</h3>
-        <p class="r">In this phase we focused on the features that were absolutely needed, what we call the MSP phase. The goal is to design just enough to showcase the product's capability to customers and get the conversation going.</p>
-      </div>
-
-      <div class="feature">
-        <div class="tag r">Deliver</div>
-        <h3 class="r">Beta at Unscripted</h3>
-        <p class="r">After validating the designs with a few existing Harness customers, we handed off for development. By September 2024 we launched the beta offering at the Unscripted conference.</p>
-      </div>
-    </section>
-
-    <section class="band wrap" data-chip="Challenges">
-      <p class="no r no">04</p>
-      <h2 class="display r title">Competing against a short attention span</h2>
-      <p class="lede wide r" style="--d:.1s">Bringing up a cloud editor took around four to five minutes, and we were seeing drop-off.</p>
-      <p class="r">One developer said that because the code takes time to load in the cloud, he'd rather open VS Code locally and pull the repository with a single command. We were effectively doing the same thing, but I had designed a rather boring waiting state before the editor came to life.</p>
-      <p class="r">The engineers had ideas for optimising the time with network protocol work, and brought it down to about two minutes on average. The waiting state was mine to fix.</p>
-
-      <h4 class="sub r">Previous iteration</h4>
-      <div class="stages">
-        <div class="stage r"><div class="label">The user provides details to create a Gitspace</div><img src="assets/work/ETEJlgK1BtLj0hCgl3WLlXus8U.png" alt="Create Gitspace form" /></div>
-        <div class="stage r"><div class="label">Then waits on a screen of logs before seeing the editor</div><img src="assets/work/QEX8TpagzeWZZ5ySUBVKs0JkJA.png" alt="The old waiting screen showing logs" /></div>
-      </div>
-
-      <h4 class="sub r">New iteration</h4>
-      <div class="stages">
-        <div class="stage r"><div class="label">The user provides details to create a Gitspace</div><img src="assets/work/ETEJlgK1BtLj0hCgl3WLlXus8U.png" alt="Create Gitspace form" /></div>
-        <div class="stage r"><div class="label">And is taken straight to the code editor while the code loads</div><img src="assets/work/QuczIygrU5W1yflKL12ewYKgcnM.png" alt="The new waiting state: the editor opens immediately and the code streams in" /></div>
-      </div>
-
-      <p class="r" style="margin-top:36px">Developers wanted to see the editor open as their waiting state. It gives a sense that things are working and the Gitspace is coming up, like a skeleton UI that signals something is loading correctly.</p>
-      <p class="r">This brought drop-off to almost zero. Users still wait for the code to load, but it feels like the familiar wait of a local setup on their own machine.</p>
-      <div class="stat r"><b>≈0</b><span>drop-off after the editor became the waiting state, down from a wait of 4–5 minutes</span></div>
-    </section>
-
-    <section class="band wrap" data-chip="Results">
-      <p class="no r no">05</p>
-      <h2 class="display r title">Results</h2>
-      <div class="stat r" style="--d:.1s"><b>3</b><span>design-partner customers by the September 2024 launch</span></div>
-      <p class="r" style="--d:.15s">They saw the potential in the product and are actively collaborating with us, giving valuable feedback that keeps improving its features and usability.</p>
-    </section>
-
-    <section class="outro" data-chip="Next">
-      <div class="wrap">
-        <div class="next r">Next case study</div>
-        <a class="next-link r" href="litmus-design-system.html" style="--d:.1s"><b class="display">Litmus Design System →</b></a>
-      </div>
-    </section>
-    <div class="foot wrap">© 2026 Mayukh Mallick</div>
-
-  </article>
 </main>
 
-<nav class="bar" aria-label="Pages">
-  <a href="index.html#cde" class="on" aria-current="page">Works</a>
-  <a href="about.html">About</a>
-  <button id="contactBtn" type="button">Contact</button>
-  <span class="divider"></span>
-  <button id="helpBtn" type="button" aria-label="Help">?</button>
-</nav>
-<div class="help" id="help" role="status">Scroll to read · the panels tilt as they pass · <kbd>Works</kbd> takes you back to the billboard</div>
-
-<script src="case.js?v=20261019s"></script>
-<script src="chrome.js?v=20261019s"></script>
-<script type="importmap">
-{
-  "imports": {
-    "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
-    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
-  }
-}
-</script>
-<script type="module">
-  import { initCRT } from './crt.js?v=20261019s';
-  initCRT({ target: '#page', mount: '#chrome-controls' });
-</script>
+</div>
+<script src="chrome.js?v=20261230e"></script>
+<script src="study.js?v=20261230e"></script>
 </body>
 </html>
