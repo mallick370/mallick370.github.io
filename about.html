@@ -11,8 +11,7 @@
 <meta name="description" content="About Mayukh Mallick, Senior Product Designer at Aurasell, based in Bengaluru, India." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="chrome.css?v=20261019s" />
+<link rel="stylesheet" href="chrome.css?v=20261231c" />
 <link rel="stylesheet" href="crt.css?v=20261019s" />
 <style>
   :root {
@@ -32,7 +31,7 @@
   html, body { margin: 0; height: 100%; }
   body {
     background: var(--canvas); color: var(--ink);
-    font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-family: "Host Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
     -webkit-font-smoothing: antialiased; overflow: hidden;
   }
   a { color: inherit; }
@@ -67,11 +66,11 @@
   .profile .photo { position: relative; width: 100%; height: 540px; overflow: hidden; border-radius: 2px; background: #ddd; }
   .profile .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .profile .row { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 30px; gap: 20px; }
-  .profile h1 { margin: 0; font-size: 40px; font-weight: 700; letter-spacing: -.02em; line-height: 1; }
+  .profile h1 { margin: 0; font-size: 40px; font-weight: 500; letter-spacing: -.04em; line-height: 1; }
   .profile .meta { text-align: right; color: var(--muted); font-size: 15px; line-height: 1.5; }
 
   /* cursors with name tags */
-  .cursor { position: absolute; z-index: 3; pointer-events: none; font-family: Inter, sans-serif; font-size: 12px; font-weight: 600; color: #fff; }
+  .cursor { position: absolute; z-index: 3; pointer-events: none; font-family: "Host Grotesk", sans-serif; font-size: 12px; font-weight: 600; color: #fff; }
   .cursor svg { width: 14px; height: 14px; display: block; }
   .cursor .tag { position: absolute; left: 12px; top: 12px; padding: 4px 8px; border-radius: 6px; white-space: nowrap; box-shadow: 0 2px 6px rgba(0,0,0,.15); }
   .cursor.me .tag { background: var(--me); } .cursor.me svg path { fill: var(--me); }
@@ -81,7 +80,7 @@
   #me { transition: transform 1.2s cubic-bezier(.4,0,.2,1); }
 
   /* ---------- About ---------- */
-  .about h2 { margin: 0 0 24px; font-size: 36px; line-height: 1.12; letter-spacing: -.025em; font-weight: 700; }
+  .about h2 { margin: 0 0 24px; font-size: 36px; line-height: 1.08; letter-spacing: -.035em; font-weight: 500; }
   .about p { margin: 0 0 14px; font-size: 16px; line-height: 1.55; color: var(--muted); }
   .about p:last-of-type { margin-bottom: 0; }
   .about .groups { position: absolute; left: 44px; right: 44px; bottom: 44px; display: flex; flex-direction: column; gap: 18px; }
@@ -107,7 +106,7 @@
     box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 14px 28px rgba(60,40,90,.16);
     display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
     transition: transform .25s ease, box-shadow .25s ease, width .25s ease;
-    font-family: 'Space Grotesk', Inter, sans-serif; color: #15122a;
+    font-family: "Host Grotesk", sans-serif; color: #15122a;
   }
   .note.lavender { background: #cfc2ff; } .note.sky { background: #c6e3ff; } .note.violet { background: #d9c7ff; }
   .note:hover { transform: rotate(var(--r)) translateY(-4px); box-shadow: 0 2px 3px rgba(0,0,0,.08), 0 22px 36px rgba(60,40,90,.2); }
@@ -121,10 +120,10 @@
   }
   .note p { margin: 0; font-size: 16.5px; line-height: 1.5; letter-spacing: -.005em; display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
   .note footer { display: flex; align-items: center; gap: 10px; }
-  .note .avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--a); border: 3px solid #fff; display: grid; place-items: center; font: 700 15px/1 Inter, sans-serif; color: #2a2144; flex: none; }
-  .note b { display: block; font: 700 14px/1.2 Inter, sans-serif; }
-  .note small { display: flex; align-items: center; gap: 5px; margin-top: 3px; font: 500 11.5px/1.3 Inter, sans-serif; color: #4a4466; }
-  .note .badge { display: inline-grid; place-items: center; width: 14px; height: 14px; border-radius: 3px; background: #fff; color: #0a0a0a; font: 700 9px/1 'Space Grotesk', sans-serif; font-style: normal; flex: none; }
+  .note .avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--a); border: 3px solid #fff; display: grid; place-items: center; font: 700 15px/1 "Host Grotesk", sans-serif; color: #2a2144; flex: none; }
+  .note b { display: block; font: 700 14px/1.2 "Host Grotesk", sans-serif; }
+  .note small { display: flex; align-items: center; gap: 5px; margin-top: 3px; font: 500 11.5px/1.3 "Host Grotesk", sans-serif; color: #4a4466; }
+  .note .badge { display: inline-grid; place-items: center; width: 14px; height: 14px; border-radius: 3px; background: #fff; color: #0a0a0a; font: 700 9px/1 "Host Grotesk", sans-serif; font-style: normal; flex: none; }
   .note .expand {
     position: absolute; right: 10px; top: 10px; width: 24px; height: 24px; border-radius: 6px; border: 0; cursor: pointer;
     background: rgba(255,255,255,.45); color: #2a2144; display: grid; place-items: center;
@@ -152,25 +151,17 @@
     .note.open { width: 100%; }
   }
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="header.css?v=20261231c">
+<link rel="stylesheet" href="transition.css?v=20261231b">
 </head>
 <body>
+<script src="transition.js?v=20261231b"></script>
 
-<div class="crumb"><a href="index.html">Mayukh Mallick</a><span class="sep">/</span><span class="here">About</span></div>
-<div class="tools" id="chrome-controls">
-  <a class="tool" href="https://www.linkedin.com/in/mayukh-mallick-a7460916b/" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn">
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM10 9h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.3c0-1.3 0-2.9-1.8-2.9s-2.1 1.4-2.1 2.8V21h-4z"/></svg>
-  </a>
-  <a class="tool" href="mailto:mallick370@gmail.com" title="Email" aria-label="Email">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
-  </a>
-  <a class="tool" href="https://drive.google.com/file/d/1-JZFGbHOA5dz-EjMepoAYr3hyfAK_iZG/view?usp=sharing" target="_blank" rel="noopener" title="Resume" aria-label="Resume">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M9.5 13h5M9.5 16.5h5"/></svg>
-  </a>
-  <a class="tool" href="index.html" title="Back to the game" aria-label="Back to the game">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10h4M8 8v4"/><rect x="2.5" y="6" width="19" height="12" rx="4"/><circle cx="16" cy="11" r="1"/><circle cx="18.5" cy="13" r="1"/></svg>
-  </a>
-  <span class="gap"></span>
-</div>
+<header class="sh">
+  <a class="sh-home" href="index.html" aria-label="Mayukh Mallick, home"><svg class="sh-mark" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="7" height="7" rx="1.6"/><rect x="11" y="2" width="7" height="7" rx="3.5"/><rect x="2" y="11" width="7" height="7" rx="1.6"/><path d="M11 11h7v7h-3.5A3.5 3.5 0 0 1 11 14.5z"/></svg><span class="sh-path"><span class="sh-name">Mayukh Mallick</span><span class="sh-sep" aria-hidden="true">/</span><span class="sh-here">About</span></span></a>
+  <div class="sh-r"><div class="sh-tools" id="chrome-controls"></div><nav class="sh-nav" aria-label="Site"><a href="index.html#work">Work</a><a href="about.html" class="sh-opt" aria-current="page">About</a><a href="https://drive.google.com/file/d/1-JZFGbHOA5dz-EjMepoAYr3hyfAK_iZG/view?usp=sharing" class="sh-opt" target="_blank" rel="noopener">Resume</a></nav><button class="sh-cta" id="contactBtn" type="button">Get in touch</button></div>
+</header>
 
 <main class="canvas" id="canvas" aria-label="About Mayukh">
 
@@ -279,7 +270,7 @@
 <nav class="bar" aria-label="Pages">
   <a href="index.html">Works</a>
   <a href="about.html" class="on" aria-current="page">About</a>
-  <button id="contactBtn" type="button">Contact</button>
+  <button type="button" onclick="document.getElementById('contactBtn').click()">Contact</button>
   <span class="divider"></span>
   <div class="pager">
     <button id="prev" type="button" aria-label="Previous frame"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 2.5 4 6l3.5 3.5"/></svg></button>
@@ -403,7 +394,7 @@
 
   setActive(0);
 </script>
-<script src="chrome.js?v=20261019s"></script>
+<script src="chrome.js?v=20261231c"></script>
 <script type="importmap">
 {
   "imports": {

@@ -9,20 +9,19 @@
 <title>Mayukh Mallick · Visits</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="chrome.css?v=20261019s" />
+<link rel="stylesheet" href="chrome.css?v=20261231c" />
 <style>
   :root { --bg: #070709; --ink: #f4f4f6; --muted: rgba(244,244,246,.6); --line: rgba(255,255,255,.12); --panel: #121216; --accent: #7b61ff; --brick: #ef4e00; }
   * { box-sizing: border-box; }
   html, body { margin: 0; min-height: 100%; }
-  body { background: var(--bg); color: var(--ink); font-family: Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  body { background: var(--bg); color: var(--ink); font-family: "Host Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
   main { width: min(1040px, calc(100% - 40px)); margin: 0 auto; padding: 96px 0 120px; }
-  .display { font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; letter-spacing: .01em; line-height: .92; text-transform: uppercase; }
+  .display { font-family: "Host Grotesk", sans-serif; font-weight: 500; letter-spacing: -.045em; line-height: .96; }
   h1 { font-size: clamp(56px, 8vw, 104px); margin: 0 0 10px; }
   .lede { color: var(--muted); margin: 0 0 36px; font-size: 15px; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
   .lede a { color: var(--ink); }
   .range { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 999px; margin-bottom: 28px; }
-  .range button { appearance: none; border: 0; background: none; color: var(--muted); font: 600 13px Inter, system-ui, sans-serif; padding: 8px 14px; border-radius: 999px; cursor: pointer; }
+  .range button { appearance: none; border: 0; background: none; color: var(--muted); font: 600 13px "Host Grotesk", system-ui, sans-serif; padding: 8px 14px; border-radius: 999px; cursor: pointer; }
   .range button.on { background: var(--ink); color: #000; }
   .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 40px; }
   .card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 22px 22px 20px; min-height: 140px; display: flex; flex-direction: column; justify-content: space-between; }
@@ -49,10 +48,17 @@
     .row { grid-template-columns: 1fr 70px; } .row .bar { grid-column: 1 / -1; }
   }
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="header.css?v=20261231c">
+<link rel="stylesheet" href="transition.css?v=20261231b">
 </head>
 <body class="on-dark">
+<script src="transition.js?v=20261231b"></script>
 
-<div class="crumb"><a href="index.html">Mayukh Mallick</a><span class="sep">/</span><span class="here">Visits</span></div>
+<header class="sh dark">
+  <a class="sh-home" href="index.html" aria-label="Mayukh Mallick, home"><svg class="sh-mark" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="7" height="7" rx="1.6"/><rect x="11" y="2" width="7" height="7" rx="3.5"/><rect x="2" y="11" width="7" height="7" rx="1.6"/><path d="M11 11h7v7h-3.5A3.5 3.5 0 0 1 11 14.5z"/></svg><span class="sh-path"><span class="sh-name">Mayukh Mallick</span><span class="sh-sep" aria-hidden="true">/</span><span class="sh-here">Visits</span></span></a>
+  <div class="sh-r"><nav class="sh-nav" aria-label="Site"><a href="index.html#work">Work</a><a href="about.html" class="sh-opt">About</a><a href="https://drive.google.com/file/d/1-JZFGbHOA5dz-EjMepoAYr3hyfAK_iZG/view?usp=sharing" class="sh-opt" target="_blank" rel="noopener">Resume</a></nav><button class="sh-cta" id="contactBtn" type="button">Get in touch</button></div>
+</header>
 
 <main>
   <h1 class="display">Visits</h1>
@@ -90,7 +96,7 @@
   <p class="note">Counts come from GoatCounter's public counter endpoint, which is cached for up to four hours and never stores cookies or personal data. Visits from localhost are not counted. "Page views" is the sum of the five pages above; the hourly and daily graphs live on the full dashboard.</p>
 </main>
 
-<script src="chrome.js?v=20261019s"></script>
+<script src="chrome.js?v=20261231c"></script>
 <script>
 (() => {
   const CODE = window.GC_CODE;
