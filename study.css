@@ -116,7 +116,8 @@ main { display: block; }
 .m.pad.sm img { max-height: 240px; }
 .zm { transform-origin: 50% 100%; will-change: transform; }
 .fc { margin: 16px 0 0; font-size: 14px; color: var(--ink-2); text-align: center; }
-.f { margin: 0; }
+.f { margin-block: 0; }
+.f.wide { margin-inline: auto; }
 .g2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .g2 .m.pad { aspect-ratio: 4 / 3; }
 .g2 .m.pad img { max-height: 100%; }
