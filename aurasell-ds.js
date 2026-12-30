@@ -167,6 +167,18 @@
     layoutLanes(); addEventListener('resize', layoutLanes);
   }
 
+  // ---------- a clip whose sound matters: one button turns it on from the start, and off again ----------
+  document.querySelectorAll('.voice').forEach((box) => {
+    const v = box.querySelector('video'), b = box.querySelector('.unmute'), t = b.querySelector('span');
+    b.addEventListener('click', () => {
+      const on = v.muted;
+      v.muted = !on; if (on) { v.currentTime = 0; v.play(); }
+      b.setAttribute('aria-pressed', String(on)); t.textContent = on ? 'Mute' : 'Play with sound';
+    });
+    // scrolled away, it goes quiet again
+    new IntersectionObserver(([e]) => { if (!e.isIntersecting && !v.muted) b.click(); }).observe(v);
+  });
+
   // ---------- motion: the pinned plot follows whichever curve is in the middle of the screen ----------
   const cpin = document.getElementById('cpin');
   if (cpin) {

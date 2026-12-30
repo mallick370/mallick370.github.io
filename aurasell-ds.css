@@ -341,6 +341,15 @@ html:not(.fx) .ch.dk { background: #000; color: #f5f5f7; --ink: #f5f5f7; --ink-2
 .rk-v { margin: 96px 0 76px; }
 .rk-v .kk { margin-top: 0; }
 .rk-v .full { margin-top: 40px; }
+.sq { margin-top: 72px; }
+.sq .sq-s { margin-top: 24px; max-width: 680px; font-size: 21px; font-weight: 400; line-height: 1.45; letter-spacing: -.01em; color: var(--ink-2); }
+.sq footer b, .sq footer span { display: block; }
+.sq footer span { margin-top: 4px; }
+.voice .unmute { position: absolute; left: 16px; bottom: 16px; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px 0 14px; border: 0; border-radius: 980px; background: rgba(29, 29, 31, .82); color: #fff; font: 600 15px/1 var(--font); cursor: pointer; transition: transform .12s var(--ease); }
+.voice .unmute:active { transform: scale(.97); }
+.voice .unmute svg { width: 20px; height: 20px; }
+.voice .unmute .on, .voice .unmute[aria-pressed="true"] .off { display: none; }
+.voice .unmute[aria-pressed="true"] .on { display: inline; }
 
 /* Header layouts: wide left, and split (title left, lede right) */
 .wrap.wl { width: var(--wide); }
@@ -389,6 +398,8 @@ html:not(.fx) .ch.dk { background: #000; color: #f5f5f7; --ink: #f5f5f7; --ink-2
   .nos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 760px) {
+  .sq { margin-top: 56px; }
+  .sq .sq-s { font-size: 17px; }
   .wrap.sp { grid-template-columns: minmax(0, 1fr); }
   .wrap.sp .lede { grid-column: 1; grid-row: auto; margin-top: 20px; }
   .cpin { grid-template-columns: minmax(0, 1fr); gap: 0; }
