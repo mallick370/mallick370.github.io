@@ -37,7 +37,7 @@ p { margin: 0; }
 
 /* ---------- type ---------- */
 .mono { font: 400 12px/16px var(--mono); letter-spacing: 0; }
-.small { font-size: 14px; line-height: 18px; letter-spacing: .01em; }
+.small { font-size: 14px; line-height: 20px; letter-spacing: .01em; }
 .dim { color: var(--ink-2); }
 .giant { margin: 0; font-weight: 500; font-size: clamp(64px, 8.4vw, 132px); line-height: .92; letter-spacing: -.045em; }
 h3 { margin: 0; font-weight: 500; font-size: 18px; line-height: 22px; letter-spacing: .01em; }
@@ -84,7 +84,7 @@ h3 { margin: 0; font-weight: 500; font-size: 18px; line-height: 22px; letter-spa
 }
 .vword .cap { position: absolute; right: 2px; bottom: 0; writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; }
 .boxes { display: grid; grid-template-rows: auto auto minmax(0, 1fr) minmax(0, 1fr); gap: 12px; min-height: 0; }
-.box { border: 1px solid var(--rule); padding: 8px 9px 10px; display: grid; gap: 10px; align-content: start; min-height: 0; overflow: hidden; }
+.box { border: 1px solid var(--rule); padding: 10px 12px 12px; display: grid; gap: 10px; align-content: start; min-height: 0; overflow: hidden; }
 .box h1 { margin: 0; font: inherit; font-size: 15px; line-height: 19px; letter-spacing: 0; }
 .idx { display: grid; margin: 0; padding: 0; list-style: none; }
 .idx a { display: flex; justify-content: space-between; text-decoration: none; padding: 1px 0; }
@@ -197,14 +197,14 @@ h3 { margin: 0; font-weight: 500; font-size: 18px; line-height: 22px; letter-spa
 .panel { position: relative; border: 1px solid var(--rule); background: var(--panel); padding: 22px 24px 24px; display: grid; gap: 14px; align-content: start; }
 .panel h3 { display: flex; gap: 10px; align-items: baseline; }
 .panel h3::before { content: ""; flex: none; width: 5px; height: 5px; background: #fff; transform: translateY(-3px); }
-.panel .body { max-width: 36em; color: var(--ink-2); }
+.panel .body { max-width: 36em; color: var(--ink-2); line-height: 1.4; }
 .panel .body strong { color: #fff; font-weight: 500; }
 .panel .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .facts { display: grid; grid-template-columns: repeat(4, 1fr); margin: 6px 0 0; border-top: 1px solid var(--rule); }
 .facts div { padding: 12px 12px 0 0; display: grid; gap: 5px; align-content: start; }
 .facts div + div { padding-left: 12px; border-left: 1px solid var(--rule-2); }
 .facts dt { color: var(--ink-2); }
-.facts dd { margin: 0; font-size: 15px; line-height: 19px; letter-spacing: 0; }
+.facts dd { margin: 0; font-size: 15px; line-height: 20px; letter-spacing: 0; }
 .shot { margin: 8px 0 0; }
 .shot .img { border-radius: 6px; overflow: hidden; background: rgba(0, 0, 0, .25); box-shadow: 0 0 0 1px rgba(255, 255, 255, .14); }
 .shot img { width: 100%; height: auto; }
