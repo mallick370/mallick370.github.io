@@ -296,7 +296,7 @@ body.cnv .cv { visibility: visible; }
 .cur svg { display: block; width: 20px; height: 22px; fill: var(--me); stroke: #fff; stroke-width: 1.4; stroke-linejoin: round; filter: drop-shadow(0 1px 1.5px rgba(0,0,0,.3)); }
 .cur .who { position: absolute; left: 15px; top: 19px; padding: 3px 7px; border-radius: 4px 9px 9px 9px; background: var(--me); color: #fff; font: 600 12px/1.25 var(--font); white-space: nowrap; }
 .cur .chat {
-  position: absolute; left: calc(15px + var(--dx, 0px)); top: 41px; width: max-content; max-width: 250px; padding: 7px 11px 8px; border-radius: 3px 14px 14px 14px;
+  position: absolute; left: calc(15px + var(--dx, 0px)); top: 41px; width: max-content; white-space: nowrap; padding: 7px 11px 8px; border-radius: 3px 14px 14px 14px;
   background: var(--me); color: #fff; font: 500 14px/1.35 var(--font); opacity: 0; transform: translateY(-4px) scale(.96); transform-origin: 0 0;
   transition: opacity .2s, transform .25s cubic-bezier(.3,.7,.2,1);
 }
@@ -304,7 +304,6 @@ body.cnv .cv { visibility: visible; }
 .cur.flip .chat { left: auto; right: 2px; border-radius: 14px 3px 14px 14px; transform-origin: 100% 0; }
 .cur.up .chat { top: auto; bottom: 26px; border-radius: 14px 14px 14px 3px; transform-origin: 0 100%; }
 .cur.up.flip .chat { border-radius: 14px 14px 3px 14px; transform-origin: 100% 100%; }
-@media (max-width: 640px) { .cur .chat { max-width: 210px; } }
 
 /* following ring, as when you follow someone in a shared file */
 .ring {

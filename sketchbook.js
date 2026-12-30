@@ -45,16 +45,16 @@
 
   // stops of the tour; m: the same stop split into closer views for tall, narrow screens
   const STOPS = [
-    { name: 'Cover', ids: ['f-cover'], sel: 'f-cover', info: 'cover', cur: ['f-cover', .5, .74], chat: 'Oh hey, you opened my sketchbook. Bold move. Keep scrolling, I’ll give you the tour.' },
-    { name: 'Work', all: true, info: 'work', cur: ['f-cde', .5, .5], chat: 'Here’s the whole map. Three worlds, Mario-style, and every one ends in a boss fight with complexity.' },
-    { name: '01 Backstage Catalog', ids: ['s-cat'], sel: 'f-cat', info: 'cat', cur: ['f-cat', .3, .17], chat: 'The old filters were a junk drawer. Everything was in there, nothing could be found. Very Kevin-does-the-accounting.', m: [['f-cat'], ['f-views', 'st-c1']] },
-    { name: 'Filters', ids: ['f-chip', 'f-map', 'st-c2'], sel: 'f-chip', info: 'cat', cur: ['f-chip', .93, .66], chat: 'Now you pick your own filters, then “is” or “is not”. Batman’s utility belt rule: carry only what you need.', m: [['f-chip', 'st-c2'], ['f-map', 'st-c3']] },
-    { name: '02 Cloud Dev Environments', ids: ['s-cde'], sel: 'f-cde', info: 'cde', cur: ['f-cde', .64, .62], chat: 'Spinning up a cloud editor took 4–5 minutes. Long enough to order a martini, shaken not stirred, and finish it.', m: [['f-cde'], ['f-dd']] },
-    { name: 'The waiting state', ids: ['f-sketch', 'f-create', 'st-d1', 'st-d2', 'st-d3'], sel: 'f-create', info: 'cde', cur: ['st-d1', .86, 1.02], chat: 'So no more staring at logs. You drop straight into the editor like a warp pipe, and it loads while you look around.', m: [['f-sketch', 'f-create'], ['st-d1', 'st-d2'], ['st-d3']] },
-    { name: '03 Litmus Design System', ids: ['s-lit'], sel: 'f-lit', info: 'lit', cur: ['st-l1', .12, 1.06], chat: 'Two engineers, me and two weeks of every screen we had. Very Ted Lasso: believe in the system. So we built one.', m: [['f-lit'], ['f-app'], ['f-pal'], ['st-l1', 'st-l2']] },
-    { name: 'What changed', ids: ['s-out'], info: 'out', cur: ['st-o2', .46, 1.02], chat: 'Okay, the receipts. Licensed to brag, a little.', m: [['st-o1'], ['st-o2'], ['st-o3']] },
-    { name: 'Notes from the team', ids: ['s-notes'], info: 'notes', cur: ['cm-2', .82, .92], chat: 'Real people, real quotes. Not one box of Ted Lasso’s biscuits changed hands.', m: [['cm-1'], ['cm-2'], ['cm-3']] },
-    { name: 'Say hello', ids: ['s-hi'], sel: 'f-hi', info: 'hi', cur: ['f-hi', .56, .95], chat: 'That’s the tour. No Bat-Signal needed, my inbox works fine.', m: [['f-hi'], ['st-h1']] },
+    { name: 'Cover', ids: ['f-cover'], sel: 'f-cover', info: 'cover', cur: ['f-cover', .5, .74], chat: 'You opened my sketchbook, bold move' },
+    { name: 'Work', all: true, info: 'work', cur: ['f-cde', .5, .5], chat: 'Three worlds, Mario-style, three bosses' },
+    { name: '01 Backstage Catalog', ids: ['s-cat'], sel: 'f-cat', info: 'cat', cur: ['f-cat', .3, .17], chat: 'Old filters: Kevin Malone’s filing system', m: [['f-cat'], ['f-views', 'st-c1']] },
+    { name: 'Filters', ids: ['f-chip', 'f-map', 'st-c2'], sel: 'f-chip', info: 'cat', cur: ['f-chip', .93, .66], chat: 'Batman rule: only carry what you need', m: [['f-chip', 'st-c2'], ['f-map', 'st-c3']] },
+    { name: '02 Cloud Dev Environments', ids: ['s-cde'], sel: 'f-cde', info: 'cde', cur: ['f-cde', .64, .62], chat: 'A 4–5 minute boot, enough for a Bond martini', m: [['f-cde'], ['f-dd']] },
+    { name: 'The waiting state', ids: ['f-sketch', 'f-create', 'st-d1', 'st-d2', 'st-d3'], sel: 'f-create', info: 'cde', cur: ['st-d1', .86, 1.02], chat: 'Straight into the editor, like a warp pipe', m: [['f-sketch', 'f-create'], ['st-d1', 'st-d2'], ['st-d3']] },
+    { name: '03 Litmus Design System', ids: ['s-lit'], sel: 'f-lit', info: 'lit', cur: ['st-l1', .12, 1.06], chat: 'Ted said believe, so we built a system', m: [['f-lit'], ['f-app'], ['f-pal'], ['st-l1', 'st-l2']] },
+    { name: 'What changed', ids: ['s-out'], info: 'out', cur: ['st-o2', .46, 1.02], chat: 'The receipts, licensed to brag', m: [['st-o1'], ['st-o2'], ['st-o3']] },
+    { name: 'Notes from the team', ids: ['s-notes'], info: 'notes', cur: ['cm-2', .82, .92], chat: 'Real quotes, zero biscuits exchanged', m: [['cm-1'], ['cm-2'], ['cm-3']] },
+    { name: 'Say hello', ids: ['s-hi'], sel: 'f-hi', info: 'hi', cur: ['f-hi', .56, .95], chat: 'No Bat-Signal needed, email works', m: [['f-hi'], ['st-h1']] },
   ];
   const HOLD = .36;            // share of each stop's scroll spent still, before the camera travels on
   const el = (id) => document.getElementById(id);
