@@ -21,8 +21,7 @@
   const blue = $('#L-blue'), blueFg = $$('#L-blue .fg'), tlLine = $('#tl-line'), tlItems = $$('#L-blue .tl-item');
   const tlNow = $('#L-blue .tl-now'), tlNowA = tlNow.querySelector('.mono'), tlNowB = tlNow.querySelector('b');
   const wheelL = $('#L-wheel'), wheelEl = $('#wheel'), wheelFg = $$('#L-wheel .fg');
-  const work = $('#work'), pcards = $$('.pcard'), wnow = $('#wnow');
-  const ctitle = $('#ctitle'), cmeta = $('#cmeta'), copen = $('#copen'), cap = $('.cap');
+  const work = $('#work'), projs = $$('.proj'), wside = $('.wside'), wname = $('#wname'), wfoot = $('#wfoot'), wcur = $('#wcur');
   const islab = $('#islab'), statement = $('.statement');
 
   // ---------- the wheel: 25 slots, 14.4° apart, a full circle so it never runs out ----------
@@ -63,11 +62,7 @@
     geo.R = 1400 * geo.k; geo.ww = 150 * geo.k; geo.wh = geo.ww * 420 / 260;
     wheelEl.style.setProperty('--ww', geo.ww.toFixed(1) + 'px'); wheelEl.style.setProperty('--wh', geo.wh.toFixed(1) + 'px');
     slots.forEach((el) => { el.style.setProperty('--ww', geo.ww.toFixed(1) + 'px'); el.style.setProperty('--wh', geo.wh.toFixed(1) + 'px'); });
-    // a project card fills about half the width on desktop, nearly all of it on phones
-    const pw = phone ? sw * 0.84 : clamp(Math.min(sw * 0.46, (sh - 300) / 0.72), 360, 820);
-    work.style.setProperty('--pw', pw.toFixed(1) + 'px'); geo.pw = pw;
     geo.top = story.offsetTop;
-    geo.wTop = work.offsetTop; geo.wLen = work.offsetHeight - innerHeight;
     geo.sTop = statement.offsetTop; geo.sH = statement.offsetHeight;
   }
   // the wheel's slot centres, in stage pixels: the top slot sits at 41% of the height
@@ -197,31 +192,38 @@
     cardbox.style.pointerEvents = p > 8300 ? 'none' : '';
   }
 
-  // ---------- selected work: scroll moves the row; the nearest card is in focus ----------
-  let wCur = -1;
-  function workFrame(q) {
-    const n = pcards.length, pos = clamp(q, 0, 1) * (n - 1) * 1.0;
-    const gap = geo.phone ? geo.pw * 0.92 : geo.pw * 0.86;
-    pcards.forEach((el, i) => {
-      const d = i - pos, ad = Math.abs(d);
-      const sc = 1 - Math.min(ad, 1.5) * 0.2;
-      const x = d * gap * (geo.phone ? 1 : 0.95);
-      el.style.transform = reduce ? `translateX(${x.toFixed(1)}px)` : `translateX(${x.toFixed(1)}px) scale(${sc.toFixed(4)})`;
-      el.style.opacity = clamp(1.6 - ad * 0.75, 0, 1).toFixed(3);
-      const blur = reduce || geo.phone ? 0 : Math.min(ad, 1) * 6;
-      el.style.filter = blur > 0.05 ? `blur(${blur.toFixed(2)}px) brightness(${(1 - Math.min(ad, 1) * 0.25).toFixed(3)})` : '';
-      el.style.zIndex = String(10 - Math.round(ad * 2));
-    });
-    const near = Math.round(pos);
-    if (near !== wCur) {
-      wCur = near;
-      pcards.forEach((el, i) => { el.classList.toggle('cur', i === near); el.tabIndex = i === near ? 0 : -1; el.setAttribute('aria-hidden', String(i !== near)); });
-      const c = pcards[near];
-      ctitle.textContent = c.dataset.title; cmeta.textContent = c.dataset.meta; copen.href = c.getAttribute('href');
-      wnow.textContent = String(near + 1).padStart(2, '0');
-    }
-    cap.style.opacity = clamp(1 - Math.abs(pos - near) * 3, 0, 1).toFixed(3);
+  // ---------- selected work: the project crossing the middle of the screen is the one the still column names ----------
+  let wCur = -1, swapT = 0;
+  function setProject(i) {
+    if (i === wCur) return;
+    const first = wCur < 0; wCur = i;
+    projs.forEach((el, k) => el.classList.toggle('on', k === i));
+    const fill = () => {
+      const pc = projs[i].querySelector('.pc');
+      wname.textContent = pc.querySelector('.pname').textContent;
+      wfoot.replaceChildren(pc.querySelector('.pdesc').cloneNode(true), pc.querySelector('.ptag').cloneNode(true));
+      wfoot.querySelectorAll('a').forEach((a) => (a.tabIndex = -1));
+      wside.classList.remove('swap');
+    };
+    clearTimeout(swapT);
+    if (first || reduce) { fill(); return; }
+    wside.classList.add('swap'); swapT = setTimeout(fill, 200);
   }
+  const wio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) setProject(+e.target.dataset.i); }),
+    { rootMargin: '-50% 0px -50% 0px' });
+  projs.forEach((el) => wio.observe(el));
+  setProject(0);
+
+  // the label that follows the pointer over a project picture
+  const medias = $$('.proj .media');
+  medias.forEach((m) => {
+    m.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') wcur.classList.add('on'); });
+    m.addEventListener('pointerleave', () => wcur.classList.remove('on'));
+    m.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      wcur.style.setProperty('--x', (e.clientX + 14) + 'px'); wcur.style.setProperty('--y', (e.clientY + 14) + 'px');
+    });
+  });
 
   // ---------- the statement's little card turns as it passes ----------
   function statementFrame(y) {
@@ -241,7 +243,6 @@
     if (spin.on) stepSpring(dt);
     const p = ys - geo.top; last.p = p;
     if (p < STORY + innerHeight) storyFrame(p);
-    if (ys > geo.wTop - innerHeight && ys < geo.wTop + geo.wLen + innerHeight) workFrame((ys - geo.wTop) / geo.wLen);
     if (ys > geo.sTop - innerHeight && ys < geo.sTop + geo.sH) statementFrame(ys);
     if (ys !== y || spin.on || spin.drag) kick();
   }
@@ -263,16 +264,9 @@
   $$('[data-count]').forEach((el) => io.observe(el));
   io.observe($('#shift'));
 
-  // ---------- arriving from a case study (index.html#cde): land on that project ----------
+  // ---------- arriving from a case study (index.html#cde): each project is its own anchor, so the browser lands on it ----------
   measure();
-  const key = location.hash.slice(1), idx = pcards.findIndex((c) => c.dataset.key === key);
-  if (idx >= 0) {
-    history.replaceState(null, '', location.pathname);
-    const y = geo.wTop + geo.wLen * (idx / (pcards.length - 1));
-    scrollTo({ top: y, behavior: 'instant' }); ys = y;
-  }
-  // #work jumps to the first project in focus
-  $$('a[href="#work"]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); scrollTo({ top: geo.wTop, behavior: reduce ? 'instant' : 'smooth' }); }));
+  $$('a[href="#work"]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); scrollTo({ top: work.offsetTop, behavior: reduce ? 'instant' : 'smooth' }); }));
   $$('a[href="#top"]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); scrollTo({ top: 0, behavior: reduce ? 'instant' : 'smooth' }); }));
   addEventListener('load', () => { measure(); kick(); });
   ys = scrollY; kick();
