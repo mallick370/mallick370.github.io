@@ -1,5 +1,6 @@
 /* Aurasell Design System case study. Builds on study.css; every picture is shown whole. */
-:root { --acc: #5a48e0; --c-new: #5a48e0; --c-old: #e07b39; }
+:root { --acc: #5a48e0; --c-new: #5a48e0; --c-old: #e07b39; --c-old-ink: #c2410c; }
+/* --c-old colours marks; --c-old-ink is the same orange dark enough for text (4.9:1 on #f5f5f7). */
 .mono { font: 500 13px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; }
 .kk { margin: 40px 0 12px; font-size: 15px; font-weight: 600; color: var(--acc); }
 
@@ -52,7 +53,7 @@ html:not(.fx) .ch.dk { background: #000; color: #f5f5f7; --ink: #f5f5f7; --ink-2
 .bign { display: grid; gap: 22px; margin-top: 40px; }
 .bign div { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); gap: 18px; align-items: baseline; }
 .bign b { font-size: clamp(44px, 5vw, 76px); font-weight: 500; line-height: .95; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
-.bign b.o { color: var(--c-old); }
+.bign b.o { color: var(--c-old-ink); }
 .bign span { font-size: 17px; line-height: 1.35; color: var(--ink-2); }
 .dial { border-radius: 28px; background: var(--card); padding: clamp(22px, 3vw, 40px); }
 .dial h3 { margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -.02em; }
@@ -122,7 +123,7 @@ html:not(.fx) .ch.dk { background: #000; color: #f5f5f7; --ink: #f5f5f7; --ink-2
 .plot svg, .plot .xg { position: absolute; left: 12%; right: 12%; top: 20%; bottom: 16%; width: 76%; height: 64%; overflow: visible; }
 .plot .xg { animation: run-x 2.6s linear infinite; }
 .plot .yg { position: absolute; left: 0; bottom: 0; width: 0; height: 100%; animation: run-y 2.6s infinite; animation-timing-function: var(--fn); }
-.plot .cdot { position: absolute; left: -7px; bottom: -7px; width: 14px; height: 14px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px var(--c-new), 0 0 20px var(--c-new); }
+.plot .cdot { position: absolute; left: -7px; bottom: -7px; width: 14px; height: 14px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px var(--c-new), 0 2px 6px rgba(0, 0, 0, .45); }
 .bar-demo { margin-top: 16px; height: 10px; border-radius: 5px; background: var(--alt); position: relative; }
 .bar-demo i { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; border-radius: 5px; background: var(--c-new); transform-origin: 0 50%; animation: run-s 2.6s infinite; animation-timing-function: var(--fn); }
 /* The x pass is linear and the y pass uses the curve itself, so the dot traces the real easing. */
@@ -202,7 +203,7 @@ html:not(.fx) .ch.dk { background: #000; color: #f5f5f7; --ink: #f5f5f7; --ink-2
 /* ---------- results ---------- */
 .rs-n { display: flex; justify-content: center; align-items: center; gap: clamp(14px, 3vw, 40px); margin-top: 28px; }
 .rs-n b { font-size: clamp(80px, 15vw, 220px); font-weight: 500; line-height: .9; letter-spacing: -.06em; font-variant-numeric: tabular-nums; }
-.rs-n b.o { color: var(--c-old); }
+.rs-n b.o { color: var(--c-old-ink); }
 .rs-n b.n { color: var(--c-new); }
 .rs-n span { font-size: clamp(36px, 5vw, 72px); color: var(--ink-2); }
 .rs-cap { margin: 24px auto 0; width: min(980px, calc(100vw - 44px)); max-width: 30em; text-align: center; font-size: clamp(19px, 1.6vw, 21px); line-height: 1.4; color: var(--ink-2); text-wrap: balance; }
