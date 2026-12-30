@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="header.css?v=20261231c">
 <link rel="stylesheet" href="study.css?v=20261231c">
 <link rel="stylesheet" href="transition.css?v=20261231c">
-<link rel="stylesheet" href="aurasell-ds.css?v=20261231m">
+<link rel="stylesheet" href="aurasell-ds.css?v=20261231x">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="cs">
@@ -32,7 +32,7 @@
 
 <div class="ln">
   <div class="ln-in">
-    <nav aria-label="Chapters"><a href="#overview">Overview</a><a href="#role">My part</a><a href="#problem">Problem</a><a href="#foundations">Foundations</a><a href="#motion">Motion</a><a href="#sound">Sound</a><a href="#results">Results</a></nav>
+    <nav aria-label="Chapters"><a href="#overview">Overview</a><a href="#role">My part</a><a href="#problem">Problem</a><a href="#foundations">Foundations</a><a href="#motion">Motion</a><a href="#sound">Sound</a><a href="#rams">Rams</a><a href="#results">Results</a></nav>
   </div>
   <div class="ln-prog" aria-hidden="true"></div>
 </div>
@@ -94,7 +94,7 @@
 </section>
 
 <section class="ch" id="principles" aria-labelledby="pr-h">
-<div class="wrap c rv"><p class="eb">Before drawing anything</p><h2 class="hd sm" id="pr-h">Three agreements.</h2></div>
+<div class="wrap wl rv"><p class="eb">Before drawing anything</p><h2 class="hd" id="pr-h">Three agreements.</h2></div>
 <div class="bento">
   <div class="bx tall rv"><div><span class="k">01</span><h3>Name the role, not the colour.</h3><p>A fill is <strong>chat</strong> or <strong>selected</strong>, never gray-50. The Figma name maps to one core token, and the theme decides its value. Themes change values, not decisions.</p></div>
     <div class="tv map" role="img" aria-label="The Figma token bg-ai-chat maps to the core token bg-chat: oklch 97.4% in light, oklch 17% in dark">
@@ -135,11 +135,10 @@
 </section>
 
 <section class="ch dk" id="motion" aria-labelledby="mo-h">
-<div class="wrap c rv"><p class="eb">Motion</p><h2 class="hd" id="mo-h">Every movement has a reason to exist.</h2><p class="lede">Motion shows <strong>where something came from</strong>, confirms that a press landed, then gets out of the way. Three curves, each named for its intent, cover almost everything. Here they are, running.</p></div>
-<div class="crvs">
-  <div class="crv rv"><h3>Emphasized out</h3><p>Fast start, long settle. For a part that follows the pointer.</p><div class="plot" style="--fn:cubic-bezier(.23,1,.32,1)" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 100 C23 0 32 0 100 0" fill="none" stroke="var(--ink-2)" stroke-opacity=".6" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg><div class="xg"><div class="yg"><i class="cdot"></i></div></div></div><div class="bar-demo" style="--fn:cubic-bezier(.23,1,.32,1)" aria-hidden="true"><i></i></div><span class="cv">cubic-bezier(.23, 1, .32, 1)</span></div>
-  <div class="crv rv" style="--d:.08s"><h3>Settle</h3><p>Quick start, no overshoot. Sheets, indicators, panels.</p><div class="plot" style="--fn:cubic-bezier(.32,.72,0,1)" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 100 C32 28 0 0 100 0" fill="none" stroke="var(--ink-2)" stroke-opacity=".6" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg><div class="xg"><div class="yg"><i class="cdot"></i></div></div></div><div class="bar-demo" style="--fn:cubic-bezier(.32,.72,0,1)" aria-hidden="true"><i></i></div><span class="cv">cubic-bezier(.32, .72, 0, 1)</span></div>
-  <div class="crv rv" style="--d:.16s"><h3>Bloom</h3><p>Overshoots a few percent, then settles. Popups from their anchor.</p><div class="plot" style="--fn:cubic-bezier(.2,1.25,.4,1)" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 100 C20 -25 40 0 100 0" fill="none" stroke="var(--ink-2)" stroke-opacity=".6" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg><div class="xg"><div class="yg"><i class="cdot"></i></div></div></div><div class="bar-demo" style="--fn:cubic-bezier(.2,1.25,.4,1)" aria-hidden="true"><i></i></div><span class="cv">cubic-bezier(.2, 1.25, .4, 1)</span></div>
+<div class="wrap wl rv"><p class="eb">Motion</p><h2 class="hd" id="mo-h">Every movement has a reason to exist.</h2><p class="lede">Motion shows <strong>where something came from</strong>, confirms that a press landed, then gets out of the way. Three curves, each named for its intent, cover almost everything. Here they are, running.</p></div>
+<div class="cpin" id="cpin" data-on="0">
+  <div class="cpin-m" aria-hidden="true"><div class="plot big"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="c0" d="M0 100 C23 0 32 0 100 0" fill="none" vector-effect="non-scaling-stroke"/><path class="c1" d="M0 100 C32 28 0 0 100 0" fill="none" vector-effect="non-scaling-stroke"/><path class="c2" d="M0 100 C20 -25 40 0 100 0" fill="none" vector-effect="non-scaling-stroke"/></svg><div class="xg k0" style="--fn:cubic-bezier(.23,1,.32,1)"><div class="yg"><i class="cdot"></i></div></div><div class="xg k1" style="--fn:cubic-bezier(.32,.72,0,1)"><div class="yg"><i class="cdot"></i></div></div><div class="xg k2" style="--fn:cubic-bezier(.2,1.25,.4,1)"><div class="yg"><i class="cdot"></i></div></div></div><div class="bars"><div class="bar-demo k0" style="--fn:cubic-bezier(.23,1,.32,1)"><i></i></div><div class="bar-demo k1" style="--fn:cubic-bezier(.32,.72,0,1)"><i></i></div><div class="bar-demo k2" style="--fn:cubic-bezier(.2,1.25,.4,1)"><i></i></div></div></div>
+  <div class="cpin-s"><div class="cstep" data-i="0"><span class="k">01</span><h3>Emphasized out</h3><p>Fast start, long settle. For a part that follows the pointer.</p><span class="cv">cubic-bezier(.23, 1, .32, 1)</span></div><div class="cstep" data-i="1"><span class="k">02</span><h3>Settle</h3><p>Quick start, no overshoot. Sheets, indicators, panels.</p><span class="cv">cubic-bezier(.32, .72, 0, 1)</span></div><div class="cstep" data-i="2"><span class="k">03</span><h3>Bloom</h3><p>Overshoots a few percent, then settles. Popups from their anchor.</p><span class="cv">cubic-bezier(.2, 1.25, .4, 1)</span></div></div>
 </div>
 </section>
 
@@ -153,7 +152,7 @@
 </section>
 
 <section class="ch alt" id="budget" aria-labelledby="bud-h">
-<div class="wrap c rv"><p class="eb">Restraint</p><h2 class="hd sm" id="bud-h">Frequency sets the budget.</h2><p class="lede">The more often people do something, the less time its motion gets. Things done hundreds of times a day stay <strong>instant</strong>. No screen types its own duration; the tokens decide.</p></div>
+<div class="wrap sp rv"><p class="eb">Restraint</p><h2 class="hd sm" id="bud-h">Frequency sets the budget.</h2><p class="lede">The more often people do something, the less time its motion gets. Things done hundreds of times a day stay <strong>instant</strong>. No screen types its own duration; the tokens decide.</p></div>
 <div class="bud rv" role="img" aria-label="Motion duration by how often it happens. Row hover, typing and switching tabs are instant. Button press 80 milliseconds. Menu opens 200. Checkbox tick 250. Chart reveal 1,100.">
   <div class="bud-h"><span>Most frequent first</span><span>Duration</span></div>
   <div class="bud-r"><span class="nm">Row hover<small>All day</small></span><div class="bud-t"><i class="z"></i><span>Instant</span></div></div>
@@ -169,13 +168,21 @@
 
 <section class="ch" id="data-motion" aria-label="Data and the orb">
 <div class="mo rv"><div class="mo-m"><div class="m stage"><video data-clip src="assets/work/aurasell-ds/m-chart.mp4" poster="assets/work/aurasell-ds/m-chart.jpg" muted loop playsinline preload="none" aria-label="A bar chart rising into place"></video></div><p class="spd">Real speed</p></div><div><p class="k">Data</p><h3>Numbers arrive. They don’t appear.</h3><p>Charts reveal over <strong>1.1 seconds</strong> on a symmetric curve, so the eye follows the shape before reading the values.</p><p>I moved every chart in the app to <strong>one family</strong> built on the same tokens and motion, and retired the old chart library.</p></div></div>
-<div class="gap"></div>
-<div class="full rv"><div class="m stage"><video data-clip src="assets/work/aurasell-ds/k-orb.mp4" poster="assets/work/aurasell-ds/k-orb.jpg" muted loop playsinline preload="none" aria-label="The AI orb moving between its states: listening, thinking, reading, working and done"></video></div><p class="spd">Real speed</p></div>
-<div class="wrap c rv"><p class="kk">The orb</p><h3 class="hd sm">The AI has a presence, not a spinner.</h3><p class="lede">One field of dots with <strong>ten states</strong>, each moving differently, so you can tell at a glance whether it’s listening, thinking, working, or needs you. Uday built it; its colours come from the same tokens as everything else.</p></div>
+</section>
+
+<section class="ch ai" id="ai" aria-labelledby="ai-h">
+<div class="ai-wash" aria-hidden="true"></div>
+<div class="wrap c rv"><p class="eb ai-eb">The orb</p><h2 class="hd" id="ai-h">The AI has a <span class="ai-g">presence</span>, not a spinner.</h2><p class="lede">One field of dots with ten states, each moving differently. Uday built it, and its colours come from the same tokens as everything else.</p></div>
+<div class="full ai-f rv"><div class="ai-ring"><div class="m stage"><video data-clip src="assets/work/aurasell-ds/k-orb.mp4" poster="assets/work/aurasell-ds/k-orb.jpg" muted loop playsinline preload="none" aria-label="The AI orb moving between its states: listening, thinking, reading, working and done"></video></div></div><p class="spd">Real speed</p></div>
+<ul class="ai-3">
+  <li class="rv"><h3>Ten states</h3><p>Listening, thinking, reading, working, blocked, done and more, each with its own movement.</p></li>
+  <li class="rv" style="--d:.06s"><h3>Read at a glance</h3><p>You can tell whether it’s working or needs you without reading a word.</p></li>
+  <li class="rv" style="--d:.12s"><h3>One set of tokens</h3><p>Its colours come from the theme’s tokens, the same ones every other part uses.</p></li>
+</ul>
 </section>
 
 <section class="ch alt" id="sound" aria-labelledby="sd-h">
-<div class="wrap c rv"><p class="eb">Sound</p><h2 class="hd" id="sd-h">Heard once, then forgotten.</h2><p class="lede">Checkboxes, switches, radios, tabs and sliders each answer with a soft, struck tone. <strong>Direction is part of the sound.</strong></p></div>
+<div class="wrap wl rv"><p class="eb">Sound</p><h2 class="hd" id="sd-h">Heard once, then forgotten.</h2><p class="lede">Checkboxes, switches, radios, tabs and sliders each answer with a soft, struck tone. <strong>Direction is part of the sound.</strong></p></div>
 <div class="snd">
   <figure class="rv"><svg viewBox="0 0 160 90" role="img" aria-label="A waveform that strikes loud and fades"><path d="M14 45 L18 12 L22 76 L26 20 L30 70 L34 26 L38 64 L44 32 L50 58 L58 38 L66 52 L76 42 L88 48 L100 44 L116 46 L152 45" fill="none" stroke="var(--c-new)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg><figcaption>Switch on<small>The tone, struck</small></figcaption></figure>
   <figure class="rv" style="--d:.06s"><svg viewBox="0 0 160 90" role="img" aria-label="The same waveform reversed: it swells, then stops"><path d="M8 45 L44 46 L60 44 L72 48 L84 42 L94 52 L102 38 L110 58 L116 32 L122 64 L126 26 L130 70 L134 20 L138 76 L142 12 L146 45" fill="none" stroke="var(--c-new)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg><figcaption>Switch off<small>The same tone, backwards</small></figcaption></figure>
@@ -191,8 +198,7 @@
 </section>
 
 <section class="ch alt" id="keeping" aria-labelledby="kt-h">
-<div class="wrap c rv"><p class="eb">Keeping it true</p><h2 class="hd" id="kt-h">A system is only as good as its next change.</h2><p class="lede">The first version is the easy part. The hundredth pull request is the test, so the rules live where the work happens.</p></div>
-<div class="kt">
+<div class="pinh"><div class="pinh-h"><div class="rv"><p class="eb">Keeping it true</p><h2 class="hd" id="kt-h">A system is only as good as its next change.</h2><p class="lede">The first version is the easy part. The hundredth pull request is the test, so the rules live where the work happens.</p></div></div><div class="pinh-b"><div class="kt">
   <ol class="rv">
     <li><h3>A catalog that can’t go stale</h3><p>Every component has a live page. Its <strong>API tables are generated</strong> from the code, and a check fails when they fall behind.</p></li>
     <li><h3>Figma and code, compared</h3><p>The drift report names every difference. Where code keeps its own value on purpose, the exception is written down <strong>with its reason</strong>.</p></li>
@@ -207,6 +213,45 @@
       <div class="drow"><span class="mono">--highlight-muted-foreground</span><span class="chip"><i style="background:#372aac"></i>indigo-800</span><span class="chip"><i style="background:#312e81"></i>indigo-900</span></div>
     </div>
   </div>
+</div></div></div>
+</section>
+
+<section class="ch dk hl" id="rams" aria-labelledby="rm-h">
+<p class="giant rv">Less, but better.</p>
+<div class="wrap hl-top rv"><div><h2 class="hd sm" id="rm-h">Ten principles from Dieter Rams.</h2><p class="lede">Dieter Rams wrote ten principles of good design while he led design at Braun. We hold our screens to the same ten, and each one is behind a decision in core-ui.</p></div><div class="gal-ctl"><button type="button" aria-label="Previous principle"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3.5 5.5 9l5.5 5.5"/></svg></button><button type="button" aria-label="Next principle"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5 12.5 9 7 14.5"/></svg></button></div></div>
+<ol class="gal ten" aria-label="Rams’s ten principles, and the core-ui decision behind each"><li class="card pk"><span class="key" aria-hidden="true">1</span><div><h3>Innovative</h3><p>Every control answers with a soft, struck tone.</p></div></li><li class="card pk"><span class="key" aria-hidden="true">2</span><div><h3>Useful</h3><p>145 parts, each with a live example to copy.</p></div></li><li class="card pk"><span class="key" aria-hidden="true">3</span><div><h3>Aesthetic</h3><p>Three motion curves, each named for its job.</p></div></li><li class="card pk"><span class="key" aria-hidden="true">4</span><div><h3>Understandable</h3><p>Motion is never the only cue.</p></div></li><li class="card pk"><span class="key" aria-hidden="true">5</span><div><h3>Unobtrusive</h3><p>Sounds never pass a quarter of full volume.</p></div></li><li class="card pk"><span class="key" aria-hidden="true">6</span><div><h3>Honest</h3><p>Every gap between Figma and code is listed.</p></div></li><li class="card pk"><span class="key" aria-hidden="true">7</span><div><h3>Long-lasting</h3><p>Names describe the role, never the colour.</p></div></li><li class="card pk"><span class="key" aria-hidden="true">8</span><div><h3>Thorough</h3><p>11 lint rules check every pull request.</p></div></li><li class="card pk"><span class="key" aria-hidden="true">9</span><div><h3>Environmentally friendly</h3><p>A tab in the background stays silent.</p></div></li><li class="card pk"><span class="key on" aria-hidden="true">10</span><div><h3>As little design as possible</h3><p>Row hover, tabs and typing are instant.</p></div></li></ol>
+</section>
+
+<section class="ch alt" id="rams-skill" aria-labelledby="rk-h">
+<div class="wrap sp rv"><p class="eb">The rams skill</p><h2 class="hd" id="rk-h">A design review anyone can run.</h2><p class="lede">On 12 November I added <strong>rams</strong> to our coding agents’ skills. It reviews a screen against the ten principles, fixes what it finds and remembers what the team decides. A designer, an engineer or an agent can run it as the last pass before shipping.</p></div>
+<div class="verbs">
+  <div class="vb rv"><div class="vb-a rc" aria-hidden="true"><div class="rc-h"><span>Verdict</span><b>27<small>/40</small></b></div><div class="rc-f"><i class="p1">P1</i><span>Numbers run into their labels</span></div><div class="rc-f"><i class="p1">P1</i><span>Too many text styles</span></div><div class="rc-f"><i class="p2">P2</i><span>Five corner sizes for one role</span></div></div><span class="k">Judge</span><h3>Scores the screen on all ten</h3><p>Each principle gets a score from 0 to 4, with the exact element and value behind every finding.</p></div>
+  <div class="vb rv" style="--d:.06s"><div class="vb-a fx2" aria-hidden="true"><div class="fx-p"><small>Before</small><div class="fx-s bad"><i class="n"></i><i class="l"></i></div></div><div class="fx-p"><small>After</small><div class="fx-s"><i class="n"></i><i class="l"></i></div></div></div><span class="k">Refine</span><h3>Fixes it, then measures again</h3><p>Fixes go in order of how much they hurt the user. Then it measures again, so “aligned” always comes with a number.</p></div>
+  <div class="vb rv" style="--d:.12s"><div class="vb-a hr" aria-hidden="true"><p class="hr-t">The page canvas is never pure white; fields and cards may be</p><p class="hr-m">Decided 12 Nov</p><p class="hr-m">Scope: product</p></div><span class="k">Learn</span><h3>Remembers what the team decides</h3><p>When someone overrules a finding, it writes a house rule. Every later review follows it.</p></div>
+</div>
+<div class="rk-v">
+  <div class="wrap c rv"><p class="kk">In use</p><h3 class="hd sm">A developer refined a page with rams, without a designer.</h3></div>
+  <div class="full rv"><div class="m stage voice"><video data-clip src="assets/work/aurasell-ds/k-rams.mp4" poster="assets/work/aurasell-ds/k-rams.jpg" muted loop playsinline preload="none" aria-label="Sachin Kotni, staff UI engineer, talks through the sequence builder he refined with rams"></video><button class="unmute" type="button" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8h3l4-3.5v11L6 12H3z" fill="currentColor"/><path class="on" d="M13 7.2a4 4 0 0 1 0 5.6M15.4 5a7 7 0 0 1 0 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path class="off" d="m13.5 8 4 4m0-4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Play with sound</span></button></div><p class="spd">Sachin Kotni, staff UI engineer, on the sequence builder. Turn the sound on to hear Sachin.</p></div>
+  <div class="wrap rv"><blockquote class="q sq"><p>“I fell in love with this basically.”</p><p class="sq-s">“…Mayukh’s skill suggested me… I’m on a LinkedIn message… I clicked on plus… it suggested me that we should do something like a branch on a LinkedIn message and it says ‘LinkedIn message replied’.”</p><footer><b>Sachin Kotni</b><span>Staff UI Engineer</span></footer></blockquote></div>
+</div>
+<div class="rproof">
+  <div class="sc rv"><h3>I ran it on this page</h3><p class="sc-c">Its first finding was the one you’d notice yourself: big numbers ran into their labels at laptop width.</p>
+    <div class="sc-t" role="img" aria-label="The rams score for this page went from 27 to 32 out of 40"><b class="o">27</b><span aria-hidden="true">→</span><b>32</b><small>out of 40</small></div>
+    <div class="sc-rows">
+      <div class="sc-r" role="img" aria-label="Aesthetic, 2 to 3"><span class="nm">Aesthetic</span><span class="cells"><i class="b"></i><i class="b"></i><i class="a"></i><i></i></span><span class="v">2 → 3</span></div>
+      <div class="sc-r" role="img" aria-label="Understandable, 3 to 4"><span class="nm">Understandable</span><span class="cells"><i class="b"></i><i class="b"></i><i class="b"></i><i class="a"></i></span><span class="v">3 → 4</span></div>
+      <div class="sc-r" role="img" aria-label="Thorough, 1 to 3"><span class="nm">Thorough</span><span class="cells"><i class="b"></i><i class="a"></i><i class="a"></i><i></i></span><span class="v">1 → 3</span></div>
+      <div class="sc-r" role="img" aria-label="As little design as possible, 2 to 3"><span class="nm">As little design as possible</span><span class="cells"><i class="b"></i><i class="b"></i><i class="a"></i><i></i></span><span class="v">2 → 3</span></div>
+    </div>
+  </div>
+  <div class="hrs rv" style="--d:.08s"><h3>The team’s taste, written down</h3><p class="sc-c"><strong>17 house rules</strong> so far, from forms to meeting feeds. Five people have added to them or changed them.</p>
+    <ul>
+      <li><p>A badge whose fill cannot be told from the surface under it goes solid</p><small>Everywhere</small></li>
+      <li><p>Form actions sit on the leading edge under the last field, primary first, then secondary</p><small>Page forms</small></li>
+      <li><p>An AI panel sits on the chat surface token, not on the plain background</p><small>Chat and agent panels</small></li>
+    </ul>
+    <p class="hrs-q">Apple, Nothing and Braun set the bar for its scores. The rule it follows: borrow the decision, never the costume.</p>
+  </div>
 </div>
 </section>
 
@@ -219,7 +264,7 @@
   <div class="adp-c" id="adp"></div>
   <details><summary>Show the numbers</summary><table><thead><tr><th>Date</th><th>Files that hard-code a colour</th></tr></thead><tbody><tr><td>27 Sep</td><td>75</td></tr><tr><td>15 Oct</td><td>74</td></tr><tr><td>1 Nov</td><td>58</td></tr><tr><td>15 Nov</td><td>56</td></tr><tr><td>1 Dec</td><td>34</td></tr><tr><td>15 Dec</td><td>27</td></tr><tr><td>30 Dec</td><td>27</td></tr></tbody></table></details>
 </div>
-<div class="rs3"><div class="rv"><h3>New screens start on the system</h3><p><strong>239 new files</strong> since the 2 Dec cutover build on core-ui. None use the old kit.</p></div><div class="rv" style="--d:.06s"><h3>Mistakes are caught before review</h3><p><strong>11 lint rules</strong> check how core-ui is used on every pull request. In September there were none.</p></div><div class="rv" style="--d:.12s"><h3>Agents build with it too</h3><p>Coding agents get the system as skills. <strong>More than one in five</strong> web commits since the cutover was co-written with one.</p></div><div class="rv"><h3>One family of charts</h3><p>I moved all <strong>16 chart files</strong> onto core-ui charts, so every chart shares one look and one way to build it.</p></div><div class="rv" style="--d:.06s"><h3>The whole team builds on it</h3><p><strong>28 engineers</strong> changed screens built on core-ui since the cutover.</p></div><div class="rv" style="--d:.12s"><h3>One system under every screen</h3><p><strong>3,392 files</strong> now build on core-ui, so a fix to a part reaches every screen that uses it.</p></div></div>
+<ol class="rl"><li class="rv"><h3>New screens start on the system</h3><p><strong>239 new files</strong> since the 2 Dec cutover build on core-ui. None use the old kit.</p></li><li class="rv"><h3>Mistakes are caught before review</h3><p><strong>11 lint rules</strong> check how core-ui is used on every pull request. In September there were none.</p></li><li class="rv"><h3>Agents build with it too</h3><p>Coding agents get the system as skills. <strong>More than one in five</strong> web commits since the cutover was co-written with one.</p></li><li class="rv"><h3>One family of charts</h3><p>I moved all <strong>16 chart files</strong> onto core-ui charts, so every chart shares one look and one way to build it.</p></li><li class="rv"><h3>The whole team builds on it</h3><p><strong>28 engineers</strong> changed screens built on core-ui since the cutover.</p></li><li class="rv"><h3>One system under every screen</h3><p><strong>3,392 files</strong> now build on core-ui, so a fix to a part reaches every screen that uses it.</p></li></ol>
 </section>
 
 <section class="ch alt" id="reflection" aria-labelledby="rf-h">
@@ -251,6 +296,6 @@
 </footer>
 <script src="chrome.js?v=20261231c"></script>
 <script src="study.js?v=20261231c"></script>
-<script src="aurasell-ds.js?v=20261231d"></script>
+<script src="aurasell-ds.js?v=20261231g"></script>
 </body>
 </html>
