@@ -167,38 +167,34 @@
     layoutLanes(); addEventListener('resize', layoutLanes);
   }
 
-  // ---------- results: files on each system over time ----------
+  // ---------- results: files that hard-code a colour, over time ----------
   const adp = document.getElementById('adp');
   if (adp) {
-    const D = [['2026-09-27', 0, 2910], ['2026-10-15', 221, 3001], ['2026-11-01', 533, 2748], ['2026-11-15', 849, 2553], ['2026-12-01', 3076, 555], ['2026-12-15', 3279, 4], ['2026-12-23', 3392, 4]]
-      .map(([d, a, b]) => ({ t: Date.parse(d + 'T00:00:00Z'), d, a, b }));
-    const t0 = D[0].t, t1 = D[D.length - 1].t, YMAX = 3500;
+    const D = [['2026-09-27', 75], ['2026-10-15', 74], ['2026-11-01', 58], ['2026-11-15', 56], ['2026-12-01', 34], ['2026-12-15', 27], ['2026-12-30', 27]]
+      .map(([d, a]) => ({ t: Date.parse(d + 'T00:00:00Z'), d, a }));
+    const t0 = D[0].t, t1 = D[D.length - 1].t, YMAX = 80;
     const nice = (d) => { const x = new Date(d + 'T00:00:00Z'); return x.getUTCDate() + ' ' + x.toLocaleString('en-GB', { month: 'short', timeZone: 'UTC' }); };
     const tip = document.createElement('div'); tip.className = 'tip';
     const draw = () => {
       const W = adp.clientWidth, narrow = W < 560, H = Math.round(clamp(W * .42, 260, 400));
-      const m = { l: narrow ? 44 : 56, r: narrow ? 92 : 128, t: 28, b: 34 }, iw = W - m.l - m.r, ih = H - m.t - m.b;
+      const m = { l: narrow ? 36 : 48, r: narrow ? 72 : 108, t: 28, b: 34 }, iw = W - m.l - m.r, ih = H - m.t - m.b;
       const X = (t) => m.l + (t - t0) / (t1 - t0) * iw, Y = (v) => m.t + ih - v / YMAX * ih;
-      const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, height: H, role: 'img', 'aria-label': 'Line chart. core-ui rises from 0 files on 27 September to 3,392 on 23 December. The old UI kit falls from 2,910 to 4, most of it in the first week of December.' });
-      [0, 1000, 2000, 3000].forEach((v) => {
+      const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, height: H, role: 'img', 'aria-label': 'Line chart. Files that hard-code a colour fall from 75 on 27 September to 27 on 30 December, most of the drop in late November.' });
+      [0, 20, 40, 60, 80].forEach((v) => {
         el('line', { x1: m.l, x2: m.l + iw, y1: Y(v), y2: Y(v), stroke: 'var(--line)', 'stroke-width': 1 }, svg);
-        const tx = el('text', { x: m.l - 10, y: Y(v) + 4, 'text-anchor': 'end' }, svg); tx.textContent = v ? (narrow ? v / 1000 + 'K' : fmt(v)) : '0';
+        const tx = el('text', { x: m.l - 10, y: Y(v) + 4, 'text-anchor': 'end' }, svg); tx.textContent = String(v);
       });
       ['2026-10-01', '2026-11-01', '2026-12-01'].forEach((d) => { const tx = el('text', { x: X(Date.parse(d + 'T00:00:00Z')), y: H - 8, 'text-anchor': 'middle' }, svg); tx.textContent = nice(d).split(' ')[1]; });
       const cx = X(Date.parse('2026-12-02T00:00:00Z'));
       el('line', { x1: cx, x2: cx, y1: m.t - 6, y2: m.t + ih, stroke: 'var(--ink-2)', 'stroke-width': 1.5, 'stroke-dasharray': '6 4' }, svg);
       const ct = el('text', { x: cx - 8, y: m.t - 12, 'text-anchor': 'end' }, svg); ct.textContent = 'Cutover, 2 Dec';
-      const line = (key, col) => el('path', { d: D.map((p, i) => (i ? 'L' : 'M') + X(p.t).toFixed(1) + ' ' + Y(p[key]).toFixed(1)).join(' '), fill: 'none', stroke: col, 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
-      line('b', 'var(--c-old)'); line('a', 'var(--c-new)');
+      el('path', { d: D.map((p, i) => (i ? 'L' : 'M') + X(p.t).toFixed(1) + ' ' + Y(p.a).toFixed(1)).join(' '), fill: 'none', stroke: 'var(--c-new)', 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
       const end = D[D.length - 1];
-      [['a', 'var(--c-new)', 'core-ui'], ['b', 'var(--c-old)', 'Old UI kit']].forEach(([key, col, name]) => {
-        el('circle', { cx: X(end.t), cy: Y(end[key]), r: 4, fill: col, stroke: 'var(--alt)', 'stroke-width': 2 }, svg);
-        const l = el('text', { x: X(end.t) + 12, y: Y(end[key]) - 3, class: 'lab' }, svg); l.textContent = name;
-        const v = el('text', { x: X(end.t) + 12, y: Y(end[key]) + 14 }, svg); v.textContent = fmt(end[key]) + ' files';
-      });
+      el('circle', { cx: X(end.t), cy: Y(end.a), r: 4, fill: 'var(--c-new)', stroke: 'var(--alt)', 'stroke-width': 2 }, svg);
+      const l = el('text', { x: X(end.t) + 12, y: Y(end.a) - 3, class: 'lab' }, svg); l.textContent = end.a + ' files';
+      const v = el('text', { x: X(end.t) + 12, y: Y(end.a) + 14 }, svg); v.textContent = 'from ' + D[0].a;
       const hair = el('line', { y1: m.t, y2: m.t + ih, stroke: 'var(--ink-2)', 'stroke-width': 1, opacity: 0 }, svg);
       const da = el('circle', { r: 5, fill: 'var(--c-new)', stroke: 'var(--alt)', 'stroke-width': 2, opacity: 0 }, svg);
-      const db = el('circle', { r: 5, fill: 'var(--c-old)', stroke: 'var(--alt)', 'stroke-width': 2, opacity: 0 }, svg);
       const hit = el('rect', { x: m.l - 10, y: 0, width: iw + 20, height: H, fill: 'transparent' }, svg);
       const at = (clientX) => {
         const r = svg.getBoundingClientRect(), x = (clientX - r.left) * (W / r.width);
@@ -206,14 +202,13 @@
         const px = X(best.t);
         hair.setAttribute('x1', px); hair.setAttribute('x2', px); hair.setAttribute('opacity', .5);
         da.setAttribute('cx', px); da.setAttribute('cy', Y(best.a)); da.setAttribute('opacity', 1);
-        db.setAttribute('cx', px); db.setAttribute('cy', Y(best.b)); db.setAttribute('opacity', 1);
-        tip.innerHTML = `<b>${nice(best.d)}</b><i><span class="sw2" style="background:var(--c-new)"></span>core-ui ${fmt(best.a)} files</i><i><span class="sw2" style="background:var(--c-old)"></span>Old UI kit ${fmt(best.b)} files</i>`;
+        tip.innerHTML = `<b>${nice(best.d)}</b><i><span class="sw2" style="background:var(--c-new)"></span>${best.a} files hard-code a colour</i>`;
         tip.classList.add('on');
         const sx = r.width / W, left = clamp(px * sx + 14, 0, r.width - tip.offsetWidth);
         tip.style.left = (px * sx + 14 + tip.offsetWidth > r.width ? px * sx - tip.offsetWidth - 14 : left) + 'px';
         tip.style.top = (m.t * sx) + 'px';
       };
-      const off = () => { tip.classList.remove('on'); [hair, da, db].forEach((n) => n.setAttribute('opacity', 0)); };
+      const off = () => { tip.classList.remove('on'); [hair, da].forEach((n) => n.setAttribute('opacity', 0)); };
       hit.addEventListener('pointermove', (e) => at(e.clientX)); hit.addEventListener('pointerleave', off);
       adp.replaceChildren(svg, tip);
     };

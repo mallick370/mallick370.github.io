@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="header.css?v=20261231c">
 <link rel="stylesheet" href="study.css?v=20261231c">
 <link rel="stylesheet" href="transition.css?v=20261231c">
-<link rel="stylesheet" href="aurasell-ds.css?v=20261231l">
+<link rel="stylesheet" href="aurasell-ds.css?v=20261231m">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="cs">
@@ -68,7 +68,7 @@
 </section>
 
 <section class="ch" id="overview" aria-label="Overview">
-<div class="wrap"><dl class="facts rv"><div><dt>My role</dt><dd>Product designer on the system: foundations, Figma alignment, motion, sound and charts. I shipped my own work in code.</dd></div><div><dt>Team</dt><dd>Uday Vunnam led engineering. Satej Bidvai, Divanshu Aggarwal and 30 engineers moved their screens across.</dd></div><div><dt>Timeline</dt><dd>Oct 2026 – today</dd></div><div><dt>Outcome</dt><dd>The old UI kit is retired. Most of the app used it; four files still do.</dd></div></dl></div>
+<div class="wrap"><dl class="facts rv"><div><dt>My role</dt><dd>Product designer on the system: foundations, Figma alignment, motion, sound and charts. I shipped my own work in code.</dd></div><div><dt>Team</dt><dd>Uday Vunnam led engineering. Satej Bidvai, Divanshu Aggarwal and 30 engineers moved their screens across.</dd></div><div><dt>Timeline</dt><dd>Oct 2026 – today</dd></div><div><dt>Outcome</dt><dd>New screens start from core-ui: 145 documented parts, with 11 lint rules checking every pull request.</dd></div></dl></div>
 </section>
 
 <section class="ch dk" id="role" aria-labelledby="role-h">
@@ -211,15 +211,15 @@
 </section>
 
 <section class="ch" id="results" aria-labelledby="rs-h">
-<div class="wrap c rv"><p class="eb">Results</p><h2 class="hd" id="rs-h">One product again.</h2></div>
-<div class="rs-n rv" role="img" aria-label="Files on the old UI kit: 2,910 in September, 4 today"><div><b class="o">2,910</b><small>September</small></div><span>→</span><div><b class="n">4</b><small>Today</small></div></div>
-<p class="rs-cap rv">Files still built on the old UI kit. In September that was most of the app. Today four are left.</p>
+<div class="wrap c rv"><p class="eb">Results</p><h2 class="hd" id="rs-h">Engineers build with it, not around it.</h2></div>
+<div class="rs-n rv" role="img" aria-label="Parts documented in the catalog: none in September, 145 today"><div><b class="o">0</b><small>September</small></div><span>→</span><div><b class="n">145</b><small>Today</small></div></div>
+<p class="rs-cap rv">Parts in the catalog, each with a live example to copy and a guide on when to use it and what to watch for.</p>
 <div class="adp rv">
-  <div class="adp-h"><h3>Most of the move happened in the last two weeks of November</h3><p>Files in the web app by the system they import, on main</p></div>
+  <div class="adp-h"><h3>Engineers stopped picking colours by hand</h3><p>Files in the web app that hard-code a colour, on main</p></div>
   <div class="adp-c" id="adp"></div>
-  <details><summary>Show the numbers</summary><table><thead><tr><th>Date</th><th>core-ui</th><th>Old UI kit</th><th>Old chart library</th></tr></thead><tbody><tr><td>27 Sep</td><td>0</td><td>2,910</td><td>13</td></tr><tr><td>15 Oct</td><td>221</td><td>3,001</td><td>16</td></tr><tr><td>1 Nov</td><td>533</td><td>2,748</td><td>11</td></tr><tr><td>15 Nov</td><td>849</td><td>2,553</td><td>11</td></tr><tr><td>1 Dec</td><td>3,076</td><td>555</td><td>0</td></tr><tr><td>15 Dec</td><td>3,279</td><td>4</td><td>0</td></tr><tr><td>23 Dec</td><td>3,392</td><td>4</td><td>0</td></tr></tbody></table></details>
+  <details><summary>Show the numbers</summary><table><thead><tr><th>Date</th><th>Files that hard-code a colour</th></tr></thead><tbody><tr><td>27 Sep</td><td>75</td></tr><tr><td>15 Oct</td><td>74</td></tr><tr><td>1 Nov</td><td>58</td></tr><tr><td>15 Nov</td><td>56</td></tr><tr><td>1 Dec</td><td>34</td></tr><tr><td>15 Dec</td><td>27</td></tr><tr><td>30 Dec</td><td>27</td></tr></tbody></table></details>
 </div>
-<div class="rs3"><div class="rv"><h3>One system under every screen</h3><p><strong>3,392 files</strong> now build on core-ui, up from none.</p></div><div class="rv" style="--d:.06s"><h3>One family of charts</h3><p>I moved all <strong>16 chart files</strong> off the second library.</p></div><div class="rv" style="--d:.12s"><h3>Moved by the people who own the code</h3><p><strong>30 engineers</strong> moved their own screens onto the system.</p></div></div>
+<div class="rs3"><div class="rv"><h3>New screens start on the system</h3><p><strong>239 new files</strong> since the 2 Dec cutover build on core-ui. None use the old kit.</p></div><div class="rv" style="--d:.06s"><h3>Mistakes are caught before review</h3><p><strong>11 lint rules</strong> check how core-ui is used on every pull request. In September there were none.</p></div><div class="rv" style="--d:.12s"><h3>Agents build with it too</h3><p>Coding agents get the system as skills. <strong>More than one in five</strong> web commits since the cutover was co-written with one.</p></div><div class="rv"><h3>One family of charts</h3><p>I moved all <strong>16 chart files</strong> onto core-ui charts, so every chart shares one look and one way to build it.</p></div><div class="rv" style="--d:.06s"><h3>The whole team builds on it</h3><p><strong>28 engineers</strong> changed screens built on core-ui since the cutover.</p></div><div class="rv" style="--d:.12s"><h3>One system under every screen</h3><p><strong>3,392 files</strong> now build on core-ui, so a fix to a part reaches every screen that uses it.</p></div></div>
 </section>
 
 <section class="ch alt" id="reflection" aria-labelledby="rf-h">
@@ -231,8 +231,8 @@
       <p>For those weeks, only code review kept new screens on the system’s motion. Next time, the guardrail ships in the same pull request as the thing it guards.</p>
     </div>
     <div class="gapv rv" style="--d:.08s"><span class="k">02</span><h3>Measure from day one.</h3>
-      <div class="spark" role="img" aria-label="The adoption curve, drawn as dashes until today: it was rebuilt from history, not watched live"><svg viewBox="0 0 300 70" preserveAspectRatio="none"><path d="M0 68 L62 64 L118 58 L162 54 L190 7 L236 4 L300 1" fill="none" stroke="var(--c-new)" stroke-width="2" stroke-dasharray="5 5" vector-effect="non-scaling-stroke"/></svg></div>
-      <p>I rebuilt the adoption curve above from git history after the fact. A live count from the first week would have shown which teams were stuck while it still mattered.</p>
+      <div class="spark" role="img" aria-label="A curve drawn as dashes until today: the results were rebuilt from history, not watched live"><svg viewBox="0 0 300 70" preserveAspectRatio="none"><path d="M0 68 L62 64 L118 58 L162 54 L190 7 L236 4 L300 1" fill="none" stroke="var(--c-new)" stroke-width="2" stroke-dasharray="5 5" vector-effect="non-scaling-stroke"/></svg></div>
+      <p>I rebuilt every number in the results from git history after the fact. A live count from the first week would have shown which teams were stuck while it still mattered.</p>
     </div>
   </div>
 </div>
@@ -251,6 +251,6 @@
 </footer>
 <script src="chrome.js?v=20261231c"></script>
 <script src="study.js?v=20261231c"></script>
-<script src="aurasell-ds.js?v=20261231c"></script>
+<script src="aurasell-ds.js?v=20261231d"></script>
 </body>
 </html>
