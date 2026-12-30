@@ -16,26 +16,24 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..600&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/work/fV4goKh9ADugt5x0AKAUuxVpZ3U.png" fetchpriority="high">
-<link rel="stylesheet" href="chrome.css?v=20261231b">
-<link rel="stylesheet" href="study.css?v=20261231b">
-<link rel="stylesheet" href="transition.css?v=20261231b">
+<link rel="stylesheet" href="chrome.css?v=20261231c">
+<link rel="stylesheet" href="header.css?v=20261231c">
+<link rel="stylesheet" href="study.css?v=20261231c">
+<link rel="stylesheet" href="transition.css?v=20261231c">
 <style>:root{--acc:#5b44ba}</style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="cs">
-<script src="transition.js?v=20261231b"></script>
+<script src="transition.js?v=20261231c"></script>
 <a class="skip" href="#overview">Skip to the case study</a>
-<header class="gn">
-  <a class="wm" href="index.html">Mayukh Mallick</a>
-  <a href="index.html#work">Work</a>
-  <a class="hide-s" href="about.html">About</a>
-  <a class="hide-s" href="https://drive.google.com/file/d/1-JZFGbHOA5dz-EjMepoAYr3hyfAK_iZG/view?usp=sharing" target="_blank" rel="noopener">Resume</a>
+<header class="sh sticky">
+  <a class="sh-home" href="index.html" aria-label="Mayukh Mallick, home"><svg class="sh-mark" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="7" height="7" rx="1.6"/><rect x="11" y="2" width="7" height="7" rx="3.5"/><rect x="2" y="11" width="7" height="7" rx="1.6"/><path d="M11 11h7v7h-3.5A3.5 3.5 0 0 1 11 14.5z"/></svg><span class="sh-path"><span class="sh-name">Mayukh Mallick</span><span class="sh-sep" aria-hidden="true">/</span><span class="sh-here">Litmus Design System</span></span></a>
+  <div class="sh-r"><nav class="sh-nav" aria-label="Site"><a href="index.html#work">Work</a><a href="about.html" class="sh-opt">About</a><a href="https://drive.google.com/file/d/1-JZFGbHOA5dz-EjMepoAYr3hyfAK_iZG/view?usp=sharing" class="sh-opt" target="_blank" rel="noopener">Resume</a></nav><button class="sh-cta" id="contactBtn" type="button">Get in touch</button></div>
 </header>
+
 <div class="ln">
   <div class="ln-in">
-    <p class="ln-t"><a href="#top">Litmus Design System</a></p>
     <nav aria-label="Chapters"><a href="#overview">Overview</a><a href="#problem">Problem</a><a href="#start">Process</a><a href="#system">The system</a><a href="#lessons">Lessons</a></nav>
-    <button class="ln-btn" id="contactBtn" type="button">Get in touch</button>
   </div>
   <div class="ln-prog" aria-hidden="true"></div>
 </div>
@@ -45,7 +43,7 @@
   <div class="wrap c hero-txt">
     <p class="eb">Litmus Design System · ChaosNative</p>
     <h1 class="hd" id="hero-h">One language for every screen.</h1>
-    <p class="lede">With two engineers, I turned a scatter of one-off screens into a shared language: <strong>a colour system, a component library and a theme</strong> that re-skins the product in a snap.</p>
+    <p class="lede">With two engineers, I turned one-off screens into a shared language: <strong>colours, components and a theme</strong> that re-skins the product in a snap.</p>
   </div>
   <div class="hero-m"><div class="m"><img src="assets/work/fV4goKh9ADugt5x0AKAUuxVpZ3U.png" alt="LitmusChaos design system cover" fetchpriority="high" decoding="async"></div></div>
 </section>
@@ -59,22 +57,22 @@
 <section class="stm" aria-label="In short"><div class="stm-in"><p>Visual language is like any other language. When it isn’t shared, misunderstandings start, and as a team grows, the gaps compound.</p></div></section>
 
 <section class="ch" id="problem">
-<div class="wrap c rv"><p class="eb">The problem</p><h2 class="hd">One-offs are fine. Until they pile up.</h2><p class="lede">In software we often ship one-off solutions, sometimes against the clock, sometimes because we haven’t agreed on a way forward yet. They aren’t bad on their own. But without a solid foundation under them, <strong>they turn into technical and design debt we pay back later</strong>.</p></div><div class="wrap"><div class="two rv"><p class=cp>Design has always been largely about systems: creating products in a scalable, repeatable way.</p><p class=cp>A unified system builds <strong>better</strong>, because a consistent experience is easier for users to understand, and <strong>faster</strong>, because it gives everyone a common language to work with.</p></div></div>
+<div class="wrap c rv"><p class="eb">The problem</p><h2 class="hd">One-offs are fine. Until they pile up.</h2><p class="lede">Without a shared foundation, quick fixes turn into <strong>design and technical debt</strong>. A system builds <strong>better</strong> and <strong>faster</strong>.</p></div>
 </section>
 <section class="ch alt" id="why">
-<div class="wrap c rv"><p class="eb">Why a system</p><h2 class="hd">The company had outgrown its screens.</h2><p class="lede">We had grown a lot over the years, and clearly needed more efficient ways to guide our collective effort. The symptoms showed up inside our organisation, but they are software-industry problems.</p></div><div class="wrap"><div class="cards" style="--n:2"><div class="tile rv" style="--d:0.00s"><span class=k>01</span><h3>Many designers, many stakeholders</h3><p>Software is built by teams, sometimes very large ones, and coherence gets harder with every person involved. Over time, however small or consistent the team, new solutions and styles drift the experience apart.</p></div><div class="tile rv" style="--d:0.08s"><span class=k>02</span><h3>Software is a continuum</h3><p>Unlike physical products, software doesn’t wear out and get replaced. Code and designs from years ago live on long after the product has moved on, and they need constant maintenance.</p></div></div></div>
+<div class="wrap c rv"><p class="eb">Why a system</p><h2 class="hd sm">The company had outgrown its screens.</h2></div><div class="wrap"><div class="cards" style="--n:2"><div class="tile rv" style="--d:0.00s"><span class=k>01</span><h3>Many designers, many stakeholders</h3><p>Every new person and style pulls the experience further apart.</p></div><div class="tile rv" style="--d:0.08s"><span class=k>02</span><h3>Software is a continuum</h3><p>Old screens live on long after the product moves on, and need upkeep.</p></div></div></div>
 </section>
 <section class="ch" id="start">
-<div class="wrap c rv"><p class="eb">Getting started</p><h2 class="hd">Two weeks. Every screen.</h2><p class="lede">I teamed up with two talented front-end engineers, who walked me through the constraints: how JavaScript objects and variables work, and how React theming does. We cleared our calendars and, for around two weeks, went through <strong>every design of every product</strong>, noting the common elements and colour schemes. Then we planned the system.</p></div>
+<div class="wrap c rv"><p class="eb">Getting started</p><h2 class="hd">Two weeks. Every screen.</h2><p class="lede">Two front-end engineers and I audited <strong>every design of every product</strong>, noting shared elements and colours. Then we planned the system.</p></div>
 </section>
 <section class="ch alt" id="system">
-<div class="wrap c rv"><p class="eb">Building it</p><h2 class="hd">Foundation. Components. Library.</h2><p class="lede">Three layers, each one built on the last.</p></div><div class="gap"></div><div class="seq"><div class="seq-m"><div class="m"><img class="fr padded" src="assets/work/EbQnMl1hU38bJR0YaWKt1hLXsA.png" alt="Colour palette, shadows and icon foundations" loading="lazy" decoding="async"><img class="fr padded" src="assets/work/3bQ8uD9T7zEdpZgSrlfvugt4ug.png" alt="Component sheet: buttons, inputs, tables" loading="lazy" decoding="async"><img class="fr padded" src="assets/work/ZRXB1Z1BoVmjm98qpnJT2pjKBg.png" alt="The compiled component library" loading="lazy" decoding="async"></div><div class="seq-dots" aria-hidden="true"><i></i><i></i><i></i></div></div><div class="seq-steps"><div class="step on"><p class="k">Step 1 · Foundation</p><h3>Lay the common ground.</h3><p>Across products the same things kept appearing, like buttons and input fields, differing only in colour, iconography and small details. So I started with what they share: <strong>a colour system, shadows and iconography</strong>.</p></div><div class="step"><p class="k">Step 2 · Components</p><h3>Agree on the parts.</h3><p>We couldn’t tell how each team had built its components: one product had a <strong>container</strong> where another used a <strong>grid</strong>. The engineers suggested standardising on a common JavaScript library, and we chose <strong>Material Design</strong>. Its component guide told us which components we needed, so I could assign their properties and create variants.</p></div><div class="step"><p class="k">Step 3 · Library</p><h3>Compile the library.</h3><p>Every component went into one master file that we referred to throughout the design process. <strong>Within a week or two we saw huge leaps in productivity</strong> when iterating on designs, and the library now guides the design of upcoming products.</p></div></div></div><div class="wrap"><div class="dec rv"><div><h3>The decision</h3><p>Standardise on one JavaScript library, Material Design, instead of each team’s own components.</p></div><div><h3>Why</h3><p>Its component guide made it clear which components we definitely needed, and what properties each should have.</p></div><div><h3>The payoff</h3><p>Engineers and designers now share a common language, in Figma and in code.</p></div></div></div>
+<div class="wrap c rv"><p class="eb">Building it</p><h2 class="hd sm">Foundation. Components. Library.</h2></div><div class="gap"></div><div class="seq"><div class="seq-m"><div class="m"><img class="fr padded" src="assets/work/EbQnMl1hU38bJR0YaWKt1hLXsA.png" alt="Colour palette, shadows and icon foundations" loading="lazy" decoding="async"><img class="fr padded" src="assets/work/3bQ8uD9T7zEdpZgSrlfvugt4ug.png" alt="Component sheet: buttons, inputs, tables" loading="lazy" decoding="async"><img class="fr padded" src="assets/work/ZRXB1Z1BoVmjm98qpnJT2pjKBg.png" alt="The compiled component library" loading="lazy" decoding="async"></div><div class="seq-dots" aria-hidden="true"><i></i><i></i><i></i></div></div><div class="seq-steps"><div class="step on"><p class="k">Step 1 · Foundation</p><h3>Lay the common ground.</h3><p><strong>Colour, shadows and icons</strong>, the things every product shared.</p></div><div class="step"><p class="k">Step 2 · Components</p><h3>Agree on the parts.</h3><p>One team’s <strong>container</strong> was another’s <strong>grid</strong>. We standardised on <strong>Material Design</strong> and built variants on it.</p></div><div class="step"><p class="k">Step 3 · Library</p><h3>Compile the library.</h3><p>One master file. <strong>Within a week or two, huge leaps in productivity.</strong></p></div></div></div><div class="wrap"><div class="dec rv"><div><h3>The decision</h3><p>One library, Material Design, instead of each team’s own components.</p></div><div><h3>Why</h3><p>Its guide told us exactly which components and properties we needed.</p></div><div><h3>The payoff</h3><p>Designers and engineers share one language, in Figma and in code.</p></div></div></div>
 </section>
 <section class="ch" id="theming">
-<div class="wrap c rv"><p class="eb">Theming</p><h2 class="hd">Re-skin the product in a snap.</h2><p class="lede">Re-colouring every element to a partner company’s colour guide, like Accenture’s <strong>asure</strong> or Nagarro’s <strong>nsure</strong>, used to take weeks. With the library, it takes a snap of the fingers. Thanos-style.</p></div><div class="gap"></div><div class="wrap stat rv"><b class="gt long">Weeks → a snap</b><span class="cap">to re-skin the product for a partner</span></div>
+<div class="wrap c rv"><p class="eb">Theming</p><h2 class="hd">Re-skin the product in a snap.</h2><p class="lede">Re-colouring for partners like Accenture’s <strong>asure</strong> or Nagarro’s <strong>nsure</strong> used to take weeks. Now it’s a snap. Thanos-style.</p></div><div class="gap"></div><div class="wrap stat rv"><b class="gt long">Weeks → a snap</b><span class="cap">to re-skin the product for a partner</span></div>
 </section>
 <section class="ch alt" id="lessons">
-<div class="wrap c rv"><p class="eb">What I learned</p><h2 class="hd">Worth the investment.</h2><p class="lede">It meant redesigning and rebuilding the majority of the views in our software, and it needed effort from many product teams. Like any project, there are things I’d do differently. But creating our design language system was a huge leap forward.</p></div><div class="wrap"><div class="cards" style="--n:3"><div class="tile rv" style="--d:0.00s"><span class=k>01</span><h3>Ship together</h3><p>Because design language and code are shared, we build and release features on all platforms at roughly the same time.</p></div><div class="tile rv" style="--d:0.08s"><span class=k>02</span><h3>Build faster</h3><p>Product engineers focus on feature logic rather than view code.</p></div><div class="tile rv" style="--d:0.16s"><span class=k>03</span><h3>Look ahead</h3><p>With the system in place, we can focus on the user experiences and concepts we want to create next.</p></div></div></div><div class="wrap c rv"><a class="lk" href="https://www.figma.com/community/file/975850110250041216" target="_blank" rel="noopener">Open the file in Figma Community ↗</a></div>
+<div class="wrap c rv"><p class="eb">What I learned</p><h2 class="hd">Worth the investment.</h2><p class="lede">It meant rebuilding most of our views across many teams. It was a huge leap forward.</p></div><div class="wrap"><div class="cards" style="--n:3"><div class="tile rv" style="--d:0.00s"><span class=k>01</span><h3>Ship together</h3><p>Features release on every platform at about the same time.</p></div><div class="tile rv" style="--d:0.08s"><span class=k>02</span><h3>Build faster</h3><p>Engineers focus on logic, not view code.</p></div><div class="tile rv" style="--d:0.16s"><span class=k>03</span><h3>Look ahead</h3><p>The team spends its time on what comes next.</p></div></div></div><div class="wrap c rv"><a class="lk" href="https://www.figma.com/community/file/975850110250041216" target="_blank" rel="noopener">Open the file in Figma Community ↗</a></div>
 </section>
 
 <section class="ch" aria-labelledby="next-h">
@@ -88,7 +86,7 @@
     <nav aria-label="Footer"><a href="index.html#work">All work</a><a href="about.html">About</a><a href="https://drive.google.com/file/d/1-JZFGbHOA5dz-EjMepoAYr3hyfAK_iZG/view?usp=sharing" target="_blank" rel="noopener">Resume</a></nav>
   </div>
 </footer>
-<script src="chrome.js?v=20261231b"></script>
-<script src="study.js?v=20261231b"></script>
+<script src="chrome.js?v=20261231c"></script>
+<script src="study.js?v=20261231c"></script>
 </body>
 </html>

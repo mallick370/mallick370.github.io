@@ -1,0 +1,49 @@
+/* ---------- the site header: one bar, the same on every page ----------
+   Mark and "Mayukh Mallick / page" on the left; Work, About, Resume and Get in touch on the right.
+   The sketchbook's title bar is the model: 48px, 13px type, an ink button. .sh.dark for dark pages. */
+.sh {
+  --sh-bg: rgba(255, 254, 252, .86); --sh-ink: #23211e; --sh-dim: #6b655d; --sh-line: #e6e1d8; --sh-hover: #f1ede6;
+  --sh-cta: #23211e; --sh-cta-ink: #fff; --sh-cta-hover: #3a3733;
+  position: fixed; inset: 0 0 auto; z-index: 30; height: 48px; box-sizing: border-box;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 10px 0 14px;
+  font: 400 13px/1 "Host Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; letter-spacing: -.005em;
+  color: var(--sh-ink); background: var(--sh-bg); box-shadow: inset 0 -1px 0 var(--sh-line);
+  -webkit-backdrop-filter: saturate(160%) blur(16px); backdrop-filter: saturate(160%) blur(16px);
+  -webkit-font-smoothing: antialiased;
+}
+.sh.dark {
+  --sh-bg: rgba(22, 21, 20, .82); --sh-ink: #f5f3ef; --sh-dim: #a39e96; --sh-line: rgba(255, 255, 255, .1); --sh-hover: rgba(255, 255, 255, .1);
+  --sh-cta: #f5f3ef; --sh-cta-ink: #1d1c1b; --sh-cta-hover: #fff;
+}
+.sh.sticky { position: sticky; top: 0; }
+.sh a { color: inherit; text-decoration: none; }
+.sh-home { display: flex; align-items: center; gap: 10px; min-width: 0; font-weight: 500; }
+.sh-mark { width: 20px; height: 20px; fill: currentColor; flex: none; }
+.sh-path { display: flex; gap: 6px; min-width: 0; white-space: nowrap; }
+.sh-name, .sh-sep { color: var(--sh-dim); }
+.sh-here { overflow: hidden; text-overflow: ellipsis; }
+.sh-r { display: flex; align-items: center; gap: 8px; flex: none; }
+.sh-tools { display: flex; align-items: center; gap: 4px; }
+.sh-nav { display: flex; align-items: center; gap: 2px; }
+.sh-nav a { display: flex; align-items: center; height: 32px; padding: 0 10px; border-radius: 8px; font-weight: 500; transition: background-color .15s; }
+.sh-nav a:hover { background: var(--sh-hover); }
+.sh-nav a[aria-current] { background: var(--sh-hover); }
+.sh-cta {
+  appearance: none; border: 0; cursor: pointer; height: 32px; padding: 0 14px; border-radius: 8px;
+  font: 500 13px/1 "Host Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  color: var(--sh-cta-ink); background: var(--sh-cta); transition: transform .1s ease-out, background-color .15s;
+}
+.sh-cta:hover { background: var(--sh-cta-hover); }
+.sh-cta:active { transform: scale(.97); }
+.sh :focus-visible { outline: 2px solid #2f7cf6; outline-offset: 2px; border-radius: 8px; }
+.sh .tool { color: var(--sh-ink); }
+@media (max-width: 760px) {
+  .sh { padding: 0 8px 0 12px; gap: 10px; }
+  .sh-name, .sh-sep { display: none; }
+  .sh-nav a.sh-opt { display: none; }
+  .sh-tools { display: none; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .sh { --sh-bg: #fffefc; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .sh.dark { --sh-bg: #161514; }
+}

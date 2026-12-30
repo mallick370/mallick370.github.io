@@ -117,7 +117,7 @@ body.cnv .tb-zoom { opacity: 1; }
   text-shadow: 0 1px 0 rgba(255,255,255,.09);
 }
 .sticky.cover-note { position: absolute; right: 26px; bottom: 92px; width: 150px; height: 150px; --r: 5deg; padding: 14px 14px 12px; }
-.sh { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
+.pg-sh { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
 
 .back { transform: rotateY(180deg); background-color: var(--board); background-image: var(--noise), repeating-linear-gradient(90deg, rgba(0,0,0,.09) 0 1px, transparent 1px 3px); border-radius: 11px 3px 3px 11px; }
 .ep { /* the endpaper glued inside the cover */
