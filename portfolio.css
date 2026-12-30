@@ -200,9 +200,10 @@ a { color: inherit; }
 .wheel .t2 { top: 76px; max-width: 420px; }
 .wcard { position: absolute; left: 0; top: 0; width: var(--ww); height: var(--wh); will-change: transform; font-size: calc(var(--ww) / 26); }
 .wcard .case { border-radius: 1.2em; box-shadow: inset 0 0 0 .1em rgba(255, 255, 255, .75), 0 1.4em 2.4em rgba(0, 0, 0, .22); }
-.wcard .label { height: 5em; font-size: .9em; }
-.wcard .well { top: 7.6em; }
-.wcard .well img { object-position: 0 0; }
+/* landscape cases, so every screen shows whole: a slim label over a 16:9 window */
+.wcard .label { left: 1em; right: 1em; top: 1em; height: 3em; padding: 0 .8em; align-items: center; border-width: .24em; }
+.wcard .well { left: 1em; right: 1em; top: 4.8em; bottom: 1em; background: #fbfaf8; }
+.wcard .well img { inset: .35em; width: calc(100% - .7em); height: calc(100% - .7em); object-fit: contain; object-position: 50% 50%; border-radius: .15em; }
 
 /* =====================================================================
    2 · selected work: one column holds still and names the project in view,

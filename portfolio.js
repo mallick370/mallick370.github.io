@@ -59,7 +59,7 @@
     geo.cy = phone ? 0.61 : 0.5;
     stage.style.setProperty('--cs', geo.cs.toFixed(3));
     geo.k = clamp(Math.min(sw / 1440, sh / 900), phone ? 0.55 : 0.7, 1.25);
-    geo.R = 1400 * geo.k; geo.ww = 150 * geo.k; geo.wh = geo.ww * 420 / 260;
+    geo.R = 1400 * geo.k; geo.ww = 250 * geo.k; geo.wh = geo.ww * 0.758;   // screens are landscape: a 16:9 window under a slim label
     wheelEl.style.setProperty('--ww', geo.ww.toFixed(1) + 'px'); wheelEl.style.setProperty('--wh', geo.wh.toFixed(1) + 'px');
     slots.forEach((el) => { el.style.setProperty('--ww', geo.ww.toFixed(1) + 'px'); el.style.setProperty('--wh', geo.wh.toFixed(1) + 'px'); });
     geo.top = story.offsetTop;
@@ -183,7 +183,7 @@
     if (seat > 0) {
       const a = slotAngle(a0, 0), [x, y] = slotCentre(a, wy);
       const cx = geo.sw / 2, cy = geo.sh * geo.cy;
-      tx = (x - cx) * seat; ty = (y - cy) * seat; sc = lerp(1, geo.ww / (260 * geo.cs), seat); rz = a * seat;
+      tx = (x - cx) * seat; ty = (y - cy) * seat; sc = lerp(1, geo.wh / (420 * geo.cs), seat); rz = a * seat;
     }
     if (reduce) op = 1 - up(p, 8300, 8800);
     cardwrap.style.transform = `translate(${tx.toFixed(1)}px,${ty.toFixed(1)}px) rotate(${rz.toFixed(2)}deg) scale(${sc.toFixed(4)})`;
