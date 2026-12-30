@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="header.css?v=20261231c">
 <link rel="stylesheet" href="study.css?v=20261231c">
 <link rel="stylesheet" href="transition.css?v=20261231c">
-<link rel="stylesheet" href="aurasell-ds.css?v=20261231m">
+<link rel="stylesheet" href="aurasell-ds.css?v=20261231n">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="cs">
@@ -32,7 +32,7 @@
 
 <div class="ln">
   <div class="ln-in">
-    <nav aria-label="Chapters"><a href="#overview">Overview</a><a href="#role">My part</a><a href="#problem">Problem</a><a href="#foundations">Foundations</a><a href="#motion">Motion</a><a href="#sound">Sound</a><a href="#results">Results</a></nav>
+    <nav aria-label="Chapters"><a href="#overview">Overview</a><a href="#role">My part</a><a href="#problem">Problem</a><a href="#foundations">Foundations</a><a href="#motion">Motion</a><a href="#sound">Sound</a><a href="#rams">Rams</a><a href="#results">Results</a></nav>
   </div>
   <div class="ln-prog" aria-hidden="true"></div>
 </div>
@@ -206,6 +206,39 @@
       <div class="drow"><span class="mono">--highlight-foreground</span><span class="chip"><i style="background:#eef2ff"></i>indigo-50</span><span class="chip"><i style="background:#fff"></i>white</span></div>
       <div class="drow"><span class="mono">--highlight-muted-foreground</span><span class="chip"><i style="background:#372aac"></i>indigo-800</span><span class="chip"><i style="background:#312e81"></i>indigo-900</span></div>
     </div>
+  </div>
+</div>
+</section>
+
+<section class="ch dk" id="rams" aria-labelledby="rm-h">
+<div class="wrap c rv"><p class="eb">Less, but better</p><h2 class="hd" id="rm-h">Ten principles from Dieter Rams.</h2><p class="lede">Dieter Rams wrote ten principles of good design while he led design at Braun. We hold our screens to the same ten, and each one is behind a decision in core-ui.</p></div>
+<ol class="ten" aria-label="Rams’s ten principles, and the core-ui decision behind each"><li class="rv" style="--d:0.00s"><span class="key" aria-hidden="true">1</span><h3>Innovative</h3><p>Every control answers with a soft, struck tone.</p></li><li class="rv" style="--d:0.04s"><span class="key" aria-hidden="true">2</span><h3>Useful</h3><p>145 parts, each with a live example to copy.</p></li><li class="rv" style="--d:0.08s"><span class="key" aria-hidden="true">3</span><h3>Aesthetic</h3><p>Three motion curves, each named for its job.</p></li><li class="rv" style="--d:0.12s"><span class="key" aria-hidden="true">4</span><h3>Understandable</h3><p>Motion is never the only cue.</p></li><li class="rv" style="--d:0.16s"><span class="key" aria-hidden="true">5</span><h3>Unobtrusive</h3><p>Sounds never pass a quarter of full volume.</p></li><li class="rv" style="--d:0.00s"><span class="key" aria-hidden="true">6</span><h3>Honest</h3><p>Every gap between Figma and code is listed.</p></li><li class="rv" style="--d:0.04s"><span class="key" aria-hidden="true">7</span><h3>Long-lasting</h3><p>Names describe the role, never the colour.</p></li><li class="rv" style="--d:0.08s"><span class="key" aria-hidden="true">8</span><h3>Thorough</h3><p>11 lint rules check every pull request.</p></li><li class="rv" style="--d:0.12s"><span class="key" aria-hidden="true">9</span><h3>Environmentally friendly</h3><p>A tab in the background stays silent.</p></li><li class="rv" style="--d:0.16s"><span class="key on" aria-hidden="true">10</span><h3>As little design as possible</h3><p>Row hover, tabs and typing are instant.</p></li></ol>
+</section>
+
+<section class="ch alt" id="rams-skill" aria-labelledby="rk-h">
+<div class="wrap c rv"><p class="eb">The rams skill</p><h2 class="hd" id="rk-h">A design review anyone can run.</h2><p class="lede">On 12 November I added <strong>rams</strong> to our coding agents’ skills. It reviews a screen against the ten principles, fixes what it finds and remembers what the team decides. A designer, an engineer or an agent can run it as the last pass before shipping.</p></div>
+<div class="verbs">
+  <div class="vb rv"><div class="vb-a rc" aria-hidden="true"><div class="rc-h"><span>Verdict</span><b>27<small>/40</small></b></div><div class="rc-f"><i class="p1">P1</i><span>Numbers run into their labels</span></div><div class="rc-f"><i class="p1">P1</i><span>Too many text styles</span></div><div class="rc-f"><i class="p2">P2</i><span>Five corner sizes for one role</span></div></div><span class="k">Judge</span><h3>Scores the screen on all ten</h3><p>Each principle gets a score from 0 to 4, with the exact element and value behind every finding.</p></div>
+  <div class="vb rv" style="--d:.06s"><div class="vb-a fx2" aria-hidden="true"><div class="fx-p"><small>Before</small><div class="fx-s bad"><i class="n"></i><i class="l"></i></div></div><div class="fx-p"><small>After</small><div class="fx-s"><i class="n"></i><i class="l"></i></div></div></div><span class="k">Refine</span><h3>Fixes it, then measures again</h3><p>Fixes go in order of how much they hurt the user. Then it measures again, so “aligned” always comes with a number.</p></div>
+  <div class="vb rv" style="--d:.12s"><div class="vb-a hr" aria-hidden="true"><p class="hr-t">The page canvas is never pure white; fields and cards may be</p><p class="hr-m">Decided 12 Nov</p><p class="hr-m">Scope: product</p></div><span class="k">Learn</span><h3>Remembers what the team decides</h3><p>When someone overrules a finding, it writes a house rule. Every later review follows it.</p></div>
+</div>
+<div class="rproof">
+  <div class="sc rv"><h3>I ran it on this page</h3><p class="sc-c">Its first finding was the one you’d notice yourself: big numbers ran into their labels at laptop width.</p>
+    <div class="sc-t" role="img" aria-label="The rams score for this page went from 27 to 32 out of 40"><b class="o">27</b><span aria-hidden="true">→</span><b>32</b><small>out of 40</small></div>
+    <div class="sc-rows">
+      <div class="sc-r" role="img" aria-label="Aesthetic, 2 to 3"><span class="nm">Aesthetic</span><span class="cells"><i class="b"></i><i class="b"></i><i class="a"></i><i></i></span><span class="v">2 → 3</span></div>
+      <div class="sc-r" role="img" aria-label="Understandable, 3 to 4"><span class="nm">Understandable</span><span class="cells"><i class="b"></i><i class="b"></i><i class="b"></i><i class="a"></i></span><span class="v">3 → 4</span></div>
+      <div class="sc-r" role="img" aria-label="Thorough, 1 to 3"><span class="nm">Thorough</span><span class="cells"><i class="b"></i><i class="a"></i><i class="a"></i><i></i></span><span class="v">1 → 3</span></div>
+      <div class="sc-r" role="img" aria-label="As little design as possible, 2 to 3"><span class="nm">As little design as possible</span><span class="cells"><i class="b"></i><i class="b"></i><i class="a"></i><i></i></span><span class="v">2 → 3</span></div>
+    </div>
+  </div>
+  <div class="hrs rv" style="--d:.08s"><h3>The team’s taste, written down</h3><p class="sc-c"><strong>17 house rules</strong> so far, from forms to meeting feeds. Five people have added to them or changed them.</p>
+    <ul>
+      <li><p>A badge whose fill cannot be told from the surface under it goes solid</p><small>Everywhere</small></li>
+      <li><p>Form actions sit on the leading edge under the last field, primary first, then secondary</p><small>Page forms</small></li>
+      <li><p>An AI panel sits on the chat surface token, not on the plain background</p><small>Chat and agent panels</small></li>
+    </ul>
+    <p class="hrs-q">Apple, Nothing and Braun set the bar for its scores. The rule it follows: borrow the decision, never the costume.</p>
   </div>
 </div>
 </section>
