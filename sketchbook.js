@@ -33,13 +33,13 @@
 
   const RESUME = 'https://drive.google.com/file/d/1-JZFGbHOA5dz-EjMepoAYr3hyfAK_iZG/view?usp=sharing';
   const INFO = {
-    cover: { t: 'About', rows: [['Owner', 'Mayukh Mallick'], ['Role', 'Senior Product Designer, Aurasell'], ['Based in', 'Bengaluru, India']], link: ['../index.html', 'The classic site'] },
+    cover: { t: 'About', rows: [['Owner', 'Mayukh Mallick'], ['Role', 'Senior Product Designer, Aurasell'], ['Based in', 'Bengaluru, India']], link: ['classic.html', 'The classic site'] },
     work: { t: 'Page', rows: [['Projects', 'Three, from 2021 to 2025'], ['Teams', 'Harness and ChaosNative']], link: [RESUME, 'Resume ↗', 1] },
-    cat: { t: 'Backstage Catalog', rows: [['My role', 'Research, conceptualisation, design and delivery of key feature areas'], ['The team', '1 designer, 1 product manager and 8 engineers'], ['Timeline', 'May 2024 – Jan 2025']], link: ['../backstage-catalog.html', 'Open the case study'] },
-    cde: { t: 'Cloud Dev Environments', rows: [['My role', 'Research, conceptualisation, design and delivery, plus the marketing site'], ['The team', '1 designer, 1 product manager and 3 engineers'], ['Timeline', 'Jan 2024 – Oct 2025']], link: ['../cde.html', 'Open the case study'] },
-    lit: { t: 'Litmus Design System', rows: [['My role', 'Researching existing design systems and laying the foundation for ours'], ['The team', '1 designer and 2 engineers'], ['Timeline', 'May 2021 – Feb 2022']], link: ['../litmus-design-system.html', 'Open the case study'] },
-    out: { t: 'Results', rows: [['Backstage Catalog', '+120% monthly use'], ['Cloud Dev Environments', '≈0 drop-off while the editor loads, and 3 design partners at launch']], link: ['../backstage-catalog.html', 'Read the first case study'] },
-    notes: { t: 'Comments', rows: [['Keying Bi', 'Director of Design, Harness'], ['June Hong', 'Senior Manager, Harness'], ['Jyoti Bansal', 'CEO, Harness']], link: ['../about.html', 'About me'] },
+    cat: { t: 'Backstage Catalog', rows: [['My role', 'Research, conceptualisation, design and delivery of key feature areas'], ['The team', '1 designer, 1 product manager and 8 engineers'], ['Timeline', 'May 2024 – Jan 2025']], link: ['backstage-catalog.html', 'Open the case study'] },
+    cde: { t: 'Cloud Dev Environments', rows: [['My role', 'Research, conceptualisation, design and delivery, plus the marketing site'], ['The team', '1 designer, 1 product manager and 3 engineers'], ['Timeline', 'Jan 2024 – Oct 2025']], link: ['cde.html', 'Open the case study'] },
+    lit: { t: 'Litmus Design System', rows: [['My role', 'Researching existing design systems and laying the foundation for ours'], ['The team', '1 designer and 2 engineers'], ['Timeline', 'May 2021 – Feb 2022']], link: ['litmus-design-system.html', 'Open the case study'] },
+    out: { t: 'Results', rows: [['Backstage Catalog', '+120% monthly use'], ['Cloud Dev Environments', '≈0 drop-off while the editor loads, and 3 design partners at launch']], link: ['backstage-catalog.html', 'Read the first case study'] },
+    notes: { t: 'Comments', rows: [['Keying Bi', 'Director of Design, Harness'], ['June Hong', 'Senior Manager, Harness'], ['Jyoti Bansal', 'CEO, Harness']], link: ['about.html', 'About me'] },
     hi: { t: 'Contact', rows: [['Email', 'mallick370@gmail.com'], ['Based in', 'Bengaluru, India']], link: ['mailto:mallick370@gmail.com', 'Write to me'] },
   };
 
@@ -459,8 +459,21 @@
   $$('.pen path').forEach(p => p.style.setProperty('--len', Math.ceil(p.getTotalLength()) + 1));
   if (RM.matches) $$('.sec').forEach(s => s.classList.add('on'));
 
+  // arriving from a case study (index.html#cde): land on that project, already open on the canvas
+  const HASH = { work: 1, 'backstage-catalog': 2, cde: 4, 'litmus-design-system': 6, contact: 9 };
+  const toHash = (smoothly) => {
+    const i = HASH[decodeURIComponent(location.hash.slice(1))];
+    if (i === undefined) return;
+    const ci = cams.findIndex(c => c.stop === i);
+    scrollTo({ top: Math.round(introH + ci * segH + 2), behavior: smoothly && !RM.matches ? 'smooth' : 'auto' });
+    Y = scrollY; V = 0; kick();
+  };
+  addEventListener('hashchange', () => toHash(true));
+
   setFollow(true);
   layout();
+  if ('scrollRestoration' in history && location.hash) history.scrollRestoration = 'manual';
+  toHash(false);
   if (document.fonts) document.fonts.ready.then(layout);
   addEventListener('load', layout);
 })();
