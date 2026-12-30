@@ -33,7 +33,7 @@
 
   const RESUME = 'https://drive.google.com/file/d/1-JZFGbHOA5dz-EjMepoAYr3hyfAK_iZG/view?usp=sharing';
   const INFO = {
-    cover: { t: 'About', rows: [['Owner', 'Mayukh Mallick'], ['Role', 'Senior Product Designer, Aurasell'], ['Based in', 'Bengaluru, India']], link: ['../', 'The classic site'] },
+    cover: { t: 'About', rows: [['Owner', 'Mayukh Mallick'], ['Role', 'Senior Product Designer, Aurasell'], ['Based in', 'Bengaluru, India']], link: ['../index.html', 'The classic site'] },
     work: { t: 'Page', rows: [['Projects', 'Three, from 2021 to 2025'], ['Teams', 'Harness and ChaosNative']], link: [RESUME, 'Resume ↗', 1] },
     cat: { t: 'Backstage Catalog', rows: [['My role', 'Research, conceptualisation, design and delivery of key feature areas'], ['The team', '1 designer, 1 product manager and 8 engineers'], ['Timeline', 'May 2024 – Jan 2025']], link: ['../backstage-catalog.html', 'Open the case study'] },
     cde: { t: 'Cloud Dev Environments', rows: [['My role', 'Research, conceptualisation, design and delivery, plus the marketing site'], ['The team', '1 designer, 1 product manager and 3 engineers'], ['Timeline', 'Jan 2024 – Oct 2025']], link: ['../cde.html', 'Open the case study'] },
