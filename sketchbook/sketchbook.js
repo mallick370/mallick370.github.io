@@ -45,16 +45,16 @@
 
   // stops of the tour; m: the same stop split into closer views for tall, narrow screens
   const STOPS = [
-    { name: 'Cover', ids: ['f-cover'], sel: 'f-cover', info: 'cover', cur: ['f-cover', .5, .74], chat: 'Welcome to my sketchbook. Keep scrolling and I’ll walk you through it.' },
-    { name: 'Work', all: true, info: 'work', cur: ['f-cde', .5, .5], chat: 'Three products. One idea: make complex tools simple.' },
-    { name: '01 Backstage Catalog', ids: ['s-cat'], sel: 'f-cat', info: 'cat', cur: ['f-cat', .3, .17], chat: 'Filters had been added with no grouping. Hard to filter, hard to read.', m: [['f-cat'], ['f-views', 'st-c1']] },
-    { name: 'Filters', ids: ['f-chip', 'f-map', 'st-c2'], sel: 'f-chip', info: 'cat', cur: ['f-chip', .93, .66], chat: 'Now you choose which filters you see, and the condition: is or is not.', m: [['f-chip', 'st-c2'], ['f-map', 'st-c3']] },
-    { name: '02 Cloud Dev Environments', ids: ['s-cde'], sel: 'f-cde', info: 'cde', cur: ['f-cde', .64, .62], chat: 'Bringing up a cloud editor took four to five minutes.', m: [['f-cde'], ['f-dd']] },
-    { name: 'The waiting state', ids: ['f-sketch', 'f-create', 'st-d1', 'st-d2', 'st-d3'], sel: 'f-create', info: 'cde', cur: ['st-d1', .86, 1.02], chat: 'So the editor itself became the waiting screen.', m: [['f-sketch', 'f-create'], ['st-d1', 'st-d2'], ['st-d3']] },
-    { name: '03 Litmus Design System', ids: ['s-lit'], sel: 'f-lit', info: 'lit', cur: ['st-l1', .12, 1.06], chat: 'Two engineers and I went through every screen of every product, for two weeks.', m: [['f-lit'], ['f-app'], ['f-pal'], ['st-l1', 'st-l2']] },
-    { name: 'What changed', ids: ['s-out'], info: 'out', cur: ['st-o2', .46, 1.02], chat: 'What changed, in numbers.', m: [['st-o1'], ['st-o2'], ['st-o3']] },
-    { name: 'Notes from the team', ids: ['s-notes'], info: 'notes', cur: ['cm-2', .82, .92], chat: 'In their words.', m: [['cm-1'], ['cm-2'], ['cm-3']] },
-    { name: 'Say hello', ids: ['s-hi'], sel: 'f-hi', info: 'hi', cur: ['f-hi', .56, .95], chat: 'Thanks for looking. Say hello?', m: [['f-hi'], ['st-h1']] },
+    { name: 'Cover', ids: ['f-cover'], sel: 'f-cover', info: 'cover', cur: ['f-cover', .5, .74], chat: 'Oh hey, you opened my sketchbook. Bold move. Keep scrolling, I’ll give you the tour.' },
+    { name: 'Work', all: true, info: 'work', cur: ['f-cde', .5, .5], chat: 'Here’s the whole thing from orbit. Three products, one recurring plot: scary tool walks in, slightly less scary tool walks out.' },
+    { name: '01 Backstage Catalog', ids: ['s-cat'], sel: 'f-cat', info: 'cat', cur: ['f-cat', .3, .17], chat: 'The old filters were a junk drawer. Everything was in there. Nothing could be found. Marie Kondo would’ve needed a lie-down.', m: [['f-cat'], ['f-views', 'st-c1']] },
+    { name: 'Filters', ids: ['f-chip', 'f-map', 'st-c2'], sel: 'f-chip', info: 'cat', cur: ['f-chip', .93, .66], chat: 'Now you pick your own filters, then “is” or “is not”. To filter or not to filter. Hamlet would’ve loved it.', m: [['f-chip', 'st-c2'], ['f-map', 'st-c3']] },
+    { name: '02 Cloud Dev Environments', ids: ['s-cde'], sel: 'f-cde', info: 'cde', cur: ['f-cde', .64, .62], chat: 'Spinning up a cloud editor took 4–5 minutes. In developer time, that’s roughly one Lord of the Rings, extended edition.', m: [['f-cde'], ['f-dd']] },
+    { name: 'The waiting state', ids: ['f-sketch', 'f-create', 'st-d1', 'st-d2', 'st-d3'], sel: 'f-create', info: 'cde', cur: ['st-d1', .86, 1.02], chat: 'So no more staring at logs like it’s the Matrix. The editor opens straight away and loads while you look around.', m: [['f-sketch', 'f-create'], ['st-d1', 'st-d2'], ['st-d3']] },
+    { name: '03 Litmus Design System', ids: ['s-lit'], sel: 'f-lit', info: 'lit', cur: ['st-l1', .12, 1.06], chat: 'Two engineers, me and two weeks of every screen we had. After that, re-skinning the whole product took one Thanos snap.', m: [['f-lit'], ['f-app'], ['f-pal'], ['st-l1', 'st-l2']] },
+    { name: 'What changed', ids: ['s-out'], info: 'out', cur: ['st-o2', .46, 1.02], chat: 'Okay, the receipts.', m: [['st-o1'], ['st-o2'], ['st-o3']] },
+    { name: 'Notes from the team', ids: ['s-notes'], info: 'notes', cur: ['cm-2', .82, .92], chat: 'Real people, real quotes. Nobody was bribed with biryani.', m: [['cm-1'], ['cm-2'], ['cm-3']] },
+    { name: 'Say hello', ids: ['s-hi'], sel: 'f-hi', info: 'hi', cur: ['f-hi', .56, .95], chat: 'You made it to the end credits. No post-credits scene, just my inbox.', m: [['f-hi'], ['st-h1']] },
   ];
   const HOLD = .36;            // share of each stop's scroll spent still, before the camera travels on
   const el = (id) => document.getElementById(id);
@@ -211,18 +211,22 @@
     if (!curReady || RM.matches) { cwx = gx; cwy = gy; cvx = cvy = 0; curReady = true; }
     else { [cwx, cvx] = spring(cwx, cvx, gx, W(.55), dt); [cwy, cvy] = spring(cwy, cvy, gy, W(.55), dt); }
     cur.style.transform = `translate(${tx + cwx * s}px, ${ty + cwy * s}px)`;
-    // the chat bubble opens to the left when it would run off the screen
-    const csx = tx + cwx * s;
-    if (chat.textContent) {
-      const cw = chat.offsetWidth, flip = csx + 15 + cw > vw - 12 && csx - cw > 12;
-      cur.classList.toggle('flip', flip);
-      chat.style.setProperty('--dx', flip ? '0px' : Math.round(Math.max(12 - csx - 15, Math.min(0, vw - 12 - (csx + 15 + cw)))) + 'px');
-    }
-    cur.classList.toggle('show', alpha > .95);
     const near = Math.hypot(gx - cwx, gy - cwy) * s < 24;
     const say = settled && near && alpha > .95 ? st.chat : '';
     if (say && chat.textContent !== say) { chat.classList.remove('show'); chat.textContent = say; void chat.offsetWidth; }
     chat.classList.toggle('show', !!say);
+    // the chat bubble opens to the left when it would run off the screen
+    const csx = tx + cwx * s;
+    if (chat.textContent) {
+      // keep the bubble inside the visible canvas: between the panels, above the dock
+      const L = (vw >= 1100 ? 240 : 0) + 12, R = vw - (vw >= 1280 ? 248 : 0) - 12, B = vh - 76;
+      const csy = ty + cwy * s, cw = chat.offsetWidth, ch = chat.offsetHeight;
+      const flip = csx + 15 + cw > R && csx - cw > L;
+      cur.classList.toggle('flip', flip);
+      cur.classList.toggle('up', csy + 41 + ch > B && csy - ch - 8 > 60);
+      chat.style.setProperty('--dx', flip ? '0px' : Math.round(Math.max(L - csx - 15, Math.min(0, R - (csx + 15 + cw)))) + 'px');
+    }
+    cur.classList.toggle('show', alpha > .95);
     nowName.textContent = st.name;
     nowIdx.textContent = `${cams[active].stop + 1} / ${STOPS.length}`;
     return Math.hypot(gx - cwx, gy - cwy) * s > .3 || Math.abs(cvx) + Math.abs(cvy) > .5;
