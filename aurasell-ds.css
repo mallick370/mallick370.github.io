@@ -1,7 +1,7 @@
 /* Aurasell Design System case study. Builds on study.css; every picture is shown whole. */
 :root { --acc: #5a48e0; --c-new: #5a48e0; --c-old: #e07b39; --c-old-ink: #c2410c; }
 /* --c-old colours marks; --c-old-ink is the same orange dark enough for text (4.9:1 on #f5f5f7). */
-.mono { font: 500 13px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; }
+.mono { font: 500 14px/1.45 var(--font); letter-spacing: -.005em; }
 .kk { margin: 40px 0 12px; font-size: 15px; font-weight: 600; color: var(--acc); }
 
 /* Dark chapters: the same tokens, another light. Without script each chapter keeps its own colours;
@@ -107,8 +107,8 @@ html:not(.fx) .ch.dk { background: #000; color: #f5f5f7; --ink: #f5f5f7; --ink-2
 .gal .card-m.pad { padding: 28px clamp(24px, 3vw, 40px) 36px; }
 .gal .card-m.pad img { width: auto; max-width: 100%; max-height: min(44svh, 400px); margin: auto; border-radius: 12px; box-shadow: 0 0 0 1px rgba(0, 0, 0, .06), 0 10px 30px -14px rgba(0, 0, 0, .22); }
 .code { width: min(980px, calc(100vw - 44px)); margin: 20px auto 0; border-radius: 24px; background: #1d1d1f; color: #e8e8ed; padding: clamp(22px, 3vw, 34px); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: center; }
-.code pre { margin: 0; white-space: pre-wrap; font: 500 14px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; }
-.code pre em { font-style: normal; color: #b4a8ff; }
+.code p { margin: 0; font: 500 19px/1.45 var(--font); letter-spacing: -.012em; text-wrap: pretty; }
+.code p em { display: block; margin-bottom: 6px; font-size: 14px; font-style: normal; color: #b4a8ff; }
 .code .n { text-align: right; }
 .code .n b { display: block; font-size: 44px; font-weight: 500; letter-spacing: -.04em; line-height: 1; }
 .code .n span { font-size: 14px; color: #a1a1a6; }
@@ -118,7 +118,7 @@ html:not(.fx) .ch.dk { background: #000; color: #f5f5f7; --ink: #f5f5f7; --ink-2
 .crv { border-radius: 28px; background: var(--card); padding: clamp(22px, 2.6vw, 34px); }
 .crv h3 { margin: 0; font-size: 21px; font-weight: 600; letter-spacing: -.02em; }
 .crv p { margin: 8px 0 0; font-size: 15px; line-height: 1.45; color: var(--ink-2); }
-.crv code { display: block; margin-top: 14px; font: 500 13px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--ink-2); }
+.crv .cv { display: block; margin-top: 14px; font: 500 14px/1.4 var(--font); color: var(--ink-2); font-variant-numeric: tabular-nums; }
 .plot { position: relative; margin-top: 22px; aspect-ratio: 1.4; border-radius: 16px; background: var(--alt); }
 .plot svg, .plot .xg { position: absolute; left: 12%; right: 12%; top: 20%; bottom: 16%; width: 76%; height: 64%; overflow: visible; }
 .plot .xg { animation: run-x 2.6s linear infinite; }
@@ -155,7 +155,7 @@ html:not(.fx) .ch.dk { background: #000; color: #f5f5f7; --ink: #f5f5f7; --ink-2
 .bud-t span { font-size: 15px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .nos { width: min(980px, calc(100vw - 44px)); margin: 20px auto 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 .nos > div { padding: 22px; border-radius: 22px; background: var(--card); }
-.nos s { display: block; font: 500 14px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--ink-2); text-decoration-thickness: 1.5px; }
+.nos s { display: block; font: 500 16px/1.4 var(--font); color: var(--ink-2); text-decoration-thickness: 1.5px; }
 .nos p { margin: 8px 0 0; font-size: 15px; line-height: 1.4; }
 
 /* ---------- sound ---------- */
