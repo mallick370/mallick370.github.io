@@ -167,6 +167,18 @@
     layoutLanes(); addEventListener('resize', layoutLanes);
   }
 
+  // ---------- motion: the pinned plot follows whichever curve is in the middle of the screen ----------
+  const cpin = document.getElementById('cpin');
+  if (cpin) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting && !matchMedia('(max-width: 760px)').matches) cpin.dataset.on = e.target.dataset.i; }), { rootMargin: '-45% 0px -45% 0px' });
+    const phone = matchMedia('(max-width: 760px)'), still = matchMedia('(prefers-reduced-motion: reduce)');
+    // on a phone nothing is pinned: the plot sits above the three curves and steps through them on its own
+    let tick = 0;
+    const cycle = () => { clearInterval(tick); if (phone.matches && !still.matches) tick = setInterval(() => { cpin.dataset.on = String((+cpin.dataset.on + 1) % 3); }, 2600); };
+    phone.addEventListener('change', cycle); cycle();
+    cpin.querySelectorAll('.cstep').forEach((s) => io.observe(s));
+  }
+
   // ---------- results: files that hard-code a colour, over time ----------
   const adp = document.getElementById('adp');
   if (adp) {
