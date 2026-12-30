@@ -322,13 +322,29 @@ html:not(.fx) .ch.dk { background: #000; color: #f5f5f7; --ink: #f5f5f7; --ink-2
 .hrs li small { display: block; margin-top: 4px; font-size: 13px; color: var(--ink-2); }
 .hrs-q { margin: 20px 0 0; font-size: 15px; line-height: 1.4; color: var(--ink-2); }
 
+/* The orb, after Apple Intelligence: a soft colour wash, gradient type, a hairline ring and no shadow */
+.ai { position: relative; overflow: hidden; isolation: isolate; --g: linear-gradient(90deg, #d9622b, #c8407f 34%, #5a48e0 68%, #2f6fe0); }
+.ai-wash { position: absolute; inset: 0 0 auto; height: 70%; z-index: -1; pointer-events: none; opacity: .5;
+  background: radial-gradient(40% 50% at 22% 0%, rgba(240, 140, 80, .28), transparent 70%), radial-gradient(40% 55% at 50% 0%, rgba(214, 80, 160, .22), transparent 70%), radial-gradient(40% 50% at 80% 0%, rgba(90, 72, 224, .26), transparent 70%); }
+.ai-eb, .ai-g { background: var(--g); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ai .hd { max-width: 14em; margin-inline: auto; }
+.ai-f { margin-top: 56px; }
+.ai-ring { padding: 2px; border-radius: 22px; background: var(--g); }
+.ai-ring .m { border-radius: 20px; box-shadow: none; }
+.ai-3 { width: var(--wide); margin: 56px auto 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; text-align: center; }
+.ai-3 h3 { margin: 0; font-size: 21px; font-weight: 600; letter-spacing: -.02em; }
+.ai-3 p { margin: 8px auto 0; max-width: 22em; font-size: 17px; line-height: 1.45; color: var(--ink-2); text-wrap: pretty; }
+
 @media (max-width: 1068px) {
+  .ai-3 { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .ten { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .verbs, .rproof { grid-template-columns: minmax(0, 1fr); }
   .snd { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .nos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 760px) {
+  .ai-ring { border-radius: 16px; }
+  .ai-ring .m { border-radius: 14px; }
   .ten li { padding: 20px; }
   .sc-r { grid-template-columns: minmax(0, 1fr) 96px 44px; gap: 12px; }
   .mo, .split, .kt, .bento, .crvs, .credit, .rs3, .vol { grid-template-columns: minmax(0, 1fr); }
