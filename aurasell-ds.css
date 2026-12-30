@@ -369,10 +369,11 @@ html:not(.fx) .ch.dk { background: #000; color: #f5f5f7; --ink: #f5f5f7; --ink-2
 .cpin[data-on="0"] .c0, .cpin[data-on="1"] .c1, .cpin[data-on="2"] .c2 { stroke: var(--c-new); stroke-opacity: 1; stroke-width: 2.5; }
 .cpin[data-on="0"] .k0, .cpin[data-on="1"] .k1, .cpin[data-on="2"] .k2 { opacity: 1; }
 .cpin-s { display: grid; }
-.cstep { min-height: 72svh; display: flex; flex-direction: column; justify-content: center; opacity: .3; transition: opacity .4s var(--ease); }
-.cpin[data-on="0"] [data-i="0"], .cpin[data-on="1"] [data-i="1"], .cpin[data-on="2"] [data-i="2"] { opacity: 1; }
-.cstep .k { font-size: 15px; font-weight: 600; color: var(--acc); }
-.cstep h3 { margin: 8px 0 0; font-size: clamp(32px, 3.4vw, 48px); font-weight: 500; line-height: 1.06; letter-spacing: -.03em; }
+.cstep { min-height: 72svh; display: flex; flex-direction: column; justify-content: center; }
+.cpin[data-on="0"] [data-i="0"] h3, .cpin[data-on="1"] [data-i="1"] h3, .cpin[data-on="2"] [data-i="2"] h3 { color: var(--ink); }
+.cpin[data-on="0"] [data-i="0"] .k, .cpin[data-on="1"] [data-i="1"] .k, .cpin[data-on="2"] [data-i="2"] .k { color: var(--acc); }
+.cstep .k { font-size: 15px; font-weight: 600; color: var(--ink-2); transition: color .4s var(--ease); }
+.cstep h3 { margin: 8px 0 0; font-size: clamp(32px, 3.4vw, 48px); font-weight: 500; line-height: 1.06; letter-spacing: -.03em; color: var(--ink-2); transition: color .4s var(--ease); }
 .cstep p { margin: 14px 0 0; font-size: 21px; line-height: 1.43; color: var(--ink-2); text-wrap: pretty; }
 .cstep .cv { margin-top: 16px; font-size: 15px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
 
@@ -405,7 +406,7 @@ html:not(.fx) .ch.dk { background: #000; color: #f5f5f7; --ink: #f5f5f7; --ink-2
   .cpin { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .cpin-m { position: static; padding: 16px; }
   .plot.big { aspect-ratio: 1.8; }
-  .cstep { min-height: 0; padding-top: 32px; opacity: 1; }
+  .cstep { min-height: 0; padding-top: 32px; }
   .cstep p { font-size: 17px; }
   .rl li { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 24px 0; }
   .giant { margin-bottom: 48px; }
@@ -433,7 +434,6 @@ html:not(.fx) .ch.dk { background: #000; color: #f5f5f7; --ink: #f5f5f7; --ink-2
 }
 @media (prefers-reduced-motion: reduce) {
   .plot .xg, .plot .yg, .bar-demo i { animation: none; }
-  .cstep { opacity: 1; }
   .plot .xg { transform: translateX(100%); }
   .plot .yg { transform: translateY(-100%); }
 }
