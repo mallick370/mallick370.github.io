@@ -1,0 +1,33 @@
+/* ---------- page transition ----------
+   A sheet of sketchbook paper with the page's name. It covers the screen while a page loads,
+   sweeps off to the left once it's ready, and slides back in from the right
+   when you leave for another page. Reduced motion: no panel at all. */
+.pt {
+  position: fixed; inset: 0; z-index: 2147483000;
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: clamp(20px, 3.4vw, 48px);
+  --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+  color: #23211e;
+  background:
+    radial-gradient(circle at 1px 1px, rgba(70, 58, 44, .26) 1px, transparent 1.2px) 0 0 / 24px 24px,
+    radial-gradient(120% 90% at 50% 40%, rgba(255, 255, 255, .6), rgba(255, 255, 255, 0) 65%),
+    #f6f2e8;
+  box-shadow: 0 0 0 1px rgba(60, 45, 30, .08), 0 0 70px rgba(60, 45, 30, .28);
+  font-family: "Host Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  transform: translate3d(0, 0, 0); will-change: transform;
+  animation: pt-giveup 0s linear 4s forwards; /* if the script never runs, get out of the way */
+}
+.pt::before { content: ""; position: absolute; inset: 0; background: var(--noise); opacity: .35; mix-blend-mode: multiply; pointer-events: none; }
+.pt > * { position: relative; }
+.pt.js { animation: none; }
+.pt-k { margin: 0; font-size: 14px; font-weight: 600; letter-spacing: -.01em; color: #6b655d; }
+.pt-t { margin: 0; overflow: hidden; padding-bottom: .06em; font-size: clamp(48px, 9vw, 148px); font-weight: 600; line-height: .96; letter-spacing: -.05em; text-wrap: balance; }
+.pt-t span { display: block; }
+.pt.out { transform: translate3d(-100%, 0, 0); transition: transform .8s cubic-bezier(.76, 0, .24, 1); pointer-events: none; }
+.pt.out .pt-t span { transform: translate3d(-12%, 0, 0); transition: transform .8s cubic-bezier(.76, 0, .24, 1); }
+.pt.wait { transform: translate3d(100%, 0, 0); transition: none; pointer-events: none; }
+.pt.wait .pt-t span { transform: translate3d(0, 110%, 0); transition: none; }
+.pt.cover { transform: none; transition: transform .6s cubic-bezier(.76, 0, .24, 1); }
+.pt.cover .pt-t span { transform: none; transition: transform .7s cubic-bezier(.2, .7, .15, 1) .2s; }
+@keyframes pt-giveup { to { visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) { .pt { display: none; } }
