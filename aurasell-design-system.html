@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aurasell Design System · Case study · Mayukh Mallick</title>
-<meta name="description" content="How I designed core-ui, the system every Aurasell screen is built from: semantic tokens, 145 documented components, and a motion and sound language with a reason for every movement. A case study by Mayukh Mallick.">
+<meta name="description" content="In twelve weeks Aurasell's web app moved off its old UI kit and onto one design system, core-ui: from 2,910 files on the old kit to 4. How I designed its foundations, motion and sound, and what I'd do differently. A case study by Mayukh Mallick.">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:title" content="Aurasell Design System · Mayukh Mallick">
-<meta property="og:description" content="Semantic tokens, 145 documented components, and a motion and sound language with a reason for every movement.">
+<meta property="og:description" content="From 2,910 files on the old UI kit to 4, in twelve weeks. Foundations, motion and sound for core-ui.">
 <meta property="og:image" content="https://mallick370.github.io/assets/work/aurasell-ds/hero.png">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
@@ -15,28 +15,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..600&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="assets/work/aurasell-ds/hero.png" fetchpriority="high">
 <link rel="stylesheet" href="chrome.css?v=20261231c">
 <link rel="stylesheet" href="header.css?v=20261231c">
 <link rel="stylesheet" href="study.css?v=20261231c">
 <link rel="stylesheet" href="transition.css?v=20261231c">
-<style>
-:root{--acc:#5a48e0}
-/* Motion clips: recorded from the live catalog, shown on the catalog's own grey so the frame disappears. */
-.m video{display:block;width:100%;height:auto}
-.stage{background:#f3f4f6}
-.card-m.stage{display:grid;align-items:center;padding:0;margin:32px clamp(28px,3vw,40px) clamp(28px,3vw,40px);border-radius:18px;overflow:hidden}
-.mo{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,72px);align-items:center;width:var(--wide);margin:0 auto}
-.mo+.mo{margin-top:clamp(80px,10vw,140px)}
-.mo.flip>.mo-m{order:2}
-.mo .k{margin:0 0 12px;font-size:15px;font-weight:600;color:var(--acc)}
-.mo h3{margin:0;font-size:clamp(28px,2.8vw,40px);font-weight:500;line-height:1.1;letter-spacing:-.03em;text-wrap:balance}
-.mo p{margin:16px 0 0;font-size:17px;line-height:1.53;color:var(--ink-2);text-wrap:pretty}
-.mo p strong{color:var(--ink);font-weight:600}
-.spd{margin:14px 0 0;font-size:13px;color:var(--ink-2);text-align:center}
-.crv code{font:500 14px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink-2);display:block;margin-top:14px}
-@media (max-width:760px){.mo{grid-template-columns:minmax(0,1fr)}.mo.flip>.mo-m{order:0}}
-</style>
+<link rel="stylesheet" href="aurasell-ds.css?v=20261231d">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="cs">
@@ -49,7 +32,7 @@
 
 <div class="ln">
   <div class="ln-in">
-    <nav aria-label="Chapters"><a href="#overview">Overview</a><a href="#problem">Problem</a><a href="#foundations">Foundations</a><a href="#motion">Motion</a><a href="#sound">Sound</a><a href="#results">Results</a></nav>
+    <nav aria-label="Chapters"><a href="#overview">Overview</a><a href="#role">My part</a><a href="#problem">Problem</a><a href="#foundations">Foundations</a><a href="#motion">Motion</a><a href="#sound">Sound</a><a href="#results">Results</a></nav>
   </div>
   <div class="ln-prog" aria-hidden="true"></div>
 </div>
@@ -59,67 +42,201 @@
   <div class="wrap c hero-txt">
     <p class="eb">Aurasell Design System · core-ui</p>
     <h1 class="hd" id="hero-h">Made to be felt, not noticed.</h1>
-    <p class="lede">I designed core-ui, the system every new Aurasell screen is built from: <strong>one set of tokens</strong>, <strong>145 documented components</strong>, and a motion and sound language where every movement has a reason to exist.</p>
+    <p class="lede">In twelve weeks, Aurasell’s web app moved off its old UI kit and onto one design system: from <strong>2,910 files</strong> on the old kit to <strong>4</strong>. I designed how it looks, moves and sounds, and built much of it with the engineers.</p>
   </div>
-  <div class="hero-m"><div class="m"><img src="assets/work/aurasell-ds/hero.png" alt="The Aurasell design system catalog: One Language, Limitless possibilities" fetchpriority="high" decoding="async"></div></div>
+  <div class="hero-m">
+    <div class="tun" id="tun" role="img" aria-label="Real core-ui components, from buttons and menus to charts and the AI orb, gliding along curved lines into the design system’s mark">
+      <svg class="tl" aria-hidden="true"></svg>
+      <figure class="tc" data-w="330"><img src="assets/work/aurasell-ds/t/buttons.png" width="720" height="144" alt=""></figure>
+      <figure class="tc" data-w="200"><img src="assets/work/aurasell-ds/t/calendar.png" width="760" height="732" alt=""></figure>
+      <figure class="tc" data-w="250"><img src="assets/work/aurasell-ds/t/bklit-bar-chart.png" width="720" height="384" alt=""></figure>
+      <figure class="tc" data-w="200"><img src="assets/work/aurasell-ds/t/switch.png" width="688" height="152" alt=""></figure>
+      <figure class="tc" data-w="190"><img src="assets/work/aurasell-ds/t/menu-open.png" width="760" height="640" alt=""></figure>
+      <figure class="tc" data-w="290"><img src="assets/work/aurasell-ds/t/stepper.png" width="760" height="223" alt=""></figure>
+      <figure class="tc" data-w="280"><img src="assets/work/aurasell-ds/t/orb.png" width="760" height="329" alt=""></figure>
+      <figure class="tc" data-w="200"><img src="assets/work/aurasell-ds/t/checkbox.png" width="474" height="256" alt=""></figure>
+      <figure class="tc" data-w="340"><img src="assets/work/aurasell-ds/t/badge.png" width="720" height="75" alt=""></figure>
+      <figure class="tc" data-w="220"><img src="assets/work/aurasell-ds/t/slider.png" width="624" height="176" alt=""></figure>
+      <figure class="tc" data-w="320"><img src="assets/work/aurasell-ds/t/chain-of-thought.png" width="760" height="215" alt=""></figure>
+      <figure class="tc" data-w="230"><img src="assets/work/aurasell-ds/t/tabs.png" width="720" height="260" alt=""></figure>
+      <figure class="tc" data-w="210"><img src="assets/work/aurasell-ds/t/input.png" width="624" height="352" alt=""></figure>
+      <figure class="tc" data-w="260"><img src="assets/work/aurasell-ds/t/alert.png" width="720" height="205" alt=""></figure>
+      <span class="tmark" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path fill="#9F73FF" d="m23.368 39.181-1.87-9.309 1.87-19.697L25.24 32.84zm11.229-9.356-1.872-9.31L34.597.819l1.871 22.666zm-5.614 4.678-1.872-9.309 1.872-19.697 1.87 22.665z"/><path fill="#9F73FF" d="m17.1 39.181 1.87-9.309-1.87-19.697-1.872 22.665zM5.871 29.825l1.872-9.31L5.87.819 4 23.484z"/><path fill="#9F73FF" d="m11.485 34.503 1.872-9.309-1.872-19.697-1.871 22.665z"/></svg></span>
+    </div>
+    <p class="tun-cap">Every part above is a real core-ui component, captured from the live catalog.</p>
+  </div>
 </section>
 
 <section class="ch" id="overview" aria-label="Overview">
-<div class="wrap"><dl class="facts rv"><div><dt>My role</dt><dd>Design of the system: foundations, components, motion, sound and the Figma library</dd></div><div><dt>Team</dt><dd>Me, with Aurasell’s web engineers</dd></div><div><dt>Timeline</dt><dd>Sep 2026 – today</dd></div><div><dt>Outcome</dt><dd>One source for Figma and code, documented in a live catalog</dd></div></dl></div>
+<div class="wrap"><dl class="facts rv"><div><dt>My role</dt><dd>Product designer on the system: foundations, Figma alignment, motion, sound and charts. I shipped my own work in code.</dd></div><div><dt>Team</dt><dd>Uday Vunnam led engineering. Satej Bidvai, Divanshu Aggarwal and 30 engineers moved their screens across.</dd></div><div><dt>Timeline</dt><dd>Oct 2026 – today</dd></div><div><dt>Outcome</dt><dd>The old UI kit is retired: 2,910 files down to 4</dd></div></dl></div>
 </section>
 
-<section class="ch alt hl" aria-labelledby="hl-h"><div class="wrap hl-top rv"><h2 class="hd" id="hl-h">The short version.</h2><div class="gal-ctl"><button type="button" aria-label="Previous highlight"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3.5 5.5 9l5.5 5.5"/></svg></button><button type="button" aria-label="Next highlight"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5 12.5 9 7 14.5"/></svg></button></div></div><div class="gal" tabindex="0" role="region" aria-label="Highlights"><div class="card rv" style="--d:0.00s"><p class="card-t"><b>One language.</b> Colour, type and depth, named for what they do.</p><div class="card-m pad"><img src="assets/work/aurasell-ds/pillars.png" alt="Colour tokens, typography and components, the three foundations" loading="lazy" decoding="async"></div></div><div class="card rv" style="--d:0.08s"><p class="card-t"><b>Motion with a reason.</b> A menu grows from the button that opened it.</p><div class="card-m stage"><video data-clip src="assets/work/aurasell-ds/k-menu.mp4" poster="assets/work/aurasell-ds/k-menu.jpg" muted loop playsinline preload="none" aria-label="A dropdown menu blooming open from its button, at quarter speed"></video></div></div><div class="card rv" style="--d:0.16s"><p class="card-t"><b>A press you can feel.</b> The button gives a little, like a key.</p><div class="card-m stage"><video data-clip src="assets/work/aurasell-ds/k-press.mp4" poster="assets/work/aurasell-ds/k-press.jpg" muted loop playsinline preload="none" aria-label="A button pressed and released, at quarter speed"></video></div></div><div class="card big rv" style="--d:0.24s"><p class="card-t"><b>The catalog.</b> Every part, with live examples and its API.</p><div class="card-n"><b class="gt">145</b><span>components documented, each on its own live page</span></div></div></div></section>
-
-<section class="stm" aria-label="In short"><div class="stm-in"><p>People spend whole days inside a sales tool. Over a day, every small friction adds up. So does every small kindness.</p></div></section>
-
-<section class="ch" id="problem">
-<div class="wrap c rv"><p class="eb">The problem</p><h2 class="hd">It worked. It didn’t feel like one product.</h2><p class="lede">Screens came from an older in-house kit, from parts built for a single page, and from a Figma library the code had quietly drifted away from. Each piece was reasonable on its own. Together, they spoke <strong>several dialects</strong>.</p></div>
-</section>
-<section class="ch alt" id="principles">
-<div class="wrap c rv"><p class="eb">Before drawing anything</p><h2 class="hd sm">Three agreements.</h2></div><div class="wrap"><div class="cards"><div class="tile rv" style="--d:0.00s"><span class=k>01</span><h3>Name the role, not the colour.</h3><p>A fill is <strong>primary</strong> or <strong>muted</strong>, never blue-600. Status maps to success, warning, info and destructive. Themes then change values, not decisions.</p></div><div class="tile rv" style="--d:0.08s"><span class=k>02</span><h3>Figma owns values. Code owns names.</h3><p>A drift report lists every difference between the Figma library and the code, so a change on either side is reviewed like any other change.</p></div><div class="tile rv" style="--d:0.16s"><span class=k>03</span><h3>Motion is never the only cue.</h3><p>Every animated change also leaves a colour, an icon or a label. With reduced motion, the movement goes and the meaning stays.</p></div></div></div>
+<section class="ch dk" id="role" aria-labelledby="role-h">
+<div class="wrap c rv"><p class="eb">My part</p><h2 class="hd" id="role-h">What I owned, and what I didn’t.</h2><p class="lede">core-ui is many people’s work. Uday built most of it and led the cutover; others ran the large codemods. My part was making it feel like <strong>one product</strong>, and landing that in code, not only in Figma. Each dot is one of my pull requests.</p></div>
+<div class="lanes rv" id="lanes"></div>
+<div class="credit"><div class="rv"><b>32</b><span>of the 242 commits in the core-ui package are mine. Uday Vunnam has 136, Satej Bidvai 40.</span></div><div class="rv" style="--d:.06s"><b>5</b><span>areas I carried: Figma alignment, motion and sound, components, charts, and leaving the old kit.</span></div><div class="rv" style="--d:.12s"><b>2 Dec</b><span>Uday’s cutover moved the last screens across. My work in the weeks before made it a small step.</span></div></div>
 </section>
 
-<section class="ch" id="foundations">
-<div class="wrap c rv"><p class="eb">Foundations</p><h2 class="hd sm">Colour. Depth. Type.</h2></div><div class="gap"></div><div class="seq"><div class="seq-m"><div class="m"><img class="fr cover" src="assets/work/aurasell-ds/colors.png" alt="The semantic colour tokens: each Figma token, its core token and its value on light and dark" loading="lazy" decoding="async"><img class="fr cover" src="assets/work/aurasell-ds/shadows-inset.png" alt="Inset shadow tokens: a bevel for small, default and large controls, and the pressed state" loading="lazy" decoding="async"><img class="fr padded" src="assets/work/aurasell-ds/pillars.png" alt="Colour tokens, typography in Inter and components" loading="lazy" decoding="async"></div><div class="seq-dots" aria-hidden="true"><i></i><i></i><i></i></div></div><div class="seq-steps"><div class="step on"><p class="k">Colour</p><h3>Every token, in both lights.</h3><p>Each semantic token shows its <strong>Figma name</strong>, the core token it maps to, and its value on light and dark, on the main surface and the peek surface. Values are in OKLCH, so steps feel even to the eye.</p></div><div class="step"><p class="k">Depth</p><h3>Shadows that sit, not glow.</h3><p>Five elevation steps, each a tight blur with a negative spread, so a surface reads as a <strong>thin cast under its edge</strong> rather than a halo. One tint drives them all, so a theme can soften every shadow at once.</p></div><div class="step"><p class="k">Type</p><h3>Three weights, each with a job.</h3><p>Inter in <strong>semibold</strong> for display and headings, <strong>medium</strong> for labels, <strong>regular</strong> for reading. Each role sets its own weight, so emphasis is a decision, not a habit.</p></div></div></div>
+<section class="ch alt" id="problem" aria-labelledby="problem-h">
+<div class="split">
+  <div class="rv"><p class="eb">The problem</p><h2 class="hd" id="problem-h">It worked. It didn’t feel like one product.</h2><p class="lede">People spend whole days inside a sales tool, so every small mismatch adds up. On 27 September, the day before core-ui began:</p>
+    <div class="bign"><div><b class="o">2,910</b><span>files built on the old in-house UI kit</span></div><div><b>13</b><span>files drawing charts with a second library</span></div><div><b>0</b><span>files on a shared system</span></div></div>
+  </div>
+  <div class="dial rv" style="--d:.08s">
+    <h3>Same name, two values.</h3>
+    <p>Figma still held one palette while the code had moved to another. These are real rows from our drift report: the same status colour, a different red, amber and blue on each side.</p>
+    <div class="pair-h"><span>Token</span><span>In code</span><span>In Figma</span></div>
+    <div class="pair"><span class="mono">--destructive</span><span class="chip"><i style="background:#c10007"></i><span>red-700<em>#c10007</em></span></span><span class="chip"><i style="background:#b91c1c"></i><span>red-800<em>#b91c1c</em></span></span></div>
+    <div class="pair"><span class="mono">--warning</span><span class="chip"><i style="background:#bb4d00"></i><span>amber-700<em>#bb4d00</em></span></span><span class="chip"><i style="background:#d97706"></i><span>amber-600<em>#d97706</em></span></span></div>
+    <div class="pair"><span class="mono">--info</span><span class="chip"><i style="background:#1447e6"></i><span>blue-700<em>#1447e6</em></span></span><span class="chip"><i style="background:#1d4ed8"></i><span>blue-700<em>#1d4ed8</em></span></span></div>
+  </div>
+</div>
 </section>
 
-<section class="ch alt" id="components">
-<div class="wrap c rv"><p class="eb">Components</p><h2 class="hd">Familiar parts, finished properly.</h2><p class="lede">I didn’t draw a kit from a blank page. We started from shadcn’s Base UI set and took every part to the same finish: <strong>accessible primitives</strong>, semantic tokens, tested against <strong>WCAG 2.2 AA</strong>.</p></div><div class="gap"></div><div class="wide"><div class="g2"><figure class="f rv"><div class="m pad"><img src="assets/work/aurasell-ds/c-calendar.png" width="444" height="428" alt="Calendar with today selected" loading="lazy" decoding="async"></div><figcaption class="fc">Calendar</figcaption></figure><figure class="f rv" style="--d:0.08s"><div class="m pad"><img src="assets/work/aurasell-ds/menu-open.png" width="400" height="337" alt="Dropdown menu with a destructive item set apart" loading="lazy" decoding="async"></div><figcaption class="fc">Menu, with the destructive action set apart</figcaption></figure></div><div class="gap s"></div><figure class="f rv"><div class="m pad"><img src="assets/work/aurasell-ds/c-stepper.png" width="784" height="230" alt="Stepper: Discovery done, Demo in progress, Proposal next" loading="lazy" decoding="async"></div><figcaption class="fc">Stepper</figcaption></figure><div class="gap s"></div><figure class="f rv"><div class="m pad"><img src="assets/work/aurasell-ds/c-chain-of-thought.png" width="1008" height="285" alt="Chain of thought: the AI reading Salesforce, scoring coverage, drafting a cadence" loading="lazy" decoding="async"></div><figcaption class="fc">Chain of thought, for the AI’s work in progress</figcaption></figure></div><div class="wrap"><div class="dec rv"><div><h3>The decision</h3><p>Start from an open-source base, not a blank canvas.</p></div><div><h3>The trade-off</h3><p>Upstream code has opinions. Every local change is marked, so a re-pull never quietly undoes it.</p></div><div><h3>Why it holds</h3><p>Our hours went into finish: states, motion, sound. Not into reinventing a select.</p></div></div></div>
+<section class="ch" id="principles" aria-labelledby="pr-h">
+<div class="wrap c rv"><p class="eb">Before drawing anything</p><h2 class="hd sm" id="pr-h">Three agreements.</h2></div>
+<div class="bento">
+  <div class="bx tall rv"><div><span class="k">01</span><h3>Name the role, not the colour.</h3><p>A fill is <strong>chat</strong> or <strong>selected</strong>, never gray-50. The Figma name maps to one core token, and the theme decides its value. Themes change values, not decisions.</p></div>
+    <div class="tv map" role="img" aria-label="The Figma token bg-ai-chat maps to the core token bg-chat: oklch 97.4% in light, oklch 17% in dark">
+      <div class="row"><div class="nd"><small>Figma token</small><span class="mono">bg-ai-chat</span></div><span class="ar" aria-hidden="true">→</span><div class="nd"><small>Core token</small><span class="mono">bg-chat</span></div></div>
+      <div class="vals"><div class="nd"><i style="background:oklch(97.4% 0.005 275)"></i><span><small>Light</small><span class="mono">oklch(97.4% 0.005 275)</span></span></div><div class="nd"><i style="background:oklch(17% 0.053 260.9)"></i><span><small>Dark</small><span class="mono">oklch(17% 0.053 260.9)</span></span></div></div>
+    </div>
+    <div class="tv map" role="img" aria-label="The Figma token state-selected maps to the core token bg-highlight-muted: indigo-50 in light, indigo-900 in dark">
+      <div class="row"><div class="nd"><small>Figma token</small><span class="mono">state-selected</span></div><span class="ar" aria-hidden="true">→</span><div class="nd"><small>Core token</small><span class="mono">bg-highlight-muted</span></div></div>
+      <div class="vals"><div class="nd"><i style="background:#eef2ff"></i><span><small>Light</small><span class="mono">indigo-50</span></span></div><div class="nd"><i style="background:#312c85"></i><span><small>Dark</small><span class="mono">indigo-900</span></span></div></div>
+    </div>
+  </div>
+  <div class="bx rv" style="--d:.08s"><div><span class="k">02</span><h3>Figma owns values. Code owns names.</h3><p>A drift report lists every difference, so a change on either side is reviewed like any other change.</p></div>
+    <div class="tv" role="img" aria-label="The token highlight-foreground is indigo-50 in code and white in Figma, so it needs a decision"><div class="neq"><div class="nd"><i style="background:#eef2ff"></i><span class="mono">indigo-50</span><small>In code</small></div><span aria-hidden="true">≠</span><div class="nd"><i style="background:#fff"></i><span class="mono">white</span><small>In Figma</small></div></div><p class="neq-f mono">--highlight-foreground needs a decision</p></div>
+  </div>
+  <div class="bx rv" style="--d:.16s"><div><span class="k">03</span><h3>Motion is never the only cue.</h3><p>Every animated change also leaves a colour, an icon or a label. With reduced motion, the movement goes and the meaning stays.</p></div>
+    <div class="tv" role="img" aria-label="A switch that is on, filled with colour, beside its label and a tick"><div class="cue3"><span class="sw"></span><span class="lbl">Deal alerts<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg></span></div></div>
+  </div>
+</div>
 </section>
 
-<section class="ch" id="motion">
-<div class="wrap c rv"><p class="eb">Motion</p><h2 class="hd">Every movement has a reason to exist.</h2><p class="lede">Motion here isn’t decoration. It shows <strong>where something came from</strong>, confirms that a press landed, and then gets out of the way. Three curves, each named for its intent, cover almost everything.</p></div>
-<div class="wrap"><div class="dec crv rv"><div><h3>Emphasized out</h3><p>Fast start, long settle. For a part that follows the pointer or a selection.</p><code>cubic-bezier(.23, 1, .32, 1)</code></div><div><h3>Settle</h3><p>Quick start, no overshoot. Sheets, sliding indicators, resizing panels.</p><code>cubic-bezier(.32, .72, 0, 1)</code></div><div><h3>Bloom</h3><p>Overshoots a few percent, then settles. For a popup opening from its anchor.</p><code>cubic-bezier(.2, 1.25, .4, 1)</code></div></div></div>
-<div class="gap"></div>
+<section class="ch alt" id="foundations" aria-labelledby="fd-h">
+<div class="wrap c rv"><p class="eb">Foundations</p><h2 class="hd sm" id="fd-h">Colour. Depth. Type.</h2></div><div class="gap"></div><div class="seq"><div class="seq-m"><div class="m"><img class="fr padded" src="assets/work/aurasell-ds/f-color.png" alt="Text colour tokens: each Figma token, the core token it maps to, and its value on light and dark" loading="lazy" decoding="async"><img class="fr padded" src="assets/work/aurasell-ds/f-depth.png" alt="Five elevation shadows, each with its Figma name, values and an example" loading="lazy" decoding="async"><img class="fr padded" src="assets/work/aurasell-ds/f-type.png" alt="Inter in three weights: semibold for display and headings, medium for labels, regular for body text" loading="lazy" decoding="async"></div><div class="seq-dots" aria-hidden="true"><i></i><i></i><i></i></div></div><div class="seq-steps"><div class="step on"><p class="k">Colour</p><h3>Every token, in both lights.</h3><p>Each semantic token shows its <strong>Figma name</strong>, the core token it maps to, and its value on light and dark. Values are in OKLCH, so steps feel even to the eye.</p></div><div class="step"><p class="k">Depth</p><h3>Shadows that sit, not glow.</h3><p>Five elevation steps, each a tight blur with a negative spread, so a surface reads as a <strong>thin cast under its edge</strong> rather than a halo. One tint drives them all.</p></div><div class="step"><p class="k">Type</p><h3>Three weights, each with a job.</h3><p>Inter in <strong>semibold</strong> for display and headings, <strong>medium</strong> for labels, <strong>regular</strong> for reading. Each role sets its own weight, so emphasis is a decision, not a habit.</p></div></div></div>
+</section>
+
+<section class="ch hl" id="components" aria-labelledby="cm-h">
+<div class="wrap hl-top rv"><h2 class="hd sm" id="cm-h">Familiar parts, finished properly.</h2><div class="gal-ctl"><button type="button" aria-label="Previous component"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3.5 5.5 9l5.5 5.5"/></svg></button><button type="button" aria-label="Next component"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5 12.5 9 7 14.5"/></svg></button></div></div>
+<div class="wrap rv"><p class="lede cm-lede">We started from shadcn’s Base UI set and took every part to the same finish: <strong>accessible primitives</strong>, semantic tokens, tested against <strong>WCAG 2.2 AA</strong>. I designed the states for the ones below from Figma.</p></div>
+<div class="gap s"></div>
+<div class="gal" tabindex="0" role="region" aria-label="Components">
+  <div class="card rv"><p class="card-t"><b>Calendar.</b> Selected, today and hover, each distinct.</p><div class="card-m pad"><img src="assets/work/aurasell-ds/c-calendar.png" width="888" height="856" alt="Calendar with today selected" loading="lazy" decoding="async"></div></div>
+  <div class="card rv" style="--d:.08s"><p class="card-t"><b>Menu.</b> The destructive action, set apart.</p><div class="card-m pad"><img src="assets/work/aurasell-ds/menu-open.png" width="800" height="674" alt="Dropdown menu with Delete view set apart in red" loading="lazy" decoding="async"></div></div>
+  <div class="card rv" style="--d:.16s"><p class="card-t"><b>Stepper.</b> Done, in progress and next, at a glance.</p><div class="card-m pad"><img src="assets/work/aurasell-ds/c-stepper.png" width="1568" height="460" alt="Stepper: Discovery done, Demo in progress, Proposal next" loading="lazy" decoding="async"></div></div>
+  <div class="card rv" style="--d:.24s"><p class="card-t"><b>Chain of thought.</b> The AI’s work, step by step.</p><div class="card-m pad"><img src="assets/work/aurasell-ds/c-chain-of-thought.png" width="2016" height="570" alt="Chain of thought: the AI reading Salesforce, scoring coverage, drafting a cadence" loading="lazy" decoding="async"></div></div>
+  <div class="card rv" style="--d:.32s"><p class="card-t"><b>Charts.</b> One family, on the same tokens.</p><div class="card-m pad"><img src="assets/work/aurasell-ds/t/bklit-bar-chart.png" width="720" height="384" alt="A grouped bar chart from the core-ui chart family" loading="lazy" decoding="async"></div></div>
+</div>
+<div class="wrap"><div class="dec rv"><div><h3>The decision</h3><p>Start from an open-source base, not a blank canvas.</p></div><div><h3>The trade-off</h3><p>Upstream code has opinions. Every local change is marked, so a re-pull never quietly undoes it.</p></div><div><h3>Why it holds</h3><p>Our hours went into finish: states, motion, sound. Not into reinventing a select.</p></div></div></div>
+<div class="code rv" role="img" aria-label="One of the marked local changes, from core-ui's theme: a border with no colour class takes the theme border. 23 marked changes in 14 files."><pre><em>/* DS-CUSTOM:</em> a border with no color class takes
+   the theme border, not Tailwind’s `currentColor`. <em>*/</em></pre><div class="n"><b>23</b><span>marked changes in 14 files</span></div></div>
+</section>
+
+<section class="ch dk" id="motion" aria-labelledby="mo-h">
+<div class="wrap c rv"><p class="eb">Motion</p><h2 class="hd" id="mo-h">Every movement has a reason to exist.</h2><p class="lede">Motion shows <strong>where something came from</strong>, confirms that a press landed, then gets out of the way. Three curves, each named for its intent, cover almost everything. Here they are, running.</p></div>
+<div class="crvs">
+  <div class="crv rv"><h3>Emphasized out</h3><p>Fast start, long settle. For a part that follows the pointer.</p><div class="plot" style="--fn:cubic-bezier(.23,1,.32,1)" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 100 C23 0 32 0 100 0" fill="none" stroke="var(--ink-2)" stroke-opacity=".6" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg><div class="xg"><div class="yg"><i class="cdot"></i></div></div></div><div class="bar-demo" style="--fn:cubic-bezier(.23,1,.32,1)" aria-hidden="true"><i></i></div><code>cubic-bezier(.23, 1, .32, 1)</code></div>
+  <div class="crv rv" style="--d:.08s"><h3>Settle</h3><p>Quick start, no overshoot. Sheets, indicators, panels.</p><div class="plot" style="--fn:cubic-bezier(.32,.72,0,1)" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 100 C32 28 0 0 100 0" fill="none" stroke="var(--ink-2)" stroke-opacity=".6" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg><div class="xg"><div class="yg"><i class="cdot"></i></div></div></div><div class="bar-demo" style="--fn:cubic-bezier(.32,.72,0,1)" aria-hidden="true"><i></i></div><code>cubic-bezier(.32, .72, 0, 1)</code></div>
+  <div class="crv rv" style="--d:.16s"><h3>Bloom</h3><p>Overshoots a few percent, then settles. Popups from their anchor.</p><div class="plot" style="--fn:cubic-bezier(.2,1.25,.4,1)" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 100 C20 -25 40 0 100 0" fill="none" stroke="var(--ink-2)" stroke-opacity=".6" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg><div class="xg"><div class="yg"><i class="cdot"></i></div></div></div><div class="bar-demo" style="--fn:cubic-bezier(.2,1.25,.4,1)" aria-hidden="true"><i></i></div><code>cubic-bezier(.2, 1.25, .4, 1)</code></div>
+</div>
+</section>
+
+<section class="ch" id="motion-2" aria-label="Motion, part by part">
 <div class="mo rv"><div class="mo-m"><div class="m stage"><video data-clip src="assets/work/aurasell-ds/k-menu.mp4" poster="assets/work/aurasell-ds/k-menu.jpg" muted loop playsinline preload="none" aria-label="A menu blooming from its button and shrinking back on close"></video></div><p class="spd">Quarter speed</p></div><div><p class="k">Bloom</p><h3>Popups grow from where you pressed.</h3><p>A menu starts at 95% on the edge that faces its trigger. It’s opaque within <strong>120ms</strong>, and the scale settles over <strong>200ms</strong> on the bloom curve. Closing is quicker and plainer: 100ms to fade, 150ms to shrink back home.</p><p>The version we inherited grew in 100ms, which read as a fade, and skipped the animation on every click. Now it stays instant only where speed matters more: keyboard focus, and hopping between menus.</p></div></div>
-<div class="mo flip rv"><div class="mo-m"><div class="m stage"><video data-clip src="assets/work/aurasell-ds/k-dialog.mp4" poster="assets/work/aurasell-ds/k-dialog.jpg" muted loop playsinline preload="none" aria-label="A dialog growing out of the button that opened it, then shrinking back into it"></video></div><p class="spd">Quarter speed</p></div><div><p class="k">Origin</p><h3>A dialog remembers its button.</h3><p>A centred dialog has no anchor, so I gave it one. The trigger records where it was pressed; the dialog <strong>grows out of that point</strong> and shrinks back into it when it closes, like a window to the Dock.</p><p>Open it from code and there’s nothing to remember, so it simply blooms from the centre.</p></div></div>
-<div class="mo rv"><div class="mo-m"><div class="m stage"><video data-clip src="assets/work/aurasell-ds/k-press.mp4" poster="assets/work/aurasell-ds/k-press.jpg" muted loop playsinline preload="none" aria-label="A button pressed down and released"></video></div><p class="spd">Quarter speed</p></div><div><p class="k">Press</p><h3>A button gives a little.</h3><p>Pressed, it scales to <strong>97% in 80ms</strong>, and its inner shadow turns over: the light moves to the bottom edge, like a dent. Released, it rises back on the settle curve.</p><p>A disabled button never moves. Motion that promises a response has to keep the promise.</p></div></div>
-<div class="mo flip rv"><div class="mo-m"><div class="m stage"><video data-clip src="assets/work/aurasell-ds/k-check.mp4" poster="assets/work/aurasell-ds/k-check.jpg" muted loop playsinline preload="none" aria-label="Checkbox ticks drawing in and retracting"></video></div><p class="spd">Quarter speed</p></div><div><p class="k">Marks</p><h3>A tick draws itself.</h3><p>Checked, the tick follows its own path in <strong>250ms</strong>. Unchecked, it retracts faster and fades, so the start of the stroke doesn’t linger.</p><p>It’s a transition, not a keyframe. Change your mind halfway and the stroke turns back from exactly where it is.</p></div></div>
-<div class="mo rv"><div class="mo-m"><div class="m stage"><video data-clip src="assets/work/aurasell-ds/k-switch.mp4" poster="assets/work/aurasell-ds/k-switch.jpg" muted loop playsinline preload="none" aria-label="A switch turned on and off"></video></div><p class="spd">Quarter speed</p></div><div><p class="k">Restraint</p><h3>Frequency sets the budget.</h3><p>A switch you touch now and then can stretch a little as it travels. Things people do <strong>hundreds of times a day</strong> (row hover, switching tabs, typing) stay instant or reuse the short colour change.</p><p>No call site types its own duration. The tokens decide, so the product keeps one rhythm.</p></div></div>
-<div class="mo flip rv"><div class="mo-m"><div class="m stage"><video data-clip src="assets/work/aurasell-ds/m-chart.mp4" poster="assets/work/aurasell-ds/m-chart.jpg" muted loop playsinline preload="none" aria-label="A bar chart rising into place"></video></div><p class="spd">Real speed</p></div><div><p class="k">Data</p><h3>Numbers arrive. They don’t appear.</h3><p>Charts reveal over <strong>1.1 seconds</strong> on a symmetric curve, so the eye has time to follow the shape before reading the values.</p><p>We retired the old chart library and moved every chart in the app to <strong>one family</strong> built on the same tokens and the same motion.</p></div></div>
-<div class="mo rv"><div class="mo-m"><div class="m stage"><video data-clip src="assets/work/aurasell-ds/k-orb.mp4" poster="assets/work/aurasell-ds/k-orb.jpg" muted loop playsinline preload="none" aria-label="The AI orb moving between its states: listening, thinking, reading and working"></video></div><p class="spd">Real speed</p></div><div><p class="k">The orb</p><h3>The AI has a presence, not a spinner.</h3><p>One field of dots with <strong>ten states</strong>: listening, thinking, reading, working, working in the background, needs you, blocked, paused, done. Each moves differently, so you can tell what it’s doing at a glance.</p><p>Its colours come from the aurora tokens, so it changes with the theme like everything else.</p></div></div>
+<div class="mo flip rv"><div class="mo-m"><div class="m stage"><video data-clip src="assets/work/aurasell-ds/k-dialog.mp4" poster="assets/work/aurasell-ds/k-dialog.jpg" muted loop playsinline preload="none" aria-label="A dialog growing out of the button that opened it, then shrinking back into it"></video></div><p class="spd">Quarter speed</p></div><div><p class="k">Origin</p><h3>A dialog remembers its button.</h3><p>A centred dialog has no anchor, so I gave it one. The trigger records where it was pressed; the dialog <strong>grows out of that point</strong> and shrinks back into it when it closes, like a window to the Dock.</p><p>Open it from code and there’s nothing to remember, so it blooms from the centre.</p></div></div>
+<div class="mo rv"><div class="mo-m"><div class="m stage"><video data-clip src="assets/work/aurasell-ds/k-check.mp4" poster="assets/work/aurasell-ds/k-check.jpg" muted loop playsinline preload="none" aria-label="Checkbox ticks drawing in and retracting"></video></div><p class="spd">Quarter speed</p></div><div><p class="k">Marks</p><h3>A tick draws itself.</h3><p>Checked, the tick follows its own path in <strong>250ms</strong>. Unchecked, it retracts faster and fades, so the start of the stroke doesn’t linger.</p><p>It’s a transition, not a keyframe. Change your mind halfway and the stroke turns back from exactly where it is.</p></div></div>
 <div class="gap"></div>
-<div class="wrap c rv"><p class="cp">With <strong>reduced motion</strong> turned on, popups cross-fade in place, marks appear without drawing, and nothing travels. Every state is just as clear.</p></div>
+<div class="full rv"><div class="m stage"><video data-clip src="assets/work/aurasell-ds/k-press.mp4" poster="assets/work/aurasell-ds/k-press.jpg" muted loop playsinline preload="none" aria-label="The Default button pressed down and released, beside the other button variants"></video></div><p class="spd">Quarter speed</p></div>
+<div class="wrap c rv"><p class="kk">Press</p><h3 class="hd sm">A button gives a little.</h3><p class="lede">Pressed, it scales to <strong>97% in 80ms</strong>, and its inner shadow turns over, so the light moves to the bottom edge, like a dent. A disabled button never moves: motion that promises a response has to keep the promise.</p></div>
 </section>
 
-<section class="ch alt" id="sound">
-<div class="wrap c rv"><p class="eb">Sound</p><h2 class="hd">Heard once, then forgotten.</h2><p class="lede">Checkboxes, switches, radios, tabs and sliders each answer with a soft cue. <strong>Direction is part of the sound</strong>: switching on rises, switching off falls, and a tab to the right sounds different from one to the left. A disabled control answers with a quieter no.</p></div><div class="wrap"><div class="cards"><div class="tile rv" style="--d:0.00s"><span class=k>01</span><h3>Quiet by design</h3><p>Cues never go above a quarter of full volume. They sit under the work, not on top of it.</p></div><div class="tile rv" style="--d:0.08s"><span class=k>02</span><h3>Only when you’re looking</h3><p>A tab in the background never makes a sound.</p></div><div class="tile rv" style="--d:0.16s"><span class=k>03</span><h3>Yours to turn off</h3><p>One setting, remembered in the browser like the theme.</p></div></div></div>
+<section class="ch alt" id="budget" aria-labelledby="bud-h">
+<div class="wrap c rv"><p class="eb">Restraint</p><h2 class="hd sm" id="bud-h">Frequency sets the budget.</h2><p class="lede">The more often people do something, the less time its motion gets. Things done hundreds of times a day stay <strong>instant</strong>. No screen types its own duration; the tokens decide.</p></div>
+<div class="bud rv" role="img" aria-label="Motion duration by how often it happens. Row hover, typing and switching tabs are instant. Button press 80 milliseconds. Menu opens 200. Checkbox tick 250. Chart reveal 1,100.">
+  <div class="bud-h"><span>Most frequent first</span><span>Duration</span></div>
+  <div class="bud-r"><span class="nm">Row hover<small>All day</small></span><div class="bud-t"><i class="z"></i><span>Instant</span></div></div>
+  <div class="bud-r"><span class="nm">Typing</span><div class="bud-t"><i class="z"></i><span>Instant</span></div></div>
+  <div class="bud-r"><span class="nm">Switching tabs</span><div class="bud-t"><i class="z"></i><span>Instant</span></div></div>
+  <div class="bud-r"><span class="nm">Button press</span><div class="bud-t"><i style="--v:80"></i><span>80ms</span></div></div>
+  <div class="bud-r"><span class="nm">Menu opens</span><div class="bud-t"><i style="--v:200"></i><span>200ms</span></div></div>
+  <div class="bud-r"><span class="nm">Checkbox tick</span><div class="bud-t"><i style="--v:250"></i><span>250ms</span></div></div>
+  <div class="bud-r"><span class="nm">Chart reveal<small>Once per view</small></span><div class="bud-t"><i style="--v:1100"></i><span>1,100ms</span></div></div>
+</div>
+<div class="nos"><div class="rv"><s>transition-all</s><p>Only the properties that change.</p></div><div class="rv" style="--d:.06s"><s>ease-in</s><p>Nothing starts slow. A slow start feels like lag.</p></div><div class="rv" style="--d:.12s"><s>a duration per screen</s><p>Durations live in tokens, not call sites.</p></div><div class="rv" style="--d:.18s"><s>motion as the only cue</s><p>Reduced motion cross-fades. Meaning stays.</p></div></div>
 </section>
 
-<section class="ch tight" id="themes">
-<div class="gap"></div><div class="wrap c rv"><p class="eb">Light and dark</p><h2 class="hd sm">Same tokens. Another light.</h2></div><div class="ba"><div class="ba-in"><div class="ba-f"><div class="m"><img src="assets/work/aurasell-ds/dialog-open.png" alt="The Edit deal dialog in the light theme" loading="lazy" decoding="async"><img class="after" src="assets/work/aurasell-ds/dialog-dark.png" alt="The same dialog in the dark theme" loading="lazy" decoding="async"></div><div class="ba-bar" aria-hidden="true"></div><span class="ba-tag b">Light</span><span class="ba-tag a">Dark</span></div><p class="ba-cap">Scroll to change the light.</p></div></div>
+<section class="ch" id="data-motion" aria-label="Data and the orb">
+<div class="mo rv"><div class="mo-m"><div class="m stage"><video data-clip src="assets/work/aurasell-ds/m-chart.mp4" poster="assets/work/aurasell-ds/m-chart.jpg" muted loop playsinline preload="none" aria-label="A bar chart rising into place"></video></div><p class="spd">Real speed</p></div><div><p class="k">Data</p><h3>Numbers arrive. They don’t appear.</h3><p>Charts reveal over <strong>1.1 seconds</strong> on a symmetric curve, so the eye follows the shape before reading the values.</p><p>I moved every chart in the app to <strong>one family</strong> built on the same tokens and motion, and retired the old chart library.</p></div></div>
+<div class="gap"></div>
+<div class="full rv"><div class="m stage"><video data-clip src="assets/work/aurasell-ds/k-orb.mp4" poster="assets/work/aurasell-ds/k-orb.jpg" muted loop playsinline preload="none" aria-label="The AI orb moving between its states: listening, thinking, reading, working and done"></video></div><p class="spd">Real speed</p></div>
+<div class="wrap c rv"><p class="kk">The orb</p><h3 class="hd sm">The AI has a presence, not a spinner.</h3><p class="lede">One field of dots with <strong>ten states</strong>, each moving differently, so you can tell at a glance whether it’s listening, thinking, working, or needs you. Uday built it; its colours come from the same tokens as everything else.</p></div>
 </section>
 
-<section class="ch alt" id="keeping">
-<div class="wrap c rv"><p class="eb">Keeping it true</p><h2 class="hd">A system is only as good as its next change.</h2><p class="lede">The hard part isn’t the first version. It’s the hundredth pull request. So the rules live where the work happens.</p></div><div class="wrap"><div class="cards" style="--n:2"><div class="tile rv" style="--d:0.00s"><h3>A catalog that can’t go stale</h3><p>Every component has a live page with examples. Its API tables and colour tables are generated from the code, and a check fails when they fall behind.</p></div><div class="tile rv" style="--d:0.08s"><h3>Figma and code, compared</h3><p>The drift report names every difference. Where the code keeps its own value on purpose, the exception is written down with its reason.</p></div><div class="tile rv" style="--d:0.00s"><h3>Lint that protects the finish</h3><p>A screen can place a component, but not restyle it. Colour, radius and motion stay the system’s to decide.</p></div><div class="tile rv" style="--d:0.08s"><h3>Written for agents, too</h3><p>Much of our code is now written with AI. The system ships rules and skills, so agents build <strong>with</strong> it, not around it.</p></div></div></div>
+<section class="ch alt" id="sound" aria-labelledby="sd-h">
+<div class="wrap c rv"><p class="eb">Sound</p><h2 class="hd" id="sd-h">Heard once, then forgotten.</h2><p class="lede">Checkboxes, switches, radios, tabs and sliders each answer with a soft, struck tone. <strong>Direction is part of the sound.</strong></p></div>
+<div class="snd">
+  <figure class="rv"><svg viewBox="0 0 160 90" role="img" aria-label="A waveform that strikes loud and fades"><path d="M14 45 L18 12 L22 76 L26 20 L30 70 L34 26 L38 64 L44 32 L50 58 L58 38 L66 52 L76 42 L88 48 L100 44 L116 46 L152 45" fill="none" stroke="var(--c-new)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg><figcaption>Switch on<small>The tone, struck</small></figcaption></figure>
+  <figure class="rv" style="--d:.06s"><svg viewBox="0 0 160 90" role="img" aria-label="The same waveform reversed: it swells, then stops"><path d="M8 45 L44 46 L60 44 L72 48 L84 42 L94 52 L102 38 L110 58 L116 32 L122 64 L126 26 L130 70 L134 20 L138 76 L142 12 L146 45" fill="none" stroke="var(--c-new)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg><figcaption>Switch off<small>The same tone, backwards</small></figcaption></figure>
+  <figure class="rv" style="--d:.12s"><svg viewBox="0 0 160 90" role="img" aria-label="Two notes, the second higher"><path d="M8 80h144" stroke="var(--line)"/><path d="M60 52 L100 38" stroke="var(--line)" stroke-width="2" stroke-linecap="round"/><circle cx="50" cy="56" r="7" fill="var(--c-new)"/><circle cx="110" cy="34" r="7" fill="var(--c-new)"/></svg><figcaption>Tab to the right<small>Rises slightly</small></figcaption></figure>
+  <figure class="rv" style="--d:.18s"><svg viewBox="0 0 160 90" role="img" aria-label="Two notes, the second lower"><path d="M8 80h144" stroke="var(--line)"/><path d="M60 38 L100 52" stroke="var(--line)" stroke-width="2" stroke-linecap="round"/><circle cx="50" cy="34" r="7" fill="var(--c-new)"/><circle cx="110" cy="56" r="7" fill="var(--c-new)"/></svg><figcaption>Tab to the left<small>Falls slightly</small></figcaption></figure>
+  <figure class="rv" style="--d:.24s"><svg viewBox="0 0 160 90" role="img" aria-label="A small, faint ripple"><path d="M8 45 L60 45 L64 38 L68 52 L72 41 L76 49 L80 44 L86 46 L152 45" fill="none" stroke="var(--c-new)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity=".55"/></svg><figcaption>A disabled control<small>A quieter no</small></figcaption></figure>
+</div>
+<div class="vol"><div class="rv"><h3>Quiet by design</h3><p>Never above a quarter of full volume.</p><div class="meter" aria-hidden="true"><i></i><b></b></div></div><div class="rv" style="--d:.06s"><h3>Only when you’re looking</h3><p>A tab in the background never makes a sound.</p><div class="tabs-ic" aria-hidden="true"><span class="on"></span><span></span><span></span></div></div><div class="rv" style="--d:.12s"><h3>Yours to turn off</h3><p>One setting, remembered in the browser like the theme.</p><div class="cue3 sm" aria-hidden="true"><span class="sw"></span><span class="lbl">Sounds</span></div></div></div>
 </section>
 
-<section class="ch" id="results">
-<div class="wrap c rv"><p class="eb">Results</p><h2 class="hd">One product again.</h2></div><div class="gap"></div><div class="wrap stat rv"><b class="gt" data-count="145">145</b><span class="cap">components in one system, each with a live page, examples and its API</span></div><div class="wrap"><div class="two rv"><p class=cp>Shared controls, toasts and every chart have moved from the old kit and the old chart library to <strong>core-ui</strong>.</p><p class=cp>Designers and engineers point at the same page when they disagree, and the <strong>tokens settle it</strong>.</p></div></div>
+<section class="ch tight" id="themes" aria-labelledby="th-h">
+<div class="gap"></div><div class="wrap c rv"><p class="eb">Light and dark</p><h2 class="hd sm" id="th-h">Same tokens. Another light.</h2></div><div class="ba"><div class="ba-in"><div class="ba-f"><div class="m"><img src="assets/work/aurasell-ds/dialog-open.png" alt="The Edit deal dialog in the light theme" loading="lazy" decoding="async"><img class="after" src="assets/work/aurasell-ds/dialog-dark.png" alt="The same dialog in the dark theme" loading="lazy" decoding="async"></div><div class="ba-bar" aria-hidden="true"></div><span class="ba-tag b">Light</span><span class="ba-tag a">Dark</span></div><p class="ba-cap">Scroll to change the light.</p></div></div>
 </section>
 
-<section class="ch alt" id="lessons">
-<div class="wrap c rv"><p class="eb">What I learned</p><h2 class="hd">Less, but finished.</h2></div><div class="wrap"><div class="cards"><div class="tile rv" style="--d:0.00s"><span class=k>01</span><h3>Finish is the feature</h3><p>People rarely name the bloom or the dent. They notice when it’s missing.</p></div><div class="tile rv" style="--d:0.08s"><span class=k>02</span><h3>Name things for their job</h3><p>A curve called <strong>settle</strong> gets used for settling. A curve called ease-2 gets used for everything.</p></div><div class="tile rv" style="--d:0.16s"><span class=k>03</span><h3>Restraint needs rules</h3><p>Taste doesn’t scale across a team on its own. Written budgets do.</p></div></div></div>
+<section class="ch alt" id="keeping" aria-labelledby="kt-h">
+<div class="wrap c rv"><p class="eb">Keeping it true</p><h2 class="hd" id="kt-h">A system is only as good as its next change.</h2><p class="lede">The first version is the easy part. The hundredth pull request is the test, so the rules live where the work happens.</p></div>
+<div class="kt">
+  <ol class="rv">
+    <li><h3>A catalog that can’t go stale</h3><p>Every component has a live page. Its <strong>API tables are generated</strong> from the code, and a check fails when they fall behind.</p></li>
+    <li><h3>Figma and code, compared</h3><p>The drift report names every difference. Where code keeps its own value on purpose, the exception is written down <strong>with its reason</strong>.</p></li>
+    <li><h3>Lint that protects the finish</h3><p>A screen can place a component, but not restyle it. Animation libraries are allowed only inside the chart components.</p></li>
+    <li><h3>Written for agents, too</h3><p>Much of our code is now written with AI. The system ships rules and skills, so agents build <strong>with</strong> it, not around it.</p></li>
+  </ol>
+  <div class="pics">
+    <figure class="f rv"><div class="m pad"><img src="assets/work/aurasell-ds/api.png" width="2048" height="962" alt="The Button API reference: color, emphasis, loading, radius, size and variant, with types and defaults" loading="lazy" decoding="async"></div><figcaption class="fc">Generated from the code. Never typed by hand.</figcaption></figure>
+    <div class="drift rv" style="--d:.08s"><h3>The drift report today</h3><div class="dsum"><div><b>17</b><span>tokens match</span></div><div><b>7</b><span>differ on purpose</span></div><div><b>2</b><span>need a decision</span></div></div>
+      <div class="drow h"><span>Needs a decision</span><span>In code</span><span>In Figma</span></div>
+      <div class="drow"><span class="mono">--highlight-foreground</span><span class="chip"><i style="background:#eef2ff"></i>indigo-50</span><span class="chip"><i style="background:#fff"></i>white</span></div>
+      <div class="drow"><span class="mono">--highlight-muted-foreground</span><span class="chip"><i style="background:#372aac"></i>indigo-800</span><span class="chip"><i style="background:#312e81"></i>indigo-900</span></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="ch" id="results" aria-labelledby="rs-h">
+<div class="wrap c rv"><p class="eb">Results</p><h2 class="hd" id="rs-h">One product again.</h2></div>
+<div class="rs-n rv" role="img" aria-label="From 2,910 files to 4"><b class="o">2,910</b><span>→</span><b class="n">4</b></div>
+<p class="rs-cap rv">files still on the old UI kit, from the day core-ui began to today.</p>
+<div class="adp rv">
+  <div class="adp-h"><h3>Files in the web app, by the system they import</h3><p>Measured on main, Sep–Dec 2026</p></div>
+  <div class="adp-c" id="adp"></div>
+  <details><summary>Show the numbers</summary><table><thead><tr><th>Date</th><th>core-ui</th><th>Old UI kit</th><th>Old chart library</th></tr></thead><tbody><tr><td>27 Sep</td><td>0</td><td>2,910</td><td>13</td></tr><tr><td>15 Oct</td><td>221</td><td>3,001</td><td>16</td></tr><tr><td>1 Nov</td><td>533</td><td>2,748</td><td>11</td></tr><tr><td>15 Nov</td><td>849</td><td>2,553</td><td>11</td></tr><tr><td>1 Dec</td><td>3,076</td><td>555</td><td>0</td></tr><tr><td>15 Dec</td><td>3,279</td><td>4</td><td>0</td></tr><tr><td>23 Dec</td><td>3,392</td><td>4</td><td>0</td></tr></tbody></table></details>
+</div>
+<div class="rs3"><div class="rv"><b>3,392</b><span>files on core-ui, from zero.</span></div><div class="rv" style="--d:.06s"><b>16 → 0</b><span>files on the old chart library, after I moved every chart across.</span></div><div class="rv" style="--d:.12s"><b>30</b><span>engineers moved their own code onto the system.</span></div></div>
+</section>
+
+<section class="ch alt" id="reflection" aria-labelledby="rf-h">
+<div class="split">
+  <div class="rv"><p class="eb">Looking back</p><h2 class="hd" id="rf-h">What I’d do differently.</h2><p class="lede">Less, but finished, was the right bet. People rarely name the bloom or the dent; they notice when it’s missing. Two things I’d change.</p></div>
+  <div class="refl">
+    <div class="gapv rv"><span class="k">01</span><h3>Ship the rule with the feature.</h3>
+      <div class="gtl" role="img" aria-label="Fluid motion landed on 3 November. The lint that keeps animation inside the system landed on 27 November, 24 days later."><span class="seg"></span><span class="mid">24 days on trust</span><span class="pin" style="left:0"></span><span class="pin" style="left:100%"></span><span class="lb" style="left:0"><b>3 Nov</b>Fluid motion lands</span><span class="lb" style="right:0;text-align:right"><b>27 Nov</b>Motion lint lands</span></div>
+      <p>For those weeks, only code review kept new screens on the system’s motion. Next time, the guardrail ships in the same pull request as the thing it guards.</p>
+    </div>
+    <div class="gapv rv" style="--d:.08s"><span class="k">02</span><h3>Measure from day one.</h3>
+      <div class="spark" role="img" aria-label="The adoption curve, drawn as dashes until today: it was rebuilt from history, not watched live"><svg viewBox="0 0 300 70" preserveAspectRatio="none"><path d="M0 68 L62 64 L118 58 L162 54 L190 7 L236 4 L300 1" fill="none" stroke="var(--c-new)" stroke-width="2" stroke-dasharray="5 5" vector-effect="non-scaling-stroke"/></svg></div>
+      <p>I rebuilt the adoption curve above from git history after the fact. A live count from the first week would have shown which teams were stuck while it still mattered.</p>
+    </div>
+  </div>
+</div>
 </section>
 
 <section class="ch" aria-labelledby="next-h">
@@ -135,17 +252,6 @@
 </footer>
 <script src="chrome.js?v=20261231c"></script>
 <script src="study.js?v=20261231c"></script>
-<script>
-// Clips play only while on screen. With reduced motion they rest on their last frame; a click plays one.
-(() => {
-  const still = matchMedia('(prefers-reduced-motion: reduce)');
-  const clips = [...document.querySelectorAll('video[data-clip]')];
-  const io = new IntersectionObserver((es) => es.forEach((e) => {
-    const v = e.target;
-    if (e.isIntersecting && !still.matches) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause();
-  }), { rootMargin: '120px 0px' });
-  clips.forEach((v) => { io.observe(v); v.addEventListener('click', () => (v.paused ? v.play() : v.pause())); });
-})();
-</script>
+<script src="aurasell-ds.js?v=20261231c"></script>
 </body>
 </html>
