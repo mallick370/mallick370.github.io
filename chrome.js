@@ -143,3 +143,66 @@ if (IS_MOBILE && bar) {
     bar.addEventListener('pointermove', move); bar.addEventListener('pointerup', up); bar.addEventListener('pointercancel', up);
   });
 })();
+
+// ---------- the header is glass over the section beneath it ----------
+// It takes the colour of whatever section is under it as a see-through tint, with a strong blur, so it reads as part of
+// that section; over a dark section its words and button turn light, over a light one they turn dark. A page that tunes
+// its own header (data-tone="fixed") is left alone.
+(() => {
+  const sh = document.querySelector('.sh');
+  if (!sh || sh.dataset.tone === 'fixed') return;
+  sh.classList.add('glass');
+  const rgb = (c) => {
+    const m = /rgba?\(([^)]+)\)/.exec(c || '');
+    if (!m) return null;
+    const [r, g, b, a = 1] = m[1].split(/[\s,/]+/).filter(Boolean).map(Number);
+    return a < .5 ? null : [r, g, b];
+  };
+  // the colour behind a point: the topmost visible thing under the header there that paints a solid background.
+  // Painted layers often ignore the pointer (torn edges, backdrops), so for one look everything is made hittable;
+  // anything faded out or hidden, the loading screen and the header itself are skipped.
+  const hit = document.createElement('style');
+  hit.textContent = '*{pointer-events:auto!important}';
+  const shown = (e) => { for (; e && e !== document.body; e = e.parentElement) { const c = getComputedStyle(e); if (+c.opacity < .05 || c.visibility === 'hidden' || c.display === 'none') return false; } return true; };
+  const behind = (x, y) => {
+    document.head.append(hit);
+    const stack = document.elementsFromPoint(x, y);
+    hit.remove();
+    for (const e of stack) {
+      if (sh.contains(e) || e.closest('.pt')) continue;
+      const c = rgb(getComputedStyle(e).backgroundColor);
+      if (c && shown(e)) return c;
+    }
+    return rgb(getComputedStyle(document.body).backgroundColor) || [250, 249, 246];
+  };
+  let last = '';
+  const tone = () => {
+    const [r, g, b] = behind(innerWidth / 2, sh.offsetHeight / 2);
+    const key = `${r},${g},${b}`;
+    if (key === last) return;
+    last = key;
+    // light or dark words, whichever stands out more; the quieter grey is mixed from them towards the section's colour
+    // only as far as it can go and still read at 4.6:1 or better
+    const lum = (c) => { const [x, y, z] = c.map((v) => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * x + .7152 * y + .0722 * z; };
+    const ratio = (p, q) => { const a = lum(p), b2 = lum(q); return (Math.max(a, b2) + .05) / (Math.min(a, b2) + .05); };
+    const bg = [r, g, b], light = [245, 243, 239], ink = [35, 33, 30];
+    const dark = ratio(light, bg) > ratio(ink, bg), fg = dark ? light : ink;
+    let dim = fg;
+    for (let a = .5; a <= 1; a += .02) { const c = fg.map((v, i) => Math.round(v * a + bg[i] * (1 - a))); if (ratio(c, bg) >= 4.6) { dim = c; break; } }
+    sh.classList.toggle('dark', dark);
+    sh.style.setProperty('--sh-bg', `rgba(${r}, ${g}, ${b}, .55)`);
+    sh.style.setProperty('--sh-dim', `rgb(${dim.join(', ')})`);
+    sh.style.setProperty('--sh-hover', dark ? 'rgba(255, 255, 255, .14)' : 'rgba(35, 33, 30, .07)');
+  };
+  // at most every tenth of a second while scrolling, and once more when it stops
+  let lastRun = 0, tail = 0, queued = 0;
+  const soon = () => {
+    clearTimeout(tail); tail = setTimeout(tone, 140);
+    if (queued || performance.now() - lastRun < 100) return;
+    queued = requestAnimationFrame(() => { queued = 0; lastRun = performance.now(); tone(); });
+  };
+  addEventListener('scroll', soon, { passive: true });
+  addEventListener('resize', soon);
+  addEventListener('load', soon);
+  tone();
+})();

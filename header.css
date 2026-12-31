@@ -1,21 +1,25 @@
 /* ---------- the site header: one bar, the same on every page ----------
    Mark and "Mayukh Mallick / page" on the left; Work, About, Resume and Get in touch on the right.
-   The sketchbook's title bar is the model: 48px, 13px type, an ink button. .sh.dark for dark pages. */
+   The sketchbook's title bar is the model: 48px, 13px type, an ink button. .sh.dark for dark pages.
+   The bar is frosted glass: a light tint over a strong blur that also lifts the colour of whatever scrolls beneath. */
 .sh {
-  --sh-bg: rgba(255, 254, 252, .86); --sh-ink: #23211e; --sh-dim: #6b655d; --sh-line: #e6e1d8; --sh-hover: #f1ede6;
+  --sh-bg: rgba(250, 249, 246, .8); --sh-ink: #23211e; --sh-dim: #6b655d; --sh-line: #e6e1d8; --sh-hover: #f1ede6;
   --sh-cta: #23211e; --sh-cta-ink: #fff; --sh-cta-hover: #3a3733;
   position: fixed; inset: 0 0 auto; z-index: 30; height: 48px; box-sizing: border-box;
   display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 10px 0 14px;
   font: 400 13px/1 Figtree, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; letter-spacing: -.005em;
   color: var(--sh-ink); background: var(--sh-bg); box-shadow: inset 0 -1px 0 var(--sh-line);
-  -webkit-backdrop-filter: saturate(160%) blur(16px); backdrop-filter: saturate(160%) blur(16px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
   -webkit-font-smoothing: antialiased;
 }
 .sh.dark {
-  --sh-bg: rgba(22, 21, 20, .82); --sh-ink: #f5f3ef; --sh-dim: #a39e96; --sh-line: rgba(255, 255, 255, .1); --sh-hover: rgba(255, 255, 255, .1);
+  --sh-bg: rgba(22, 21, 20, .72); --sh-ink: #f5f3ef; --sh-dim: #a39e96; --sh-line: rgba(255, 255, 255, .1); --sh-hover: rgba(255, 255, 255, .1);
   --sh-cta: #f5f3ef; --sh-cta-ink: #1d1c1b; --sh-cta-hover: #fff;
 }
 .sh.sticky { position: sticky; top: 0; }
+/* glass over the section beneath: its colour as a see-through tint, no rule; chrome.js sets the tint and light or dark words */
+.sh.glass { box-shadow: none; transition: background-color .35s ease, color .35s ease; }
+.sh.glass .sh-cta { transition: background-color .35s ease, color .35s ease, transform .1s; }
 .sh a { color: inherit; text-decoration: none; }
 .sh-home { display: flex; align-items: center; gap: 10px; min-width: 0; font-weight: 500; }
 .sh-mark { width: 20px; height: 20px; fill: currentColor; flex: none; }

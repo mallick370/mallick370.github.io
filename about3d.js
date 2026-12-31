@@ -88,11 +88,164 @@ const studTop = (parent, w, d, y, color, ox = 0, oz = 0) => {
     add(parent, studGeo, round(color), ox + (i - (w - 1) / 2) * P, y + P * .105, oz + (j - (d - 1) / 2) * P).castShadow = false;
 };
 
-// the desk the island sits on catches its shadow
-const catcher = new THREE.Mesh(new THREE.PlaneGeometry(90, 90).rotateX(-Math.PI / 2), new THREE.ShadowMaterial({ opacity: .16 }));
-catcher.position.y = -.46;
-catcher.receiveShadow = true;
-scene.add(catcher);
+// ---------- the room: the island is built on a wool rug, and the rug lies on an oak floor ----------
+// At LEGO scale a stud is 8 mm, so the 14 cm floorboards are about 5.6 units wide and the rug is about 95 by 78 cm.
+const ROOM = '#9c8670'; // the far corners of a lamp-lit room, where the light has run out
+renderer.setClearColor(ROOM, 1);
+scene.fog = new THREE.Fog(ROOM, 95, 230);
+const aniso = renderer.capabilities.getMaxAnisotropy();
+const tex = (c, rx = 1, ry = 1, srgb = true) => {
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.repeat.set(rx, ry);
+  t.anisotropy = aniso;
+  if (srgb) t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+};
+const sheet = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d')]; };
+// grain: shift every pixel by a little noise, so a flat fill reads as a material
+const grain = (g, w, h, amt, seed) => {
+  const r = seeded(seed), img = g.getImageData(0, 0, w, h), d = img.data;
+  for (let i = 0; i < d.length; i += 4) { const n = (r() - .5) * amt; d[i] += n; d[i + 1] += n; d[i + 2] += n; }
+  g.putImageData(img, 0, 0);
+};
+
+// the floor: four oak boards to a tile, each its own tone, with grain, staggered butt joints and dark seams
+const FLOOR_TILE = 22.4, FLOOR_W = 520;
+const floorMap = (() => {
+  const S = 1024, B = S / 4, [c, g] = sheet(S, S), r = seeded(41);
+  const tones = ['#b98c5e', '#a97a4d', '#c29667', '#b08254', '#a57549', '#bd9061'];
+  for (let b = 0; b < 4; b++) {
+    const y0 = b * B, cut = (b * 389 + 170) % S;
+    for (const [x0, x1] of [[cut - S, cut], [cut, cut + S]]) {
+      g.save(); g.beginPath(); g.rect(x0, y0, x1 - x0, B); g.clip();
+      g.fillStyle = tones[Math.floor(r() * tones.length)]; g.fillRect(x0, y0, x1 - x0, B);
+      // long grain lines that wander a little along the board
+      for (let k = 0; k < 70; k++) {
+        const y = y0 + r() * B, a = r() * 6, f = .004 + r() * .006, amp = 1 + r() * 5;
+        g.strokeStyle = r() < .5 ? `rgba(70,40,15,${.05 + r() * .12})` : `rgba(255,235,200,${.04 + r() * .08})`;
+        g.lineWidth = .6 + r() * 1.8;
+        g.beginPath();
+        for (let x = x0; x <= x1; x += 16) g.lineTo(x, y + Math.sin(x * f + a) * amp + Math.sin(x * f * 3.1 + a) * amp * .3);
+        g.stroke();
+      }
+      // now and then a small knot
+      if (r() < .55) {
+        const kx = x0 + 120 + r() * (x1 - x0 - 240), ky = y0 + 30 + r() * (B - 60);
+        for (let k = 6; k > 0; k--) { g.strokeStyle = `rgba(60,32,12,${.08 + .05 * (6 - k)})`; g.lineWidth = 1.4; g.beginPath(); g.ellipse(kx, ky, k * 5.5, k * 2.2, 0, 0, Math.PI * 2); g.stroke(); }
+      }
+      g.restore();
+      g.fillStyle = 'rgba(40,22,8,.55)'; g.fillRect(((x1 % S) + S) % S - 1, y0, 2.5, B);
+    }
+    g.fillStyle = 'rgba(40,22,8,.6)'; g.fillRect(0, y0, S, 2.5);
+  }
+  grain(g, S, S, 14, 7);
+  return c;
+})();
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(FLOOR_W, FLOOR_W).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({
+  map: tex(floorMap, FLOOR_W / FLOOR_TILE, FLOOR_W / FLOOR_TILE), bumpMap: tex(floorMap, FLOOR_W / FLOOR_TILE, FLOOR_W / FLOOR_TILE, false), bumpScale: .6, roughness: .5,
+}));
+const RUG_T = .14, FLOOR_Y = BASE - .01 - RUG_T;
+floor.position.y = FLOOR_Y;
+floor.receiveShadow = true;
+scene.add(floor);
+
+// the rug: a flat-woven wool rug in a football club's colours, royal blue and red on a cream field, after Ted Lasso's AFC Richmond.
+// No crest: just the colours, four of Ted's lines in the corners and, woven at each fringed end, the word on the sign Ted pins up over the locker-room door.
+const RUG_X = 21, RUG_Z = 17.8;
+const RUG_BLUE = '#1f3f94', RUG_RED = '#c8102e', RUG_CREAM = '#efe6d2', RUG_WHITE = '#f6f1e6', RUG_SIGN = '#f5cc2f';
+const rugCanvas = document.createElement('canvas');
+const drawRug = (c) => {
+  const W = 1792, H = Math.round(W * RUG_Z / RUG_X), r = seeded(23), u = W / (RUG_X * 2);
+  c.width = W; c.height = H;
+  const g = c.getContext('2d');
+  const band = (inset, color) => { g.fillStyle = color; g.fillRect(inset * u, inset * u, W - 2 * inset * u, H - 2 * inset * u); };
+  band(0, RUG_RED); band(.35, RUG_WHITE); band(.5, RUG_BLUE); band(1.7, RUG_WHITE); band(1.85, RUG_RED); band(2.35, RUG_WHITE); band(2.5, RUG_CREAM);
+  // the border's running motif: little white diamonds on the blue
+  g.fillStyle = RUG_WHITE;
+  const step = .9 * u, dia = (x, y) => { g.beginPath(); g.moveTo(x, y - .3 * u); g.lineTo(x + .2 * u, y); g.lineTo(x, y + .3 * u); g.lineTo(x - .2 * u, y); g.fill(); };
+  for (const y of [1.1, RUG_Z * 2 - 1.1]) for (let x = .5 * u + step / 2; x < (RUG_X * 2 - .5) * u; x += step) dia(x, y * u);
+  for (const x of [1.1, RUG_X * 2 - 1.1]) for (let y = 1.7 * u + step / 2; y < (RUG_Z * 2 - 1.7) * u; y += step) dia(x * u, y);
+  // the field's lattice, in a faint blue
+  g.save(); g.beginPath(); g.rect(2.5 * u, 2.5 * u, W - 5 * u, H - 5 * u); g.clip();
+  g.strokeStyle = 'rgba(31,63,148,.13)'; g.lineWidth = .08 * u;
+  for (let k = -H; k < W + H; k += 2.2 * u) { g.beginPath(); g.moveTo(k, 0); g.lineTo(k + H, H); g.stroke(); g.beginPath(); g.moveTo(k, H); g.lineTo(k + H, 0); g.stroke(); }
+  g.restore();
+  // BELIEVE, woven at each fringed end, each reading from its own end with the letters' tops towards the middle
+  for (const side of [-1, 1]) {
+    g.save();
+    g.translate(side < 0 ? 3.75 * u : W - 3.75 * u, H / 2);
+    g.rotate(-side * Math.PI / 2);
+    const pw = 12 * u, ph = 1.6 * u;
+    g.fillStyle = RUG_BLUE; g.fillRect(-pw / 2 - .12 * u, -ph / 2 - .12 * u, pw + .24 * u, ph + .24 * u);
+    g.fillStyle = RUG_SIGN; g.fillRect(-pw / 2, -ph / 2, pw, ph);
+    g.fillStyle = RUG_BLUE; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.font = `700 ${Math.round(1.12 * u)}px Figtree, sans-serif`;
+    if ('letterSpacing' in g) g.letterSpacing = `${Math.round(.32 * u)}px`;
+    g.fillText('BELIEVE', .16 * u, .06 * u);
+    g.restore();
+  }
+  // four of Ted's lines, woven into the corners the island leaves clear, each reading from its nearest end like the BELIEVE beside it
+  [['Be curious, not judgmental.', -1, -1], ['Be a goldfish.', -1, 1], ['Football is life!', 1, -1], ['Biscuits with the boss.', 1, 1]].forEach(([line, sx, sz]) => {
+    g.save();
+    g.translate((RUG_X + sx * 14.6) * u, (RUG_Z + sz * 11) * u);
+    g.rotate(-sx * Math.PI / 2);
+    g.fillStyle = RUG_BLUE; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.font = `600 ${Math.round(.62 * u)}px Figtree, sans-serif`;
+    if ('letterSpacing' in g) g.letterSpacing = `${Math.round(.03 * u)}px`;
+    g.fillText(line, 0, 0);
+    g.fillStyle = RUG_RED; g.fillRect(-.5 * u, .52 * u, u, .09 * u);
+    g.restore();
+  });
+  // abrash: soft bands across the weave where a new batch of dyed wool began
+  for (let k = 0; k < 9; k++) { const x = r() * W, w = (40 + r() * 140); g.fillStyle = `rgba(${r() < .5 ? '90,60,30' : '255,250,235'},${.025 + r() * .04})`; g.fillRect(x, 0, w, H); }
+  // the weave: fine rows of warp and weft
+  for (let y = 0; y < H; y += 3) { g.fillStyle = `rgba(0,0,0,${.03 + r() * .03})`; g.fillRect(0, y, W, 1); }
+  for (let x = 0; x < W; x += 4) { g.fillStyle = `rgba(255,255,255,${.015 + r() * .02})`; g.fillRect(x, 0, 1, H); }
+  grain(g, W, H, 26, 11);
+};
+drawRug(rugCanvas);
+const rugTex = tex(rugCanvas);
+// the pile: a fine tiling noise the light catches, so the rug reads as wool and not paint
+const pile = (() => { const [c, g] = sheet(256, 256); g.fillStyle = '#808080'; g.fillRect(0, 0, 256, 256); grain(g, 256, 256, 120, 5); return c; })();
+const wool = new THREE.MeshStandardMaterial({ map: rugTex, bumpMap: tex(pile, 40, 33, false), bumpScale: .9, roughness: .95 });
+const woolEdge = new THREE.MeshStandardMaterial({ color: RUG_RED, roughness: 1 });
+const rug = new THREE.Mesh(box(RUG_X * 2, RUG_T, RUG_Z * 2), [woolEdge, woolEdge, wool, woolEdge, woolEdge, woolEdge]);
+rug.position.y = FLOOR_Y + RUG_T / 2;
+rug.receiveShadow = true;
+scene.add(rug);
+// the fringe on the two short ends: knotted cotton strands lying loose on the floor
+const fringe = (() => {
+  const [c, g] = sheet(1024, 64), r = seeded(3);
+  for (let x = 2; x < 1024; x += 5) {
+    const len = 48 + r() * 14, sway = (r() - .5) * 6;
+    g.strokeStyle = `rgb(${236 - r() * 20},${226 - r() * 20},${206 - r() * 20})`; g.lineWidth = 2.4;
+    g.beginPath(); g.moveTo(x, 0); g.quadraticCurveTo(x + sway * .5, len / 2, x + sway, len); g.stroke();
+  }
+  const t = tex(c); t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping;
+  return new THREE.MeshStandardMaterial({ map: t, transparent: true, alphaTest: .4, roughness: 1, side: THREE.DoubleSide });
+})();
+for (const s of [-1, 1]) {
+  const f = new THREE.Mesh(new THREE.PlaneGeometry(RUG_Z * 2 - .4, 1.4).rotateX(-Math.PI / 2).rotateY(s * Math.PI / 2), fringe);
+  f.position.set(s * (RUG_X + .7), FLOOR_Y + .015, 0);
+  f.receiveShadow = true;
+  scene.add(f);
+}
+
+// contact shadows: soft dark where the bricks press into the pile, and where the rug's edge meets the floor
+const contact = (draw, w, h, y, opacity) => {
+  // an alpha map reads the green channel: black is clear, white is shadow. The shape is drawn off the canvas and only its blurred shadow lands on it, which works in every browser.
+  const [c, g] = sheet(512, Math.round(512 * h / w));
+  g.fillStyle = '#000'; g.fillRect(0, 0, c.width, c.height);
+  g.shadowColor = '#fff'; g.shadowBlur = 22; g.shadowOffsetX = 4000; g.translate(-4000, 0); g.fillStyle = '#fff';
+  draw(g, c.width / w);
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ alphaMap: tex(c, 1, 1, false), transparent: true, opacity, depthWrite: false, color: '#1a1208' }));
+  m.position.y = y;
+  m.renderOrder = -1;
+  scene.add(m);
+};
+contact((g, k) => { g.translate(256, 256 * RUG_Z / RUG_X); g.beginPath(); sea.pts.forEach(([x, z]) => g.lineTo(x * k * 1.01, z * k * 1.01)); g.fill(); }, RUG_X * 2, RUG_Z * 2, FLOOR_Y + RUG_T + .004, .55);
+contact((g, k) => g.fillRect(1.2 * k, 1.2 * k, (RUG_X * 2 + .4) * k, (RUG_Z * 2 + .4) * k), RUG_X * 2 + 2.8, RUG_Z * 2 + 2.8, FLOOR_Y + .003, .45);
 
 // ---------- a swept profile: rails, ballast, platforms and the Hot Wheels track are all one cross-section pulled along a path ----------
 const sweep = (frames, profile, closed) => {
@@ -309,12 +462,65 @@ const windows = (cols, rows) => {
   t.colorSpace = THREE.SRGBColorSpace;
   return t;
 };
-[[-1.2, 0, 1.3, 3.4], [.35, -.4, 1.1, 2.4], [1.55, .35, .95, 1.6]].forEach(([x, z, w, h]) => {
+[[.35, -.4, 1.1, 2.4], [1.55, .35, .95, 1.6]].forEach(([x, z, w, h]) => {
   const side = new THREE.MeshStandardMaterial({ map: windows(4, Math.round(h / .3)), roughness: .9, flatShading: true });
   const top = paper('#d9d2c4');
   add(stations[2].hold, box(w, h, w), [side, side, top, top, side, side], x, -.36 + h / 2, z);
   add(stations[2].hold, box(w * .5, .22, w * .5), paper('#c7bfb0'), x, -.36 + h + .11, z);
 });
+// the tallest building is a nod to Bond: stepped terraces of cream stone and bands of dark green glass, after the MI6 building at Vauxhall Cross
+const MI6_FACE = (() => {
+  const b = stations[2].hold, cream = paper('#e8dcc0'), glass = paper('#1f4d42', { roughness: .12, metalness: .35 }), x0 = -1.25;
+  let y = -.36;
+  // each terrace: a glass storey set into a stone frame, under a stone parapet; each one smaller and set back towards the river side
+  [[1.8, 1.4, .72, 0], [1.5, 1.2, .68, -.08], [1.22, 1, .64, -.14], [1.12, .8, .58, -.2], [.8, .6, .5, -.24]].forEach(([w, d, h, dz]) => {
+    add(b, box(w, h * .62, d), glass, x0, y + h * .31, dz);
+    for (const sx of [-1, 1]) add(b, box(w * .14, h * .62, d + .02), cream, x0 + sx * w * .43, y + h * .31, dz);
+    add(b, box(w * .2, h * .62, d * .9), cream, x0, y + h * .31, dz);
+    add(b, box(w + .04, h * .38, d + .04), cream, x0, y + h * .81, dz);
+    y += h;
+  });
+  // the river front: a flat stone face up the middle of the lower four terraces; the signal lands high on it, just under the top terrace
+  add(b, box(1.1, 2.62, .7), cream, x0, -.36 + 1.31, .37);
+  return [x0, -.36 + 2.06, .722];
+})();
+// on the grass in front of the MI6 building, a searchlight in the manner of a certain caped crusader's signal: it throws the Aurasell mark onto the building's stone front
+{
+  const b = stations[2].hold, [fx, fy, fz] = MI6_FACE;
+  const at = V(fx, -.36, fz + 1.3), lens = V(fx, -.36 + .3, fz + 1.3), face = V(fx, fy, fz);
+  const dir = face.clone().sub(lens).normalize(), L = face.distanceTo(lens);
+  // the lamp: a round base and a drum tipped up at the building, with a lens that glows
+  add(b, new THREE.CylinderGeometry(.13, .16, .1, 20), round('#5d6166'), at.x, at.y + .05, at.z);
+  const drum = new THREE.Group();
+  drum.position.copy(lens).addScaledVector(dir, -.12);
+  drum.quaternion.setFromUnitVectors(V(0, 1, 0), dir);
+  b.add(drum);
+  add(drum, new THREE.CylinderGeometry(.14, .12, .24, 20), round('#3f4347'));
+  add(drum, new THREE.CylinderGeometry(.12, .12, .02, 20), glow('#fff1b8', 1.3), 0, .13, 0).castShadow = false;
+  // the beam: a faint cone of light from the lens to the wall, brightest at the lens
+  const fade = (() => { const [c, g] = sheet(4, 128), gr = g.createLinearGradient(0, 0, 0, 128); gr.addColorStop(0, '#111'); gr.addColorStop(1, '#9a9a9a'); g.fillStyle = gr; g.fillRect(0, 0, 4, 128); return tex(c, 1, 1, false); })();
+  const beam = new THREE.Mesh(new THREE.CylinderGeometry(.55, .11, L - .14, 32, 1, true).translate(0, (L - .14) / 2, 0),
+    new THREE.MeshBasicMaterial({ color: '#ffe9a8', alphaMap: fade, transparent: true, opacity: .32, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending }));
+  beam.position.copy(lens);
+  beam.quaternion.copy(drum.quaternion);
+  b.add(beam);
+  // the signal on the stone: a warm disc of light with the Aurasell mark held out of it, large, in deep purple
+  const sig = (() => {
+    const [c, g] = sheet(512, 512), gr = g.createRadialGradient(256, 256, 0, 256, 256, 250);
+    gr.addColorStop(0, 'rgba(255,246,206,1)'); gr.addColorStop(.78, 'rgba(255,232,150,.96)'); gr.addColorStop(.92, 'rgba(255,222,128,.5)'); gr.addColorStop(1, 'rgba(255,214,110,0)');
+    g.fillStyle = gr; g.beginPath(); g.arc(256, 256, 250, 0, Math.PI * 2); g.fill();
+    g.save(); g.translate(256, 256); g.scale(8.6, 8.6); g.translate(-20.24, -20);
+    g.shadowColor = 'rgba(52,26,130,.7)'; g.shadowBlur = 4; g.fillStyle = '#4a27b8';
+    for (const d of ['m23.368 39.181-1.87-9.309 1.87-19.697L25.24 32.84zm11.229-9.356-1.872-9.31L34.597.819l1.871 22.666zm-5.614 4.678-1.872-9.309 1.872-19.697 1.87 22.665z',
+      'm17.1 39.181 1.87-9.309-1.87-19.697-1.872 22.665zM5.871 29.825l1.872-9.31L5.87.819 4 23.484z',
+      'm11.485 34.503 1.872-9.309-1.872-19.697-1.871 22.665z']) g.fill(new Path2D(d));
+    g.restore();
+    return tex(c);
+  })();
+  const spot = new THREE.Mesh(new THREE.PlaneGeometry(1.08, 1.08), new THREE.MeshBasicMaterial({ map: sig, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }));
+  spot.position.set(fx, fy, fz + .004);
+  b.add(spot);
+}
 // Notes: a kraft pinboard with three sticky notes, in the colours of the notes on the page
 {
   const b = stations[3].hold;
@@ -345,6 +551,117 @@ const windows = (cols, rows) => {
   add(cap, box(.95, .05, .95), paper('#23211e'), 0, .22, 0);
   add(cap, box(.04, .32, .04), paper('#f0b400'), .44, .06, .44);
 }
+
+// ---------- a tennis court on the lawn, where two players keep a rally going ----------
+// The court is laid first so the trees and houses grow around it. It takes the open patch of meadow nearest a stop that
+// it fits on whole, clear of the track, the stops and their props, turned whichever way fits.
+const CW = 3, CD = 1.7; // the court with its run-off, in units: about nine studs by five
+const court = (() => {
+  const spots = [];
+  for (let z = -9.5; z <= 9.5; z += .25) for (let x = -12; x <= 12; x += .25) {
+    let d = 1e9, at = 0;
+    stations.forEach(({ g }, i) => { const e = Math.hypot(x - g.position.x, z - g.position.z); if (e < d) { d = e; at = i; } });
+    spots.push([x, z, d, at]);
+  }
+  spots.sort((a, b) => a[2] - b[2]);
+  for (const [x, z, , stop] of spots) for (const a of [0, Math.PI / 4, Math.PI / 2, -Math.PI / 4]) {
+    const ca = Math.cos(a), sa = Math.sin(a);
+    let ok = true;
+    for (let i = -1; i <= 1 && ok; i += .25) for (let j = -1; j <= 1 && ok; j += .5) {
+      const lx = i * (CW / 2 + .05), lz = j * (CD / 2 + .05), px = x + lx * ca + lz * sa, pz = z - lx * sa + lz * ca;
+      if (!land.inside(px, pz, .95) || props.some(([qx, qz, qr]) => Math.hypot(qx - px, qz - pz) < qr) || nearTrack(px, pz, 1)) ok = false;
+    }
+    if (ok) return { x, z, a, stop };
+  }
+  return null;
+})();
+const rally = { t: 0, players: [], ball: null };
+if (court) {
+  // keep trees, houses and flowers off it
+  for (let i = -1; i <= 1; i += .5) props.push([court.x + Math.cos(court.a) * i * CW / 2, court.z - Math.sin(court.a) * i * CW / 2, 1.25]);
+  const c = new THREE.Group();
+  c.position.set(court.x, TOP + P * .21, court.z);
+  c.rotation.y = court.a;
+  scene.add(c);
+  // smooth tiles: a clay court, terracotta from the run-off to the lines, with white lines
+  const tile = (w, d, color, y = 0, x = 0, z = 0) => { const m = add(c, box(w, PL * .5, d), paper(color), x, PL * .25 + y, z); m.castShadow = false; return m; };
+  tile(CW, CD, '#b8562e');
+  const L = 2.36, Wd = 1.08, Ws = .82, SV = .64; // court length, doubles width, singles width, net to service line
+  tile(L, Wd, '#c4623a', .004);
+  const line = (w, d, x = 0, z = 0) => tile(w, d, '#f6f6f2', .008, x, z);
+  for (const s of [-1, 1]) {
+    line(.03, Wd + .03, s * L / 2, 0);              // baselines
+    line(L, .03, 0, s * Wd / 2);                   // doubles sidelines
+    line(L, .025, 0, s * Ws / 2);                  // singles sidelines
+    line(.025, Ws, s * SV, 0);                     // service lines
+    line(.06, .025, s * (L / 2 - .03), 0);         // centre marks
+  }
+  line(SV * 2, .025, 0, 0);                        // centre service line
+  // the net: two posts, a dark mesh and a white tape along the top
+  for (const s of [-1, 1]) add(c, new THREE.CylinderGeometry(.025, .025, .22, 8), round('#2b2e31'), 0, .11, s * (Wd / 2 + .1));
+  const net = add(c, box(.012, .14, Wd + .2), new THREE.MeshStandardMaterial({ color: '#1d2023', transparent: true, opacity: .72, roughness: .9 }), 0, .09, 0);
+  net.castShadow = false;
+  add(c, box(.02, .02, Wd + .2), paper('#f6f6f2'), 0, .165, 0);
+  // two players in bricks, one at each baseline, both right-handed: you in white with a white headband, the way
+  // Federer plays, and your girlfriend in a pink top and a white tennis skirt, with her hair in a ponytail
+  const player = ({ shirt, legs, hair, side, band, skirt }) => {
+    const p = new THREE.Group(), arm = new THREE.Group();
+    p.position.set(side * (L / 2 + .12), PL * .5, side * -.15);
+    p.rotation.y = side > 0 ? -Math.PI / 2 : Math.PI / 2; // facing the net
+    c.add(p);
+    for (const lx of [-.045, .045]) add(p, box(.07, .2, .08), paper(legs), lx, .1, 0);
+    if (skirt) add(p, new THREE.CylinderGeometry(.1, .13, .1, 14), round(skirt), 0, .17, 0);
+    add(p, box(.2, .2, .11), paper(shirt), 0, .3, 0);
+    add(p, new THREE.CylinderGeometry(.065, .065, .12, 14), round('#f2cd37'), 0, .47, 0);
+    // hair: a cap over the top and back of the head
+    add(p, new THREE.CylinderGeometry(.07, .07, .045, 16), round(hair), 0, .54, -.003);
+    add(p, box(.14, .09, .035), paper(hair), 0, .49, -.052);
+    if (band) add(p, new THREE.CylinderGeometry(.071, .071, .024, 16), round('#f6f6f2'), 0, .505, 0);
+    else {
+      // a ponytail, tied high and falling down her back
+      const tail = add(p, new THREE.CylinderGeometry(.026, .014, .15, 10), round(hair), 0, .47, -.1);
+      tail.rotation.x = -.35;
+    }
+    // facing the net, a player's right hand is on their -x side: the racket goes there, the free arm on the other
+    add(p, box(.05, .17, .05), paper(shirt), .125, .3, 0).rotation.z = .15;
+    arm.position.set(-.125, .38, 0);
+    p.add(arm);
+    add(arm, box(.05, .17, .05), paper(shirt), 0, -.08, 0);
+    const racket = new THREE.Group();
+    racket.position.set(0, -.17, .04);
+    arm.add(racket);
+    add(racket, new THREE.CylinderGeometry(.012, .012, .12, 8), round('#2b2e31'), 0, 0, .06).rotation.x = Math.PI / 2;
+    add(racket, new THREE.TorusGeometry(.055, .01, 8, 20), round('#c91a09'), 0, 0, .17).rotation.x = Math.PI / 2;
+    const strings = add(racket, new THREE.CircleGeometry(.052, 20), new THREE.MeshStandardMaterial({ color: '#f6f6f2', transparent: true, opacity: .45, side: THREE.DoubleSide }), 0, 0, .17);
+    strings.rotation.x = -Math.PI / 2; strings.castShadow = false;
+    rally.players.push({ p, arm, side });
+  };
+  player({ shirt: '#f4f4f4', legs: '#f4f4f4', hair: '#231d19', side: -1, band: true });
+  player({ shirt: '#e2558a', legs: '#f2cd37', hair: '#5a3a22', side: 1, skirt: '#f4f4f4' });
+  rally.ball = add(c, new THREE.SphereGeometry(.035, 12, 10), round('#d9f04a'), 0, .3, 0);
+}
+// the rally: the ball flies from racket to racket over the net in an arc, bounces once on the far side, and each player
+// steps into the shot and swings as it arrives. One crossing takes a second; it runs only while the train is near the court's stop.
+const runRally = (dt) => {
+  if (!court) return;
+  rally.t += dt;
+  const T = 1.05, n = Math.floor(rally.t / T), f = (rally.t % T) / T, from = n % 2 ? 1 : -1, to = -from;
+  const x0 = from * (2.36 / 2 + .05), x1 = to * (2.36 / 2 + .05), zs = [-.15, .2, -.04, .25], z0 = zs[n % 4] * from, z1 = zs[(n + 1) % 4] * to;
+  // a shot clears the net, lands three quarters of the way across, then bounces up into the other racket
+  const x = x0 + (x1 - x0) * f, z = z0 + (z1 - z0) * f;
+  let y;
+  if (f < .74) { const u = f / .74; y = .32 + (0 - .32) * u + .42 * 4 * u * (1 - u) * .7; }
+  else { const u = (f - .74) / .26; y = .32 * Math.sin(u * Math.PI / 2) + .05 * 4 * u * (1 - u); }
+  rally.ball.position.set(x, Math.max(.035, y), z);
+  rally.players.forEach(({ p, arm, side }) => {
+    // the player receiving watches and drifts towards where the ball will be; each swing peaks as the ball reaches them
+    const mine = side === to;
+    if (mine) p.position.z += (z1 - p.position.z) * Math.min(1, dt * 3);
+    const swing = mine ? Math.max(0, Math.sin(Math.min(1, (f - .7) / .3) * Math.PI)) : Math.max(0, 1 - f * 4);
+    arm.rotation.x = -.4 - swing * 1.3;
+    arm.rotation.z = -swing * .5;
+  });
+};
 
 // ---------- trees and houses fill the rest of the meadow, clear of the track and the stops ----------
 {
@@ -440,9 +757,20 @@ const placeTrain = (uc) => {
   });
 };
 
-// ---------- light: a warm sun from the top left, and a soft sky ----------
-scene.add(new THREE.HemisphereLight('#fff8ee', '#cbbfa8', 1.55));
-const sun = new THREE.DirectionalLight('#fff0dc', 2.1);
+// ---------- light: a lamp-lit room ----------
+// Warm light from the ceiling and warm bounce off the oak boards fill every shadow; a soft overhead lamp pools on the rug;
+// two table lamps at the room's sides glow and fall off across the floor; the key light, from the top left, casts the shadows.
+scene.add(new THREE.HemisphereLight('#ffe6c4', '#8a6440', .55));
+const pool = new THREE.SpotLight('#ffd8a6', 2.5, 0, .56, 1, 0);
+pool.position.set(2, 46, 4);
+pool.target.position.set(0, FLOOR_Y, 0);
+scene.add(pool, pool.target);
+for (const [x, z] of [[-34, -20], [30, 24]]) {
+  const lamp = new THREE.PointLight('#ffb468', 340, 0, 2);
+  lamp.position.set(x, 11, z);
+  scene.add(lamp);
+}
+const sun = new THREE.DirectionalLight('#ffe7c8', 1.05);
 sun.position.set(-11, 20, 9);
 sun.castShadow = true;
 Object.assign(sun.shadow.camera, { left: -18, right: 18, top: 18, bottom: -18, near: 1, far: 60 });
@@ -639,8 +967,11 @@ const tick = (t) => {
   last = t;
   const k = still.matches ? 1 : 1 - Math.exp(-dt * 6);
   const nearLoop = Math.abs((((now.p % 5) + 5) % 5) - 1) < 1.3;
+  const stopNear = (i) => Math.abs((((now.p - i) % 5) + 7.5) % 5 - 2.5) < 1.3;
+  const nearCourt = !!court && stopNear(court.stop);
   if (nearLoop && !still.matches) runBeetle(dt);
-  let moving = nearLoop && !still.matches;
+  if (nearCourt && !still.matches) runRally(dt);
+  let moving = (nearLoop || nearCourt) && !still.matches;
   for (const key of ['u', 'ov', 'p', 'py']) {
     const d = goal[key] - now[key];
     now[key] = Math.abs(d) < (key === 'py' ? .5 : 1e-5) ? goal[key] : now[key] + d * k;
@@ -665,8 +996,9 @@ addEventListener('scroll', () => { read(); wake(); }, { passive: true });
 addEventListener('resize', () => { resize(); read(); draw(); wake(); });
 new ResizeObserver(() => { measure(); read(); wake(); }).observe(document.body);
 // station names are set in Figtree once it has loaded, so the signs match the page
-document.fonts?.load('600 92px Figtree').then(() => {
+Promise.all([document.fonts?.load('600 92px Figtree'), document.fonts?.load('700 92px Figtree')]).then(() => {
   signs.forEach(([c, tex, name]) => { drawSign(c, name); tex.needsUpdate = true; });
+  drawRug(rugCanvas); rugTex.needsUpdate = true;
   draw();
 });
 root.classList.add('w3d-on');
