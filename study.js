@@ -62,7 +62,7 @@
 
   // ---------- paper: a torn edge where two sheets meet; the big moments tear open ----------
   const secs = $$('main > section');
-  const tone = (el) => (el.classList.contains('dk') ? 'dk' : el.classList.contains('alt') ? 'alt' : 'bg');
+  const tone = (el) => (el.classList.contains('hero') ? 'hero' : el.classList.contains('dk') ? 'dk' : el.classList.contains('alt') ? 'alt' : 'bg');
   const paperOf = (el) => {
     const c = getComputedStyle(el);
     return c.backgroundColor === 'rgba(0, 0, 0, 0)' ? getComputedStyle(document.body) : c;
@@ -87,13 +87,13 @@
   const tears = [];
   secs.forEach((s, i) => {
     if (!i || tone(s) === tone(secs[i - 1])) return;
-    const big = !still.matches && (s.classList.contains('dk') || s.classList.contains('stm') || s.querySelector('#next-h'));
+    const big = !still.matches && (secs[i - 1].classList.contains('hero') || s.classList.contains('dk') || s.classList.contains('stm') || s.querySelector('#next-h'));
     if (!big) { s.classList.add('rip'); s.style.setProperty('--rip', ripURL(paperOf(s).backgroundColor)); return; }
     const from = paperOf(secs[i - 1]), el = document.createElement('div');
     el.className = 'tear'; el.setAttribute('aria-hidden', 'true');
     el.innerHTML = '<div class="tear-h"><b></b><i></i></div><div class="tear-h"><b></b><i></i></div>';
     el.style.setProperty('--fibre', getComputedStyle(secs[i - 1]).getPropertyValue('--fibre'));
-    $$('i', el).forEach((p) => ['backgroundColor', 'backgroundImage', 'backgroundSize', 'backgroundRepeat'].forEach((k) => { p.style[k] = from[k]; }));
+    $$('i', el).forEach((p) => ['backgroundColor', 'backgroundImage', 'backgroundSize', 'backgroundRepeat', 'backgroundPosition'].forEach((k) => { p.style[k] = from[k]; }));
     s.classList.add('torn'); s.prepend(el);
     tears.push({ s, el, h: $$('.tear-h', el), f: $$('.tear-h > b', el), w: 0, H: 0 });
   });
