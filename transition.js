@@ -13,7 +13,7 @@
     'Every LEGO build starts as a pile of bricks. So do pages.',
     'Mario jumps. This page just loads. Equally heroic.',
   ];
-  const HOLD = 2600; // how long a joke stays up, counted from when it first shows
+  const HOLD = 3600; // how long a joke stays up, counted from when it first shows
   const store = (k, v) => { try { v === undefined ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, v); } catch (e) { /* private mode */ } };
   const read = (k) => { try { return sessionStorage.getItem(k); } catch (e) { return null; } };
   const pick = () => {
@@ -48,14 +48,41 @@
     <div class="pt-sheet"><p class="pt-j"></p></div>`;
   const svg = pt.querySelector('svg'), ink = pt.querySelector('.pt-ink'), fill = pt.querySelector('.pt-fill');
   const sheet = pt.querySelector('.pt-sheet'), joke = pt.querySelector('.pt-j');
-  // the joke the last page showed while it left carries over, so it gets its full three seconds
+  // the joke is the progress bar: one ink front sweeps left to right through every word at a steady
+  // speed, line by line, and finishes a beat before the sheet leaves. Each word fills for a share of
+  // the time equal to its share of the text's width, so a long word never rushes and a short one never waits.
+  const SWEEP = HOLD - 500;
+  let text = '', since = 0;
+  const time = () => {
+    const words = [...joke.children], widths = words.map((w) => w.offsetWidth), total = widths.reduce((a, b) => a + b, 0) || 1;
+    const gone = Date.now() - since;
+    let at = 0;
+    words.forEach((w, i) => {
+      const d = widths[i] / total * SWEEP;
+      w.style.animationDuration = Math.round(d) + 'ms';
+      w.style.animationDelay = Math.round(at - gone) + 'ms';
+      at += d;
+    });
+  };
+  const say = (t, from) => {
+    text = t; since = from; joke.textContent = '';
+    t.split(' ').forEach((w, i, all) => {
+      const s = document.createElement('span');
+      s.textContent = w;
+      joke.append(s, i < all.length - 1 ? ' ' : '');
+    });
+    time();
+  };
+  if (document.fonts) document.fonts.ready.then(() => { if (text) time(); }); // re-measure once the real font is in
+  // the joke the last page showed while it left carries over, sweep and all, so it gets its full three seconds
   let shown = Date.now();
   try {
     const was = JSON.parse(read('pt-now') || 'null');
-    if (was && Date.now() - was.t < 6000) { joke.textContent = was.j; shown = was.t; } else joke.textContent = pick();
-  } catch (e) { joke.textContent = pick(); }
+    if (was && Date.now() - was.t < 6000) { shown = was.t; say(was.j, shown); } else say(pick(), shown);
+  } catch (e) { say(pick(), shown); }
   store('pt-now');
   document.body.prepend(pt);
+  time(); // now it has a width to measure
 
   // one scribble: a zig-zag of loose curves, top to bottom and back, left to right, wide enough to cover.
   // Each frame redraws it with a little jitter, the pencil outline separately from the paper, so it boils.
@@ -146,12 +173,14 @@
     if (url.pathname === location.pathname && url.search === location.search) return; // same page, maybe a hash
     e.preventDefault();
     going = true;
-    joke.textContent = pick();
+    const next = pick();
+    joke.textContent = '';
     scribble(); at(0); sheet.style.opacity = 0;
     pt.classList.remove('off'); pt.classList.add('busy');
     play(0, 1, 640, null, () => {
-      sheet.style.opacity = 1;
-      store('pt-now', JSON.stringify({ j: joke.textContent, t: Date.now() }));
+      const now = Date.now();
+      say(next, now); sheet.style.opacity = 1;
+      store('pt-now', JSON.stringify({ j: text, t: now }));
       setTimeout(() => { location.href = url.href; }, FPS * 2);
     });
   });

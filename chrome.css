@@ -142,3 +142,24 @@ html.mobile .ham { display: flex; flex-direction: column; align-items: center; j
 .menu .on { background: var(--chrome-select); color: #fff; }
 .menu-help { margin: 6px 6px 4px; padding-top: 10px; border-top: 1px solid var(--chrome-line); font-size: 12px; font-weight: 500; line-height: 1.5; color: var(--chrome-muted); white-space: normal; }
 .menu-help kbd { background: var(--chrome-chip); padding: 1px 5px; border-radius: 4px; font-family: inherit; }
+
+/* ---------- scrollbars: a soft thumb, no track ----------
+   Inner panels keep a thumb on a transparent track. The page itself hides the browser's bar, whose
+   gutter always reads as a track, and chrome.js floats a thumb over the page instead (mouse and
+   trackpad only; touch screens already float theirs). */
+* { scrollbar-color: rgba(128, 124, 118, .5) transparent; }
+::-webkit-scrollbar { width: 10px; height: 10px; background: transparent; }
+::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+::-webkit-scrollbar-thumb { border: 2px solid transparent; border-radius: 10px; background: rgba(128, 124, 118, .5) padding-box; }
+@media (pointer: fine) {
+  html { scrollbar-width: none; }
+  html::-webkit-scrollbar { display: none; }
+}
+.sbar {
+  position: fixed; right: 3px; top: 0; z-index: 2147482000; width: 7px; border-radius: 7px;
+  background: rgba(128, 124, 118, .5); opacity: 0; transition: opacity .2s, background-color .2s, width .15s;
+  touch-action: none; cursor: default;
+}
+.sbar.on { opacity: 1; }
+.sbar:hover, .sbar.drag { width: 9px; background: rgba(128, 124, 118, .8); }
+@media (forced-colors: active) { .sbar { background: CanvasText; } }
