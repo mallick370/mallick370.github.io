@@ -2,12 +2,13 @@
 :root {
   --font: Figtree, ui-sans-serif, system-ui, sans-serif;
   --hand: "Hand", cursive;
-  --graphite: #2f2d2b; --graphite-2: #4a4743;
+  --graphite: #1f1d1b; --graphite-2: #3a3835;
   --ink: #23211e; --muted: #6b655d; --line: #e6e1d8;
   --desk: #e8e3da; --paper: #fbf9f4; --canvas: #f1eee8;
   --board: #2b2a28;
   --blue: #0071e3; --me: #0071e3; --you: #cc4a14;
   --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+  --fibers: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.035 .42' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .35  0 0 0 0 .3  0 0 0 0 .22  0 0 0 -3.2 1.08'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23f)'/%3E%3C/svg%3E");
 }
 /* handwriting: Cedarville Cursive, scaled to the footprint the notes were laid out for */
 @font-face { font-family: "Hand"; src: url(https://fonts.gstatic.com/s/cedarvillecursive/v18/yYL00g_a2veiudhUmxjo5VKkoqA-B_nuIrpw4cNOTw.woff2) format("woff2"); font-display: swap; size-adjust: 80%; }
@@ -245,6 +246,8 @@ body.cnv .cv { visibility: visible; }
   box-shadow: 0 1px 1px rgba(0,0,0,.07), 0 16px 16px -14px rgba(60,40,10,.5), 0 34px 30px -30px rgba(60,40,10,.32);
   border-radius: 1px 1px 3px 2px; --c: #ffe46e;
 }
+/* paper: the tooth of the sheet and its fibres, pressed into the colour */
+.sticky::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: var(--noise), var(--fibers); background-size: 180px, 240px; mix-blend-mode: multiply; opacity: .26; }
 .sticky p { margin: 0; font: 600 60px/.98 var(--hand); color: var(--graphite); }
 .sticky .by { margin-top: auto; font: 500 22px/1 var(--font); color: rgba(38,34,28,.72); }
 .sticky.y { --c: #ffe46e; }

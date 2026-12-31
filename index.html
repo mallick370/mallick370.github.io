@@ -19,7 +19,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/mayukh.webp">
 <link rel="stylesheet" href="chrome.css?v=20261231fig">
-<link rel="stylesheet" href="sketchbook.css?v=20261231notes">
+<link rel="stylesheet" href="sketchbook.css?v=20261231paper2">
 <link rel="stylesheet" href="header.css?v=20261231fig">
 <link rel="stylesheet" href="transition.css?v=20261231fig">
 </head>
@@ -28,7 +28,7 @@
   <!-- pencil grain: the lead catches the paper's tooth, so strokes thin and skip in places -->
   <filter id="graphite" x="-2%" y="-10%" width="104%" height="120%" color-interpolation-filters="sRGB">
     <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" result="tooth"/>
-    <feColorMatrix in="tooth" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.75" result="grain"/>
+    <feColorMatrix in="tooth" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.8 1.75" result="grain"/>
     <feComposite in="SourceGraphic" in2="grain" operator="in" result="lead"/>
     <feDisplacementMap in="lead" in2="tooth" scale=".9" xChannelSelector="R" yChannelSelector="G"/>
   </filter>
