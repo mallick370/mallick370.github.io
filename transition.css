@@ -22,6 +22,7 @@
 }
 .pt-sheet > * { position: relative; }
 .pt-k { margin: 0; font-size: 14px; font-weight: 600; letter-spacing: -.01em; color: #6b655d; }
+.pt-j { margin: clamp(14px, 1.6vw, 22px) 0 0; max-width: 30em; font-size: clamp(19px, 1.7vw, 24px); font-weight: 400; line-height: 1.35; letter-spacing: -.012em; color: #4a453f; text-wrap: balance; }
 .pt-t { margin: 0; font-size: clamp(48px, 9vw, 148px); font-weight: 600; line-height: .96; letter-spacing: -.05em; text-wrap: balance; }
 @keyframes pt-giveup { to { visibility: hidden; } }
 @media (prefers-reduced-motion: reduce) { .pt { display: none; } }
