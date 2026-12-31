@@ -240,42 +240,6 @@
   }
 
 
-  // ---------- page colour follows the scroll: chapters fade into each other, never a hard edge ----------
-  (() => {
-    const LIGHT = { bg: '#ffffff', alt: '#f5f5f7', card: '#ffffff', ink: '#1d1d1f', 'ink-2': '#6e6e73', line: '#d2d2d7', acc: '#5a48e0', 'c-new': '#5a48e0', 'c-old': '#e07b39' };
-    const TONES = [LIGHT, { ...LIGHT, bg: '#f5f5f7' }, { bg: '#000000', alt: '#161617', card: '#1d1d1f', ink: '#f5f5f7', 'ink-2': '#a1a1a6', line: '#38383b', acc: '#9887ef', 'c-new': '#9887ef', 'c-old': '#e76624' }];
-    const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
-    const mix = (a, b, t) => '#' + rgb(a).map((v, i) => Math.round(v + (rgb(b)[i] - v) * t).toString(16).padStart(2, '0')).join('');
-    const secs = [...document.querySelectorAll('main > section')];
-    if (!secs.length) return;
-    document.documentElement.classList.add('fx');
-    const tone = (s) => (s.classList.contains('dk') ? 2 : s.classList.contains('alt') ? 1 : 0);
-    let tops = [], last = '', ticking = false;
-    const measure = () => { tops = secs.map((s) => s.getBoundingClientRect().top + scrollY); };
-    const paint = () => {
-      ticking = false;
-      const vh = innerHeight, probe = scrollY + vh * .5, band = vh * .46;
-      let i = 0; while (i < secs.length - 1 && tops[i + 1] <= probe) i++;
-      let a = TONES[tone(secs[i])], b = a, t = 0;
-      const next = tops[i + 1], prev = tops[i];
-      if (i < secs.length - 1 && probe > next - band) { b = TONES[tone(secs[i + 1])]; t = (probe - (next - band)) / (2 * band); }
-      else if (i > 0 && probe < prev + band) { b = a; a = TONES[tone(secs[i - 1])]; t = (probe - (prev - band)) / (2 * band); }
-      t = t * t * (3 - 2 * t);
-      // Surfaces fade across the whole band; text flips in its middle, so it stays readable on the passing grey.
-      const tt = clamp((t - .4) / .2, 0, 1), INK = ['ink', 'ink-2', 'acc', 'c-new', 'c-old'];
-      const out = Object.keys(LIGHT).map((k) => [k, mix(a[k], b[k], INK.includes(k) ? tt * tt * (3 - 2 * tt) : t)]);
-      const key = out.map((x) => x[1]).join();
-      if (key === last) return; last = key;
-      out.forEach(([k, v]) => document.body.style.setProperty('--' + k, v));
-    };
-    const ask = () => { if (!ticking) { ticking = true; requestAnimationFrame(paint); } };
-    measure(); paint();
-    addEventListener('scroll', ask, { passive: true });
-    addEventListener('resize', () => { measure(); ask(); });
-    addEventListener('load', () => { measure(); ask(); });
-    new ResizeObserver(() => { measure(); ask(); }).observe(document.body);
-  })();
-
   // ---------- clips play only while on screen; with reduced motion they rest, and a click plays one ----------
   const clips = [...document.querySelectorAll('video[data-clip]')];
   const io = new IntersectionObserver((es) => es.forEach((e) => {

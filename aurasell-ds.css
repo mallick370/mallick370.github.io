@@ -4,11 +4,10 @@
 .mono { font: 500 15px/1.4 var(--font); letter-spacing: -.005em; }
 .kk { margin: 40px 0 12px; font-size: 15px; font-weight: 600; color: var(--acc); }
 
-/* Dark chapters: the same tokens, another light. Without script each chapter keeps its own colours;
-   with script (html.fx) the page colour follows the scroll and fades between chapters, like a product page. */
-.fx .hero, .fx .ch, .fx .ch.alt { background: transparent; }
-.fx body.cs { transition: none; }
-html:not(.fx) .ch.dk { background: #000; color: #f5f5f7; --ink: #f5f5f7; --ink-2: #a1a1a6; --alt: #161617; --card: #1d1d1f; --line: #38383b; --acc: #9887ef; --c-new: #9887ef; --c-old: #e76624; }
+/* Dark chapters: the same tokens on a graphite board. The sheet before each one tears open to show it. */
+.ch.dk { background: var(--grain), var(--dots) 0 0 / 24px 24px, var(--bg); color: #f5f5f7; --bg: #1c1b19;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 .96 .38 0 0 0 -.16'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  --dots: radial-gradient(circle, rgba(255, 255, 255, .07) 1px, transparent 1.5px); --fibre: #4a4844; --ink: #f5f5f7; --ink-2: #a1a1a6; --alt: #252422; --card: #2b2a27; --line: #45433f; --acc: #9887ef; --c-new: #9887ef; --c-old: #e76624; }
 
 /* ---------- hero: real components glide along the lines into the mark ---------- */
 .hero-m { width: 100%; }

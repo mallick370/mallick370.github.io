@@ -60,6 +60,70 @@
     p.innerHTML = words.map((w) => `<span class="w" aria-hidden="true">${w}</span> `).join('');
   });
 
+  // ---------- paper: a torn edge where two sheets meet; the big moments tear open ----------
+  const secs = $$('main > section');
+  const tone = (el) => (el.classList.contains('hero') ? 'hero' : el.classList.contains('dk') ? 'dk' : el.classList.contains('alt') ? 'alt' : 'bg');
+  const paperOf = (el) => {
+    const c = getComputedStyle(el);
+    return c.backgroundColor === 'rgba(0, 0, 0, 0)' ? getComputedStyle(document.body) : c;
+  };
+  const isDark = (rgb) => { const [r, g, b] = rgb.match(/\d+/g).map(Number); return r * .3 + g * .59 + b * .11 < 110; };
+  let seed = 11;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const ragged = (w, step = 7, amp = 7) => {
+    const pts = [];
+    for (let x = 0; x < w; x += 2 + rnd() * step) pts.push([Math.round(x), (rnd() - .5) * 2 * amp * (rnd() < .2 ? 1.4 : 1)]);
+    pts.push([w, pts[0][1]]);
+    return pts;
+  };
+  const RIP = ragged(480, 6, 3.4).map(([x, y]) => `${x} ${(6 + y).toFixed(1)}`).join(' L');
+  const ripURL = (fill) => {
+    const dk = isDark(fill);
+    const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='480' height='14'><path d='M0 14 L${RIP} L480 14Z' fill='${fill}'/>` +
+      `<path d='M${RIP}' fill='none' stroke='${dk ? 'rgba(0,0,0,.55)' : 'rgba(60,48,30,.22)'}'/>` +
+      `<path d='M${RIP}' transform='translate(0 1.3)' fill='none' stroke='${dk ? 'rgba(255,255,255,.12)' : '#fff'}' stroke-width='1.4' stroke-dasharray='5 3 2 4'/></svg>`;
+    return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+  };
+  const tears = [];
+  secs.forEach((s, i) => {
+    if (!i || tone(s) === tone(secs[i - 1])) return;
+    const big = !still.matches && (secs[i - 1].classList.contains('hero') || s.classList.contains('dk') || s.classList.contains('stm') || s.querySelector('#next-h'));
+    if (!big) { s.classList.add('rip'); s.style.setProperty('--rip', ripURL(paperOf(s).backgroundColor)); return; }
+    const from = paperOf(secs[i - 1]), el = document.createElement('div');
+    el.className = 'tear'; el.setAttribute('aria-hidden', 'true');
+    el.innerHTML = '<div class="tear-h"><b></b><i></i></div><div class="tear-h"><b></b><i></i></div>';
+    el.style.setProperty('--fibre', getComputedStyle(secs[i - 1]).getPropertyValue('--fibre'));
+    $$('i', el).forEach((p) => ['backgroundColor', 'backgroundImage', 'backgroundSize', 'backgroundRepeat', 'backgroundPosition'].forEach((k) => { p.style[k] = from[k]; }));
+    s.classList.add('torn'); s.prepend(el);
+    tears.push({ s, el, h: $$('.tear-h', el), f: $$('.tear-h > b', el), w: 0, H: 0 });
+  });
+  // the two halves share one ragged line, so at rest the sheet looks whole
+  const cut = (t) => {
+    const W = t.el.offsetWidth, H = t.el.offsetHeight;
+    if (W === t.w && H === t.H) return;
+    t.w = W; t.H = H;
+    const line = ragged(W, 9, 6), fib = line.map(() => 1.5 + rnd() * 4.5);
+    const poly = (pts) => `polygon(${pts.map(([x, y]) => `${x}px ${y.toFixed(1)}px`).join(',')})`;
+    const top = (o) => poly([[0, 0], [W, 0], ...line.map(([x, y], k) => [x, H - 14 + y + o * fib[k]]).reverse()]);
+    const bot = (o) => poly([...line.map(([x, y], k) => [x, 14 + y - o * fib[k]]), [W, H], [0, H]]);
+    t.h[0].children[1].style.clipPath = top(0); t.h[0].children[0].style.clipPath = top(1);
+    t.h[1].children[1].style.clipPath = bot(0); t.h[1].children[0].style.clipPath = bot(1);
+  };
+  const tearAt = (t, y) => {
+    // the last tear finishes by the end of the page, even when there is less than its full stretch left to scroll
+    const T = t.y - y, H = t.H, D = Math.max(H * .2, Math.min(H * .55, docH - vh - t.y)), start = H * .3;
+    let p = clamp((start - T) / (start + D));
+    if (p > .995) p = 1;
+    t.el.classList.toggle('done', p >= 1);
+    if (p >= 1 || T > H) return;
+    const e = p * p * (3 - 2 * p), split = H / 2 - Math.max(T, 0), gap = e * (H / 2 + 48);
+    t.h[0].style.transform = `translate3d(0, ${(split - H + 14 - gap).toFixed(1)}px, 0)`;
+    t.h[1].style.transform = `translate3d(0, ${(split - 14 + gap).toFixed(1)}px, 0)`;
+    const open = gap > 1.5;
+    t.f.forEach((f) => { f.style.opacity = clamp(gap / 10); });
+    t.h.forEach((h) => h.classList.toggle('open', open));
+  };
+
   // ---------- scroll-linked pictures ----------
   const prog = document.querySelector('.ln-prog');
   const hero = document.querySelector('.hero-m'), heroTxt = document.querySelector('.hero-txt');
@@ -75,12 +139,14 @@
   const measure = () => {
     vh = innerHeight; docH = root.scrollHeight;
     zooms.forEach((z) => { z._t = top(z.parentElement); });
-    stms.forEach((s) => { s.t = top(s.el); s.h = s.el.offsetHeight; });
+    tears.forEach((t) => { cut(t); t.y = top(t.s); });
+    stms.forEach((s) => { const d = s.el.classList.contains('torn') ? s.el.querySelector('.tear').offsetHeight * .55 : 0; s.t = top(s.el) + d; s.h = s.el.offsetHeight - d; });
     bas.forEach((b) => { b.t = top(b.el); b.h = b.el.offsetHeight; });
     seqs.forEach((q) => { q.c = q.steps.map((s) => top(s) + s.offsetHeight / 2); });
   };
 
   const paint = (y) => {
+    tears.forEach((t) => tearAt(t, scrollY));
     if (prog) prog.style.transform = `scaleX(${clamp(y / Math.max(1, docH - vh))})`;
     const moving = !still.matches;
     if (hero && moving) {

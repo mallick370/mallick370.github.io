@@ -1,15 +1,27 @@
 // page transition: load this as the first thing inside <body>, before anything paints
 (() => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const NAMES = {
-    '': 'Sketchbook', 'index.html': 'Sketchbook', 'sketchbook/': 'Sketchbook', 'classic.html': 'The classic site',
-    'about.html': 'About', 'game.html': 'Next Level Hero', 'stats.html': 'Visits',
-    'backstage-catalog.html': 'Backstage Catalog', 'cde.html': 'Cloud Development Environments',
-    'litmus-design-system.html': 'Litmus Design System',
-  };
-  const page = (url) => {
-    const p = url.pathname.replace(/^.*?\/(?=[^/]*\/?$)/, '');
-    return NAMES[p] ?? NAMES[p.replace(/^.*\//, '')] ?? 'Mayukh Mallick';
+  // one short joke per wait, each readable in about three seconds; never the same one twice in a row
+  const JOKES = [
+    'Ted Lasso believes in this page. It’s nearly there.',
+    'Arriving like Batman: from the dark, a little dramatic.',
+    'Bond would load faster. He’d also crash something.',
+    'Clicking the bricks together. Mind the LEGO on the floor.',
+    'Good news: this page is not in another castle.',
+    'Batman has a utility belt. I have a design system.',
+    'Ted would bring biscuits. I brought a page.',
+    'Every LEGO build starts as a pile of bricks. So do pages.',
+    'Mario jumps. This page just loads. Equally heroic.',
+  ];
+  const HOLD = 2600; // how long a joke stays up, counted from when it first shows
+  const store = (k, v) => { try { v === undefined ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, v); } catch (e) { /* private mode */ } };
+  const read = (k) => { try { return sessionStorage.getItem(k); } catch (e) { return null; } };
+  const pick = () => {
+    const last = read('pt-last');
+    const pool = JOKES.filter((j) => j !== last);
+    const j = pool[Math.floor(Math.random() * pool.length)];
+    store('pt-last', j);
+    return j;
   };
   const NS = 'http://www.w3.org/2000/svg';
   const NOISE = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E";
@@ -33,10 +45,16 @@
         <path class="pt-fill" stroke="url(#pt-paper)"/>
       </g>
     </svg>
-    <div class="pt-sheet"><p class="pt-k">Mayukh Mallick</p><p class="pt-t"></p></div>`;
+    <div class="pt-sheet"><p class="pt-j"></p></div>`;
   const svg = pt.querySelector('svg'), ink = pt.querySelector('.pt-ink'), fill = pt.querySelector('.pt-fill');
-  const sheet = pt.querySelector('.pt-sheet'), label = pt.querySelector('.pt-t');
-  label.textContent = page(location);
+  const sheet = pt.querySelector('.pt-sheet'), joke = pt.querySelector('.pt-j');
+  // the joke the last page showed while it left carries over, so it gets its full three seconds
+  let shown = Date.now();
+  try {
+    const was = JSON.parse(read('pt-now') || 'null');
+    if (was && Date.now() - was.t < 6000) { joke.textContent = was.j; shown = was.t; } else joke.textContent = pick();
+  } catch (e) { joke.textContent = pick(); }
+  store('pt-now');
   document.body.prepend(pt);
 
   // one scribble: a zig-zag of loose curves, top to bottom and back, left to right, wide enough to cover.
@@ -99,17 +117,23 @@
   // arrive: covered from the first paint, then the scribble draws itself away
   scribble(); at(1); sheet.style.opacity = 1;
   const t0 = performance.now();
-  let gone = false;
+  let gone = false, out = false, wait = 0;
+  const away = () => {
+    if (out) return; out = true; clearTimeout(wait);
+    sheet.style.opacity = 0;
+    play(1, 2, 640, null, () => { pt.classList.add('off'); pt.classList.remove('busy'); });
+  };
   const leave = () => {
     if (gone) return; gone = true;
-    setTimeout(() => {
-      sheet.style.opacity = 0;
-      play(1, 2, 640, null, () => { pt.classList.add('off'); pt.classList.remove('busy'); });
-    }, Math.max(0, 420 - (performance.now() - t0)));
+    wait = setTimeout(away, Math.max(0, 420 - (performance.now() - t0), HOLD - (Date.now() - shown)));
   };
+  // a click or a key while the joke is up skips the rest of the wait
+  const hurry = () => { if (!going) away(); };
+  pt.addEventListener('pointerdown', hurry);
+  addEventListener('keydown', hurry, { once: true });
   const ready = () => (document.fonts ? document.fonts.ready : Promise.resolve()).then(leave);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready); else ready();
-  setTimeout(leave, 1400);
+  setTimeout(leave, HOLD + 400);
 
   // leave: scribble over this page, show the next page's name, then go
   let going = false;
@@ -122,11 +146,12 @@
     if (url.pathname === location.pathname && url.search === location.search) return; // same page, maybe a hash
     e.preventDefault();
     going = true;
-    label.textContent = page(url);
+    joke.textContent = pick();
     scribble(); at(0); sheet.style.opacity = 0;
     pt.classList.remove('off'); pt.classList.add('busy');
     play(0, 1, 640, null, () => {
       sheet.style.opacity = 1;
+      store('pt-now', JSON.stringify({ j: joke.textContent, t: Date.now() }));
       setTimeout(() => { location.href = url.href; }, FPS * 2);
     });
   });
