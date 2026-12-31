@@ -243,10 +243,6 @@ body.cnv .cv { visibility: visible; }
 .sticky.b { --c: #c4e2ff; }
 .sticky.cover-note p { font-size: 27px; line-height: .95; }
 .sticky.cover-note small { font-size: 19px; color: #6e5300; }
-.sticky.big { width: 720px; height: 720px; padding: 56px 56px 48px; }
-.sticky.big .n { font: 700 230px/.9 var(--hand); letter-spacing: -.01em; margin: -10px 0 22px; }
-.sticky.big p:not(.n) { font-size: 62px; line-height: 1; }
-.sticky.big .by { font-size: 28px; }
 
 /* pencil marks: drawn on when the camera arrives */
 .pen { left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }

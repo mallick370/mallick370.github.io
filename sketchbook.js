@@ -39,7 +39,6 @@
     cde: { t: 'Cloud Dev Environments', rows: [['My role', 'Research, conceptualisation, design and delivery, plus the marketing site'], ['The team', '1 designer, 1 product manager and 3 engineers'], ['Timeline', 'Jan 2024 – Oct 2025']], link: ['cde.html', 'Open the case study'] },
     lit: { t: 'Litmus Design System', rows: [['My role', 'Researching existing design systems and laying the foundation for ours'], ['The team', '1 designer and 2 engineers'], ['Timeline', 'May 2021 – Feb 2022']], link: ['litmus-design-system.html', 'Open the case study'] },
     ads: { t: 'Aurasell Design System', rows: [['My role', 'Product designer on the system: foundations, Figma alignment, motion, sound and charts'], ['The team', 'Uday Vunnam led engineering, with Aurasell’s web engineers'], ['Timeline', 'Oct 2026 – today']], link: ['aurasell-design-system.html', 'Open the case study'] },
-    out: { t: 'Results', rows: [['Backstage Catalog', '+120% monthly use'], ['Cloud Dev Environments', '≈0 drop-off while the editor loads, and 3 design partners at launch']], link: ['backstage-catalog.html', 'Read the Backstage Catalog study'] },
     notes: { t: 'Comments', rows: [['Keying Bi', 'Director of Design, Harness'], ['June Hong', 'Senior Manager, Harness'], ['Jyoti Bansal', 'CEO, Harness']], link: ['about.html', 'About me'] },
     hi: { t: 'Contact', rows: [['Email', 'mallick370@gmail.com'], ['Based in', 'Bengaluru, India']], link: ['mailto:mallick370@gmail.com', 'Write to me'] },
   };
@@ -57,7 +56,6 @@
     { name: '03 Cloud Dev Environments', ids: ['s-cde'], sel: 'f-cde', info: 'cde', cur: ['f-cde', .64, .62], chat: 'A 4–5 minute boot, enough for a Bond martini', m: [['f-cde'], ['f-dd']] },
     { name: 'The waiting state', ids: ['f-sketch', 'f-create', 'st-d1', 'st-d2', 'st-d3'], sel: 'f-create', info: 'cde', cur: ['st-d1', .86, 1.02], chat: 'Straight into the editor, like a warp pipe', m: [['f-sketch', 'f-create'], ['st-d1', 'st-d2'], ['st-d3']] },
     { name: '04 Litmus Design System', ids: ['s-lit'], sel: 'f-lit', info: 'lit', cur: ['st-l1', .12, 1.06], chat: 'Ted said believe, so we built a system', m: [['f-lit'], ['f-app'], ['f-pal'], ['st-l1', 'st-l2']] },
-    { name: 'What changed', ids: ['s-out'], info: 'out', cur: ['st-o2', .46, 1.02], chat: 'The receipts, licensed to brag', m: [['st-o1'], ['st-o2'], ['st-o3']] },
     { name: 'Notes from the team', ids: ['s-notes'], info: 'notes', cur: ['cm-2', .82, .92], chat: 'Real quotes, zero biscuits exchanged', m: [['cm-1'], ['cm-2'], ['cm-3']] },
     { name: 'Say hello', ids: ['s-hi'], sel: 'f-hi', info: 'hi', cur: ['f-hi', .56, .95], chat: 'No Bat-Signal needed, email works', m: [['f-hi'], ['st-h1']] },
   ];
@@ -484,7 +482,7 @@
   if (RM.matches) $$('.sec').forEach(s => s.classList.add('on'));
 
   // arriving from a case study (index.html#cde): land on that project, already open on the canvas
-  const HASH = { work: 1, 'aurasell-design-system': 2, 'backstage-catalog': 3, cde: 5, 'litmus-design-system': 7, contact: 10 };
+  const HASH = { work: 1, 'aurasell-design-system': 2, 'backstage-catalog': 3, cde: 5, 'litmus-design-system': 7, contact: 9 };
   const toHash = (smoothly) => {
     const i = HASH[decodeURIComponent(location.hash.slice(1))];
     if (i === undefined) return;
