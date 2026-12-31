@@ -19,8 +19,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/mayukh.webp">
 <link rel="stylesheet" href="chrome.css?v=20261231bar2">
-<link rel="stylesheet" href="sketchbook.css?v=20261231face">
-<link rel="stylesheet" href="header.css?v=20261231face">
+<link rel="stylesheet" href="sketchbook.css?v=20261231fold3">
+<link rel="stylesheet" href="header.css?v=20261231res">
 <link rel="stylesheet" href="transition.css?v=20261231mid">
 </head>
 <body>
@@ -33,7 +33,7 @@
     <feDisplacementMap in="lead" in2="tooth" scale=".9" xChannelSelector="R" yChannelSelector="G"/>
   </filter>
 </svg>
-<script src="transition.js?v=20261231tg"></script>
+<script src="transition.js?v=20261231back"></script>
 
 <!-- top bar: a desk at first, then the file's title bar once the page becomes a canvas -->
 <header class="tb sh" id="tb">
@@ -46,8 +46,8 @@
       <img src="assets/mayukh.webp" alt="" width="28" height="28"><span id="followTxt">Following Mayukh</span>
     </button>
     <span class="tb-zoom" id="zoom" aria-hidden="true">100%</span>
-    <nav class="sh-nav" aria-label="Site"><a href="index.html#work">Work</a><a href="about.html" class="sh-opt">About</a><a href="https://drive.google.com/file/d/1-JZFGbHOA5dz-EjMepoAYr3hyfAK_iZG/view?usp=sharing" class="sh-opt" target="_blank" rel="noopener">Resume</a></nav>
-    <button id="contactBtn" class="tb-cta sh-cta" type="button">Get in touch</button>
+    <nav class="sh-nav" aria-label="Site"><a href="index.html#work">Work</a><a href="about.html" class="sh-opt">About</a><a href="https://drive.google.com/file/d/1-JZFGbHOA5dz-EjMepoAYr3hyfAK_iZG/view?usp=sharing" target="_blank" rel="noopener">Resume</a></nav>
+    <button id="contactBtn" class="tb-cta sh-cta" type="button"><span class="sh-cta-l">Get in touch</span><span class="sh-cta-s">Contact</span></button>
   </div>
 </header>
 
@@ -72,6 +72,7 @@
             <div class="label">
               <p class="lb-k">Name</p>
               <h1 class="lb-v hand">Mayukh Mallick</h1>
+              <p class="lb-role">Senior Product Designer at Aurasell. Previously at Harness.</p>
               <div class="lb-row">
                 <p><span class="lb-k">Subject</span><span class="hand">Product design</span></p>
                 <p><span class="lb-k">Since</span><span class="hand">2022</span></p>
@@ -162,45 +163,27 @@
         </svg>
       </section>
 
-      <!-- 04 -->
-      <section class="sec" id="s-cde" data-stop="6" style="left:8700px;top:0;width:2600px;height:1700px" aria-labelledby="h-cde">
-        <h2 class="sec-tab" id="h-cde">04 · Cloud Dev Environments</h2>
-        <a class="sec-link" href="cde.html">Open the case study <span aria-hidden="true">↗</span></a>
-        <figure class="fr" id="f-cde" data-name="Start coding" style="--mat:#020202;left:80px;top:140px;width:1600px;height:900px"><img src="assets/work/oONAxX7yo8MstWz8AGh56ikWK8.png" alt="Harness Cloud Development Environments: start coding, no setup required" width="2048" height="1152" decoding="async"></figure>
-        <figure class="fr taped" id="f-sketch" data-name="Workflow sketch" style="left:1760px;top:140px;width:760px;height:339px"><img src="assets/work/ioLyboSEUa2Qow2ncPu3IPctSQ.png" alt="A pencil sketch comparing the local development workflow with the cloud one" width="1024" height="456" decoding="async"><i class="tape t1" aria-hidden="true"></i><i class="tape t2" aria-hidden="true"></i></figure>
-        <figure class="fr" id="f-create" data-name="Create Gitspace" style="left:1760px;top:560px;width:760px;height:428px"><img src="assets/work/qpC2xf4RxevmN3xYi2svROD2E.png" alt="The Create Gitspace form: repository, editor, region and machine" width="2048" height="1152" decoding="async"></figure>
-        <figure class="fr" id="f-dd" data-name="Double diamond" style="left:80px;top:1120px;width:900px;height:467px"><img src="assets/work/G5LndMtkbX99ikEUxcDxbX7BfoI.png" alt="The process in four steps: discover, define, develop and deliver" width="2048" height="1063" decoding="async"></figure>
-        <div class="sticky y" id="st-d1" style="left:1060px;top:1130px;--r:-2deg"><p>The editor is the loading screen</p><span class="by">The waiting state</span></div>
-        <div class="sticky g" id="st-d2" style="left:1540px;top:1090px;--r:2deg"><p>≈0 drop-off during the 4–5 minute wait</p><span class="by">Results</span></div>
-        <div class="sticky b" id="st-d3" style="left:2020px;top:1120px;--r:-3deg"><p>3 design partners at launch</p><span class="by">September 2024</span></div>
-        <svg class="pen" viewBox="0 0 2600 1700" aria-hidden="true">
-          <path d="M1752 800c-60 10-104 40-128 96"/><path d="M1612 870l10 30 26-18"/>
-          <text x="1460" y="1080" class="pen-t">straight to the editor</text>
-        </svg>
-      </section>
-
-      <!-- 05 -->
-      <section class="sec" id="s-lit" data-stop="8" style="left:11600px;top:0;width:2600px;height:1700px" aria-labelledby="h-lit">
-        <h2 class="sec-tab" id="h-lit">05 · Litmus Design System</h2>
-        <a class="sec-link" href="litmus-design-system.html">Open the case study <span aria-hidden="true">↗</span></a>
-        <figure class="fr" id="f-lit" data-name="Litmus UI Kit" style="left:80px;top:140px;width:1200px;height:600px"><img src="assets/work/fV4goKh9ADugt5x0AKAUuxVpZ3U.png" alt="Litmus UI Kit, the component library" width="1024" height="512" decoding="async"></figure>
-        <figure class="fr bl-r" id="f-app" data-name="Litmus app" style="--mat:#f7f8fa;left:1360px;top:140px;width:1042px;height:588px"><img src="assets/work/ZRXB1Z1BoVmjm98qpnJT2pjKBg.png" alt="The Litmus app built on the new system" width="1956" height="992" decoding="async"></figure>
-        <figure class="fr bl-r bl-b" id="f-pal" data-name="Colours, shadows and icons" style="--mat:#f7f8fa;left:80px;top:820px;width:1000px;height:615px"><img src="assets/work/EbQnMl1hU38bJR0YaWKt1hLXsA.png" alt="The colour system with shadows and icons" width="1956" height="1172" decoding="async"></figure>
-        <figure class="fr bl-r" id="f-btn" data-name="Components and variants" style="--mat:#f7f8fa;left:1160px;top:820px;width:666px;height:455px"><img src="assets/work/3bQ8uD9T7zEdpZgSrlfvugt4ug.png" alt="Button and radio components in their default, hover and pressed states" width="1956" height="1172" decoding="async"></figure>
-        <div class="sticky y" id="st-l1" style="left:2000px;top:820px;--r:3deg"><p>Two weeks, every screen</p><span class="by">Getting started</span></div>
-        <div class="sticky p" id="st-l2" style="left:1170px;top:1320px;width:360px;height:360px;--r:-2deg"><p>One language for every screen</p><span class="by">Why a system</span></div>
-        <div class="sticky g" id="st-l3" style="left:1620px;top:1300px;width:360px;height:360px;--r:2deg"><p>Worth the investment</p><span class="by">Lessons learned</span></div>
-        <svg class="pen" viewBox="0 0 2600 1700" aria-hidden="true">
-          <path d="M1990 1020c-24 2-46 4-64 2"/><path d="M1950 1000l-26 22 28 16"/>
-        </svg>
+      <!-- 04: earlier work, one folder per project -->
+      <section class="sec" id="s-other" data-stop="6" style="left:8700px;top:0;width:2600px;height:1700px" aria-labelledby="h-other">
+        <h2 class="sec-tab" id="h-other">04 · Other work</h2>
+        <figure class="fr fold" id="f-ocde" data-name="Cloud Dev Environments" data-info="cde" style="left:120px;top:220px;width:1140px;height:1320px">
+          <div class="fold-back" aria-hidden="true"></div>
+          <div class="fold-papers"><div class="sheet s1" style="--mat:#fbf9f4"><img src="assets/work/ioLyboSEUa2Qow2ncPu3IPctSQ.png" alt="A pencil sketch comparing the local development workflow with the cloud one" width="1024" height="456" loading="lazy" decoding="async"></div><div class="sheet s2"><img src="assets/work/qpC2xf4RxevmN3xYi2svROD2E.png" alt="The Create Gitspace form: repository, editor, region and machine" width="2048" height="1152" loading="lazy" decoding="async"></div><div class="sheet s3" style="--mat:#020202"><img src="assets/work/oONAxX7yo8MstWz8AGh56ikWK8.png" alt="Harness Cloud Development Environments: start coding, no setup required" width="2048" height="1152" loading="lazy" decoding="async"></div></div>
+          <figcaption class="fold-front"><span class="fold-tag">Harness, 2024–2025</span><h3><a class="fold-a" href="cde.html">Cloud Dev Environments</a></h3><p>The editor became the loading screen, and drop-off during the wait fell to almost zero.</p><span class="fold-go" aria-hidden="true">↗</span></figcaption>
+        </figure>
+        <figure class="fr fold" id="f-olit" data-name="Litmus Design System" data-info="lit" style="left:1340px;top:220px;width:1140px;height:1320px">
+          <div class="fold-back" aria-hidden="true"></div>
+          <div class="fold-papers"><div class="sheet s1" style="--mat:#f7f8fa"><img src="assets/work/EbQnMl1hU38bJR0YaWKt1hLXsA.png" alt="The colour system with shadows and icons" width="1956" height="1172" loading="lazy" decoding="async"></div><div class="sheet s2" style="--mat:#f7f8fa"><img src="assets/work/ZRXB1Z1BoVmjm98qpnJT2pjKBg.png" alt="The Litmus app built on the new system" width="1956" height="992" loading="lazy" decoding="async"></div><div class="sheet s3"><img src="assets/work/fV4goKh9ADugt5x0AKAUuxVpZ3U.png" alt="Litmus UI Kit, the component library" width="1024" height="512" loading="lazy" decoding="async"></div></div>
+          <figcaption class="fold-front"><span class="fold-tag">ChaosNative, 2021–2022</span><h3><a class="fold-a" href="litmus-design-system.html">Litmus Design System</a></h3><p>Earlier work: one shared design language for an open-source platform.</p><span class="fold-go" aria-hidden="true">↗</span></figcaption>
+        </figure>
       </section>
 
       <!-- kind words, as comment threads -->
-      <section class="sec" id="s-notes" data-stop="9" style="left:0;top:2000px;width:2600px;height:900px" aria-labelledby="h-notes">
+      <section class="sec" id="s-notes" data-stop="7" style="left:0;top:2000px;width:2600px;height:900px" aria-labelledby="h-notes">
         <h2 class="sec-tab" id="h-notes">Notes from the team</h2>
         <figure class="cmt" id="cm-1" style="left:80px;top:120px">
           <figcaption><img class="av" src="assets/people/keying-bi.jpg" alt="" width="76" height="76"><span><b>Keying Bi</b>Director of Design, Harness</span></figcaption>
-          <blockquote>“Mayukh led the delivery of large-scale initiatives such as IDP 2.0, IDP Catalog, and the SSEM NAB prototype, which directly contributed to securing the $****** million deal.”</blockquote>
+          <blockquote>“Mayukh led the delivery of large-scale initiatives such as IDP 2.0, IDP Catalog, and the SSEM NAB prototype, which directly contributed to securing the $[undisclosed] million deal.”</blockquote>
         </figure>
         <figure class="cmt" id="cm-2" style="left:920px;top:120px">
           <figcaption><img class="av" src="assets/people/june-hong.jpg" alt="" width="76" height="76"><span><b>June Hong</b>Senior Manager, Harness</span></figcaption>
@@ -213,7 +196,7 @@
       </section>
 
       <!-- contact -->
-      <section class="sec" id="s-hi" data-stop="10" style="left:2900px;top:2000px;width:2600px;height:900px" aria-labelledby="h-hi">
+      <section class="sec" id="s-hi" data-stop="8" style="left:2900px;top:2000px;width:2600px;height:900px" aria-labelledby="h-hi">
         <h2 class="sec-tab" id="h-hi">Say hello</h2>
         <div class="fr card" id="f-hi" data-name="Contact" style="left:80px;top:100px;width:1100px;height:720px">
           <p class="hi-k">Your move</p>
@@ -225,7 +208,7 @@
             <a class="hi-btn ghost" href="https://drive.google.com/file/d/1-JZFGbHOA5dz-EjMepoAYr3hyfAK_iZG/view?usp=sharing" target="_blank" rel="noopener">Resume</a>
           </div>
         </div>
-        <div class="sticky y" id="st-h1" style="left:1280px;top:140px;width:460px;height:520px;--r:2.5deg"><p>Good design is like Ted Lasso’s biscuits. You only notice it once it’s gone.</p><span class="by">Mayukh</span></div>
+        <div class="sticky y" id="st-h1" style="left:1280px;top:140px;width:460px;height:520px;--r:2.5deg"><p>Good design goes unnoticed. You only miss it once it’s gone.</p><span class="by">Mayukh</span></div>
       </section>
 
       <svg class="ink" id="ink" aria-hidden="true"></svg>
@@ -292,12 +275,11 @@
     <svg class="pg-u" viewBox="0 0 300 24" aria-hidden="true"><path d="M4 16c40-8 92-12 150-11 56 1 100 4 142-2M30 21c60-5 130-6 210-3"/></svg>
     <p class="pg-k">Inside</p>
     <ol class="pg-toc hand">
-      <li><span>Aurasell Design System</span><i></i><b>01</b></li>
-      <li><span>Meetings and Live Assist</span><i></i><b>02</b></li>
-      <li><span>Backstage Catalog</span><i></i><b>03</b></li>
-      <li><span>Cloud Dev Environments</span><i></i><b>04</b></li>
-      <li><span>Litmus Design System</span><i></i><b>05</b></li>
-      <li><span>Notes from the team</span><i></i><b>06</b></li>
+      <li><a href="meetings-live-assist.html"><span>Meetings and Live Assist</span><i></i><b>01</b></a></li>
+      <li><a href="aurasell-design-system.html"><span>Aurasell Design System</span><i></i><b>02</b></a></li>
+      <li><a href="backstage-catalog.html"><span>Backstage Catalog</span><i></i><b>03</b></a></li>
+      <li><a href="index.html#other"><span>Other work</span><i></i><b>04</b></a></li>
+      <li><a href="index.html#notes"><span>Notes from the team</span><i></i><b>05</b></a></li>
     </ol>
     <svg class="pg-doodle" viewBox="0 0 320 150" aria-hidden="true">
       <path d="M8 10h300v132H8zM8 30h300M60 30v112M20 18h4M30 18h4M40 18h4"/>
@@ -309,7 +291,7 @@
 </template>
 
 <script src="chrome.js?v=20261231tone2"></script>
-<script src="sketchbook.js?v=20261231order1"></script>
+<script src="sketchbook.js?v=20261231fold2"></script>
 <script>if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('video[autoplay]').forEach(v=>{v.removeAttribute('autoplay');v.pause()})</script>
 </body>
 </html>

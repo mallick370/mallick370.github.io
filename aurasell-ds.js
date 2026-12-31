@@ -200,6 +200,7 @@
     const nice = (d) => { const x = new Date(d + 'T00:00:00Z'); return x.getUTCDate() + ' ' + x.toLocaleString('en-GB', { month: 'short', timeZone: 'UTC' }); };
     const tip = document.createElement('div'); tip.className = 'tip';
     const draw = () => {
+      if (adp.clientWidth < 200) return; // not laid out yet; the resize observer draws it once it has a width
       const W = adp.clientWidth, narrow = W < 560, H = Math.round(clamp(W * .42, 260, 400));
       const m = { l: narrow ? 36 : 48, r: narrow ? 72 : 108, t: 28, b: 34 }, iw = W - m.l - m.r, ih = H - m.t - m.b;
       const X = (t) => m.l + (t - t0) / (t1 - t0) * iw, Y = (v) => m.t + ih - v / YMAX * ih;
@@ -236,7 +237,7 @@
       hit.addEventListener('pointermove', (e) => at(e.clientX)); hit.addEventListener('pointerleave', off);
       adp.replaceChildren(svg, tip);
     };
-    draw(); let w = adp.clientWidth; addEventListener('resize', () => { if (adp.clientWidth !== w) { w = adp.clientWidth; draw(); } });
+    let w = -1; new ResizeObserver(() => { if (adp.clientWidth !== w) { w = adp.clientWidth; draw(); } }).observe(adp);
   }
 
 
