@@ -33,7 +33,7 @@
 
   const RESUME = 'https://drive.google.com/file/d/1-JZFGbHOA5dz-EjMepoAYr3hyfAK_iZG/view?usp=sharing';
   const INFO = {
-    cover: { t: 'About', rows: [['Owner', 'Mayukh Mallick'], ['Role', 'Senior Product Designer, Aurasell'], ['Based in', 'Bengaluru, India']], link: ['classic.html', 'The classic site'] },
+    cover: { t: 'About', rows: [['Owner', 'Mayukh Mallick'], ['Role', 'Senior Product Designer, Aurasell'], ['Based in', 'Bengaluru, India']], link: ['about.html', 'About me'] },
     work: { t: 'Page', rows: [['Projects', 'Four, from 2021 to 2026'], ['Teams', 'Aurasell, Harness and ChaosNative']], link: [RESUME, 'Resume ↗', 1] },
     cat: { t: 'Backstage Catalog', rows: [['My role', 'Research, conceptualisation, design and delivery of key feature areas'], ['The team', '1 designer, 1 product manager and 8 engineers'], ['Timeline', 'May 2024 – Jan 2025']], link: ['backstage-catalog.html', 'Open the case study'] },
     cde: { t: 'Cloud Dev Environments', rows: [['My role', 'Research, conceptualisation, design and delivery, plus the marketing site'], ['The team', '1 designer, 1 product manager and 3 engineers'], ['Timeline', 'Jan 2024 – Oct 2025']], link: ['cde.html', 'Open the case study'] },
@@ -50,7 +50,7 @@
   // Every line is about exactly what its cursor points at: a view that holds the stop's cur says the
   // stop's chat; any other view brings its own cur and chat, so the cursor never goes somewhere unexplained
   const STOPS = [
-    { name: 'Cover', ids: ['f-cover'], sel: 'f-cover', info: 'cover', cur: ['f-cover', .5, .74], chat: 'You opened my sketchbook, bold move' },
+    { name: 'Cover', ids: ['f-cover'], sel: 'f-cover', info: 'cover', cur: ['f-cover', .5, .74], chat: 'You opened my book, bold move' },
     { name: 'Work', all: true, info: 'work', cur: ['f-cde', .5, .5], chat: 'Four projects. Pick a world, Mario-style' },
     { name: '01 Aurasell Design System', ids: ['s-ads'], sel: 'f-ads', info: 'ads', cur: ['st-a2', .5, 1.04], chat: 'Every move has a reason, like Pixar’s lamp', m: [{ ids: ['f-ads'], cur: ['f-ads', 0.55, 0.85], chat: '145 documented parts, each with a live example' }, { ids: ['f-ads-pil', 'f-ads-dlg'], cur: ['f-ads-dlg', 0.55, 0.85], chat: 'Same tokens, another light. Batman approves' }, ['f-ads-menu', 'st-a1', 'st-a2']] },
     { name: '02 Backstage Catalog', ids: ['s-cat'], sel: 'f-cat', info: 'cat', cur: ['f-cat', .3, .17], chat: 'Each team builds its own view, LEGO-style', m: [['f-cat'], { ids: ['f-views', 'st-c1'], cur: ['f-views', 0.55, 0.85], chat: 'Save a view, share it with the team' }] },

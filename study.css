@@ -40,7 +40,7 @@ body.dark {
 }
 
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: 92px; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: var(--bar); }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body.cs {
   margin: 0; background: var(--bg) var(--grain); color: var(--ink);
@@ -53,18 +53,19 @@ a { color: inherit; }
 .skip { position: absolute; left: 12px; top: -60px; z-index: 50; padding: 10px 14px; border-radius: 10px; background: var(--ink); color: var(--bg); text-decoration: none; }
 .skip:focus { top: 8px; }
 
-/* ---------- chapter bar (stays) ---------- */
-.ln {
-  position: sticky; top: 48px; z-index: 20; height: 44px;
-  background: var(--frost); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
-}
-.ln::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--line); opacity: .7; }
-.ln-in { height: 100%; display: flex; align-items: center; justify-content: center; padding: 0 var(--gut); overflow-x: auto; scrollbar-width: none; }
-.ln-in::-webkit-scrollbar { display: none; }
-.ln nav { display: flex; gap: 22px; font-size: 13px; }
-.ln nav a { color: var(--ink-2); text-decoration: none; white-space: nowrap; transition: color .2s; }
-.ln nav a:hover, .ln nav a[aria-current] { color: var(--ink); }
-.ln-prog { position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: var(--acc); transform-origin: 0 50%; transform: scaleX(0); z-index: 1; }
+/* ---------- chapters: part of the header bar, centred between the name and the links ----------
+   When they don't fit beside them, the header grows a second row for them; it's still one bar. */
+:root { --bar: 48px; }
+html:has(.sh.rows) { --bar: 88px; }
+.sh .sh-ch { position: absolute; left: 50%; top: 0; height: 48px; transform: translateX(-50%); display: flex; align-items: center; gap: 22px; }
+.sh-ch a { color: var(--sh-dim); white-space: nowrap; transition: color .2s; }
+.sh-ch a:hover, .sh-ch a[aria-current] { color: var(--sh-ink); }
+.sh-ch a[aria-current] { font-weight: 500; }
+.sh.rows { height: 88px; align-items: flex-start; }
+.sh.rows > .sh-home, .sh.rows > .sh-r { height: 48px; }
+.sh.rows .sh-ch { left: 0; right: 0; top: 46px; height: 40px; transform: none; padding: 0 14px; overflow-x: auto; scrollbar-width: none; }
+.sh.rows .sh-ch::-webkit-scrollbar { display: none; }
+.sh-prog { position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: var(--acc); transform-origin: 0 50%; transform: scaleX(0); }
 
 /* ---------- type ---------- */
 .eb { margin: 0 0 14px; font-size: clamp(19px, 1.6vw, 22px); font-weight: 600; letter-spacing: -.01em; color: var(--acc); }
@@ -90,7 +91,7 @@ main { display: block; }
   background: var(--rip) repeat-x 0 0 / 480px 14px;
 }
 /* ---------- tear: the sheet above rips open across the middle and pulls apart to show the next one ---------- */
-.torn { --pad: clamp(96px, 11vw, 160px); padding-top: 0; scroll-margin-top: calc(-1 * var(--tear-d, 55svh) - 92px); }
+.torn { --pad: clamp(96px, 11vw, 160px); padding-top: 0; scroll-margin-top: calc(-1 * var(--tear-d, 55svh) - var(--bar)); }
 .torn.tight, .torn.stm { --pad: 0px; }
 .tear {
   position: sticky; top: 0; z-index: 6; height: 100svh; overflow: hidden; pointer-events: none;
@@ -245,7 +246,7 @@ main { display: block; }
 .step .k { font-size: 15px; font-weight: 600; color: var(--acc); margin-bottom: 12px; }
 .step h3 { margin: 0; font-size: clamp(28px, 2.8vw, 40px); font-weight: 500; line-height: 1.1; letter-spacing: -.03em; text-wrap: balance; }
 .step p { margin: 16px 0 0; font-size: 17px; line-height: 1.53; color: var(--ink-2); max-width: 30em; text-wrap: pretty; }
-.seq-m { --fh: min(calc((var(--wide) * 7 / 12 - 40px) * .64), 72svh); position: sticky; top: calc(92px + max(24px, (100svh - 92px - var(--fh)) / 2)); height: var(--fh); align-self: start; }
+.seq-m { --fh: min(calc((var(--wide) * 7 / 12 - 40px) * .64), 72svh); position: sticky; top: calc(var(--bar) + max(24px, (100svh - var(--bar) - var(--fh)) / 2)); height: var(--fh); align-self: start; }
 .seq-m .m { height: 100%; }
 .seq-m .fr { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: var(--paper); opacity: 0; transform: scale(1.03); transition: opacity .7s var(--ease), transform 1s var(--ease); }
 .seq-m .fr:first-child, .seq-m .fr.on { opacity: 1; transform: none; }
@@ -258,7 +259,7 @@ main { display: block; }
 
 /* ---------- before / after wipe ---------- */
 .ba { position: relative; height: 240svh; }
-.ba-in { position: sticky; top: 92px; height: calc(100svh - 92px); display: grid; align-content: center; justify-items: center; gap: 28px; }
+.ba-in { position: sticky; top: var(--bar); height: calc(100svh - var(--bar)); display: grid; align-content: center; justify-items: center; gap: 28px; }
 .ba-f { position: relative; width: min(var(--wide), calc((100svh - 240px) * 1.78)); aspect-ratio: 16 / 9; }
 .ba-f .m { position: absolute; inset: 0; }
 .ba-f img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0 0; background: #fff; }
@@ -314,7 +315,6 @@ main { display: block; }
 
 /* ---------- smaller screens ---------- */
 @media (max-width: 1068px) {
-  .ln-in { justify-content: flex-start; }
   .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .nums { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .dec { grid-template-columns: minmax(0, 1fr); }
@@ -356,5 +356,4 @@ main { display: block; }
   .seq-m .fr, .js .step { transition: opacity .2s linear; transform: none; }
 }
 @media (prefers-reduced-transparency: reduce) {
-  .ln { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
 }

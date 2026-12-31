@@ -115,12 +115,6 @@ body.cnv .tb-zoom { opacity: 1; }
 .lb-row p { margin: 0; flex: 1; display: flex; align-items: baseline; gap: 8px; }
 .lb-row p + p { border-left: 1px solid #d9d3c8; padding-left: 10px; }
 .lb-row .hand { font-size: 22px; color: var(--graphite); font-weight: 600; }
-.deboss {
-  position: absolute; left: 0; right: 0; bottom: 34px; margin: 0; text-align: center;
-  /* decorative: pressed into the cloth, hidden from screen readers, so it stays low contrast on purpose */
-  font: 500 13px/1 var(--font); letter-spacing: .32em; text-transform: uppercase; color: rgba(0,0,0,.35);
-  text-shadow: 0 1px 0 rgba(255,255,255,.09);
-}
 .sticky.cover-note { position: absolute; right: 26px; bottom: 92px; width: 150px; height: 150px; --r: 5deg; padding: 14px 14px 12px; }
 .pg-sh { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; }
 
@@ -210,7 +204,7 @@ body.cnv .cv { visibility: visible; }
   padding: 20px 30px; border-radius: 16px;
 }
 .sec-link:hover { background: var(--me); }
-.sec-link:focus-visible, .hi-btn:focus-visible, .hi-say:focus-visible, .hi-back:focus-visible { outline: 8px solid var(--blue); outline-offset: 8px; }
+.sec-link:focus-visible, .hi-btn:focus-visible, .hi-say:focus-visible { outline: 8px solid var(--blue); outline-offset: 8px; }
 
 /* frames: name above, white surface, the screen inside */
 .fr { margin: 0; background: var(--mat, #fff); box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 6px 18px rgba(40,28,15,.08); }
@@ -285,8 +279,6 @@ body.cnv .cv { visibility: visible; }
 .hi-btn { font: 500 38px/1 var(--font); text-decoration: none; padding: 26px 34px; border-radius: 16px; background: var(--ink); color: #fff; }
 .hi-btn.ghost { background: #f1eee8; color: var(--ink); }
 .hi-btn:hover { background: var(--me); color: #fff; }
-.hi-back { margin-top: auto; font: 400 30px/1 var(--font); color: var(--muted); text-decoration: none; }
-.hi-back:hover { color: var(--ink); }
 
 .ink { left: 0; top: 0; width: 1px; height: 1px; overflow: visible; pointer-events: none; }
 .ink path { fill: none; stroke: #3a3733; stroke-linecap: round; stroke-linejoin: round; opacity: .88; }

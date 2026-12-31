@@ -31,7 +31,7 @@
   /* handwriting: Cedarville Cursive, the same pencil as the sketchbook */
   @font-face { font-family: "Hand"; src: url(https://fonts.gstatic.com/s/cedarvillecursive/v18/yYL00g_a2veiudhUmxjo5VKkoqA-B_nuIrpw4cNOTw.woff2) format("woff2"); font-display: swap; size-adjust: 80%; }
   * { box-sizing: border-box; }
-  html { background: var(--desk); }
+  html { background: var(--desk); overflow-x: clip; }
   body { margin: 0; font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; font-synthesis-weight: none; overflow-x: hidden;
     background: var(--noise) 0 0 / 180px, var(--desk); background-blend-mode: soft-light, normal; }
   .hand { font-family: var(--hand); font-weight: 600; color: var(--graphite); filter: url(#graphite); }
@@ -76,96 +76,27 @@
   .loc { margin: 6px 0 0; font-size: 18px; line-height: 1.4; color: var(--muted); }
 
 
-  /* ---------- the hero's collage: handmade paper cut into the things I collect and ride ---------- */
-  /* LEGO, a Hot Wheels loop, a railway in crayon and a metro line, on cobalt paper torn along the bottom */
-  .hero { position: relative; isolation: isolate; }
-  .hero > .pc { z-index: 1; }
-  .collage { position: absolute; top: 0; bottom: 0; left: 50%; width: 100vw; margin-left: -50vw; z-index: 0; pointer-events: none; }
-  .cl-core { position: absolute; inset: 0; background: #f4ede0; }   /* the paper's white core, seen where it tore */
-  .cl-sheet { position: absolute; inset: 0; overflow: hidden; }
-  .cl-base { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-  .clp { position: absolute; display: block; height: auto; overflow: visible; }
-  .cl-blob-a { left: -8%; top: 15%; width: min(46vw, 640px); }
-  .cl-blob-b { right: -6%; bottom: -10%; width: min(42vw, 600px); }
-  .cl-rail { left: -2%; bottom: -4%; width: min(60vw, 860px); }
-  .cl-rail .cl-tag { top: auto; bottom: 62%; left: 18%; }
-  .cl-loop { right: 48px; bottom: 48px; width: min(26vw, 380px); }
-  .cl-loop .cl-tag { top: -4px; left: 4%; }
-  .cl-metro { right: 48px; top: 88px; width: clamp(160px, 20vw, 320px); }
-  .cl-metro .cl-tag { left: auto; right: 0; }
-  .cl-lego { left: 48px; top: 88px; width: clamp(120px, 14vw, 210px); }
-  .clp { margin: 0; }
-  .clp > svg { display: block; width: 100%; height: auto; overflow: visible; }
-  /* every piece in the collection gets a label, like a shelf in a museum */
-  .cl-tag { position: absolute; left: 0; top: calc(100% + 12px); padding: 4px 8px 5px; background: #fffaf0; border-radius: 2px; white-space: nowrap;
-    font: 600 12px/1.2 var(--font); color: var(--ink); box-shadow: 0 1px 2px rgba(20,24,60,.25); }
-
-  /* ---------- the page runs along a metro line: each section is a station ---------- */
   :root { --line-c: #e2558a; }
-  main.wrap { position: relative; padding-bottom: 40px; }
-  .sec { padding-left: 84px; scroll-margin-top: 48px; }
-  .metro { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-  .metro .m-track, .metro .m-run, .m-stns path { fill: none; stroke: var(--line-c); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
-  .metro circle { fill: #fffaf0; stroke: var(--line-c); stroke-width: 5; transition: fill .3s; }
-  .metro circle.on { fill: var(--line-c); }
-  .terminus { padding-top: 8px; padding-bottom: 32px; }
-  .terminus p { margin: 0 0 0 6px; font-size: 40px; line-height: 1.1; }
-  /* the strip above a train's doors: every stop, the ones passed, and where you are */
-  .strip { position: fixed; left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); z-index: 20; transform: translateX(-50%);
-    padding: 10px 12px 9px; background: #fffaf0; border-radius: 12px; box-shadow: 0 1px 2px rgba(40,28,15,.18), 0 12px 26px -10px rgba(40,28,15,.35); }
-  .strip ol { display: flex; margin: 0; padding: 0; list-style: none; }
-  .strip li { position: relative; width: 84px; }
-  .strip li + li::before { content: ""; position: absolute; top: 7.5px; left: -50%; right: 50%; height: 3px; background: var(--line-c); opacity: .25; transition: opacity .3s; }
-  .strip li.done::before { opacity: 1; }
-  .strip a { display: flex; flex-direction: column; align-items: center; gap: 7px; padding: 2px 0; color: var(--muted); text-decoration: none; font: 500 12px/1.2 var(--font); white-space: nowrap; }
-  .strip a::before { content: ""; position: relative; z-index: 1; width: 12px; height: 12px; border-radius: 50%; background: #fffaf0; box-shadow: inset 0 0 0 3px var(--line-c); transition: background-color .3s; }
-  .strip li.done a::before { background: var(--line-c); }
-  .strip a[aria-current] { color: var(--ink); font-weight: 650; }
-  .strip a[aria-current]::before { background: var(--line-c); box-shadow: 0 0 0 2.5px #fffaf0, 0 0 0 4.5px var(--line-c); }
-  .strip a:hover { color: var(--ink); }
-  .strip a:focus-visible { outline: 2px solid var(--line-c); outline-offset: 2px; border-radius: 4px; }
-  @media (max-width: 880px) {
-    .sec { padding-left: 30px; }
-    .terminus p { font-size: 32px; }
-    .strip { padding: 9px 8px 8px; }
-    .strip li { width: 64px; }
-    .strip a { font-size: 11px; }
-  }
-  @media (prefers-reduced-motion: reduce) { .metro circle, .strip li::before, .strip a::before { transition: none; } }
+  /* chimes: a switch in the header, beside Get in touch, shaped like the header's links */
+  .snd { appearance: none; display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border: 0; border-radius: 8px; background: none;
+    color: var(--sh-ink, #23211e); font: 500 13px/1 Figtree, system-ui, sans-serif; cursor: pointer; transition: background-color .15s; }
+  .snd[hidden] { display: none; }
+  .snd:hover { background: var(--sh-hover, #f1ede6); }
+  .snd svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .snd .spk { fill: currentColor; }
+  .snd .on, .snd[aria-pressed="true"] .off { display: none; }
+  .snd[aria-pressed="true"] .on { display: inline; }
+  @media (max-width: 760px) { .snd span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .snd { padding: 0 8px; } }
 
-  /* ---------- the page as a paper diorama: one plane, tilted, the camera moving along it ---------- */
-  html.d3 body { overflow-x: hidden; }
-  html.d3 .stage { position: fixed; inset: 0; overflow: hidden; perspective: 1400px; perspective-origin: 50% 45%; }
-  html.d3 main.wrap { position: absolute; top: 0; left: 0; right: 0; transform-style: preserve-3d; will-change: transform; padding-bottom: 34vh; }
-  @media (max-width: 880px) { html.d3 .stage { perspective: 1000px; } }
 
-  /* the line is a strip of pink paper glued down: its edge shows as a darker band below it */
-  .metro .m-run-s { fill: none; stroke: #a8365f; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; transform: translate(1.5px, 2.5px); }
-  .metro .m-track { stroke: #8a837a; stroke-width: 1.6; stroke-dasharray: 5 7; opacity: .55; }
-  .m-stns .s-side { fill: #a8365f; stroke: #a8365f; stroke-width: 5; }
-  .m-stns .s-bar-s { stroke: #a8365f; stroke-width: 7; stroke-linecap: round; }
-  .m-stns .s-bar { stroke: var(--line-c); stroke-width: 7; stroke-linecap: round; }
-
-  /* the train: each car is a folded paper box; roof up, walls standing, warm windows down both sides */
-  .train { position: absolute; top: 0; z-index: 2; width: 0; height: 0; transform-style: preserve-3d; transform-origin: 0 0; pointer-events: none; }
-  .car { position: absolute; left: -12px; width: 24px; height: 56px; transform-style: preserve-3d; --h: 18px; }
-  .car i { position: absolute; display: block; backface-visibility: visible; }
-  .car .f-roof { inset: 0; transform: translateZ(var(--h)); border-radius: 4px;
-    background: linear-gradient(90deg, transparent 10px, #9fb2f7 10px 14px, transparent 14px) 0 6px / 100% calc(100% - 12px) no-repeat, var(--noise) 0 0 / 120px, #4a6cf0; background-blend-mode: normal, multiply, normal; }
-  .car .f-l, .car .f-r { top: 0; width: var(--h); height: 56px; background: repeating-linear-gradient(180deg, transparent 0 6px, #ffd77a 6px 13px, transparent 13px 17px) 4px 0 / 9px 100% no-repeat, var(--noise) 0 0 / 120px, #2c47c4; background-blend-mode: normal, multiply, normal; }
-  .car .f-r { left: 24px; transform-origin: 0 50%; transform: rotateY(-90deg); filter: brightness(.82); }
-  .car .f-l { left: calc(-1 * var(--h)); transform-origin: 100% 50%; transform: rotateY(90deg); }
-  .car .f-front, .car .f-back { left: 0; width: 24px; height: var(--h); background: var(--noise) 0 0 / 120px, #22389e; background-blend-mode: multiply, normal; }
-  .car .f-front { top: 56px; transform-origin: 50% 0; transform: rotateX(90deg); }
-  .car.nose .f-front { background: radial-gradient(circle at 6px 9px, #ffe46e 0 2.2px, transparent 2.6px), radial-gradient(circle at 18px 9px, #ffe46e 0 2.2px, transparent 2.6px), var(--noise) 0 0 / 120px, #22389e; background-blend-mode: normal, normal, multiply, normal; }
-  .car .f-back { top: calc(-1 * var(--h)); transform-origin: 50% 100%; transform: rotateX(-90deg); }
-  .car .f-shadow { inset: 2px -2px -6px 4px; background: rgba(40,28,15,.28); filter: blur(4px); border-radius: 4px; transform: translateZ(0); }
-  .coupler { position: absolute; left: -3px; width: 6px; height: 6px; background: #1f1d1b; transform: translateZ(7px); }
-
-  /* ---------- section titles: written in pencil on the desk ---------- */
-  .sec { padding-top: 72px; padding-bottom: 72px; }
-  .head { position: relative; display: inline-block; margin: 0 0 44px 6px; font-size: 64px; line-height: 1; }
-  .head .mark { left: 0; bottom: -14px; width: 100%; height: 14px; }
+  /* ---------- section titles: each is a station's name plate, the line's ring and the name in pencil ---------- */
+  .sec { padding-top: 72px; padding-bottom: 72px; scroll-margin-top: 25vh; }
+  .head { --r: -1.5deg; display: inline-flex; align-items: center; gap: 16px; margin: 0 0 36px; padding: 14px 26px 14px 18px; border-radius: 3px;
+    background: var(--noise) 0 0 / 180px, #fffaf0; background-blend-mode: multiply, normal; font-size: 46px; line-height: 1.05; font-weight: 400; }
+  .head::before { content: ""; flex: none; width: 22px; height: 22px; border-radius: 50%; background: #fffaf0; box-shadow: inset 0 0 0 5.5px var(--line-c); }
+  .terminus { padding: 8px 0 140px; }
+  html.w3d .terminus { padding-bottom: 60vh; }
+  .head.end { --r: 1.5deg; margin: 0; font-size: 34px; }
 
   /* ---------- about ---------- */
   .about { --r: -.5deg; }
@@ -250,6 +181,38 @@
     html.js .pc, html.js .mark path { transition: none; }
   }
 
+  /* ---------- the world: a paper island in 3D behind the page, the train stopping at each section ----------
+     Wide screens: the island fills the left, the page runs down a column on the right.
+     Phones: the island shows above the cards and in the gaps between them, so you see the train go. */
+  .world { display: none; }
+  html.w3d .world { display: block; position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+  html.w3d main.wrap { position: relative; z-index: 1; }
+  @media (min-width: 881px) {
+    html.w3d main.wrap { width: min(640px, 50vw); max-width: none; margin: 0 0 0 auto; padding: 0 48px 0 0; }
+    html.w3d .hero { display: flex; flex-direction: column; align-items: flex-start; gap: 44px; min-height: 0; padding: 120px 0 40px; }
+    html.w3d .polaroid { width: min(100%, 320px); margin-left: 12px; }
+    html.w3d .polaroid figcaption { font-size: 26px; }
+    html.w3d .name { align-self: stretch; }
+    html.w3d .name .sheet { padding: 44px 48px 42px; }
+    html.w3d .name h1 { font-size: 56px; }
+    html.w3d .role { margin-top: 28px; font-size: 20px; }
+    html.w3d .about > .sheet { grid-template-columns: minmax(0, 1fr); gap: 44px; padding: 52px 48px 56px; }
+    html.w3d .about h3 { font-size: 34px; }
+    html.w3d .side { flex-direction: row; flex-wrap: wrap; align-items: flex-start; gap: 32px; }
+    html.w3d .exp > .sheet { padding: 48px 44px; }
+    html.w3d .job { grid-template-columns: 24px minmax(0, 1fr); grid-template-areas: "stop when" ". body"; column-gap: 14px; row-gap: 10px; padding: 28px 0; }
+    html.w3d .job::before { left: 12px; top: 42px; bottom: -42px; }
+    html.w3d .job:first-child::before { top: 14px; }
+    html.w3d .stop { margin-top: 4px; }
+    html.w3d .notes, html.w3d .edu { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+    html.w3d .note .sheet { min-height: 0; }
+  }
+  @media (max-width: 880px) {
+    html.w3d .hero { padding-top: 52svh; }
+    html.w3d .sec { margin-top: 44svh; }
+  }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
   /* ---------- narrower screens ---------- */
   @media (max-width: 1100px) {
     .notes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -258,15 +221,6 @@
   @media (max-width: 880px) {
     .wrap { padding: 0 20px; }
     .hero { grid-template-columns: minmax(0, 1fr); gap: 80px; padding: 150px 0 150px; min-height: 0; }
-    .cl-lego { left: 20px; top: 64px; width: 100px; }
-    .cl-tag { font-size: 11px; top: calc(100% + 8px); }
-    .cl-metro { right: 20px; top: 64px; width: 130px; }
-    .cl-metro .cl-tag { top: 30%; right: calc(100% + 8px); }
-    .cl-blob-a { left: -30%; top: 30%; width: 90vw; }
-    .cl-blob-b { right: -30%; bottom: 2%; width: 90vw; }
-    .cl-rail { left: -20%; bottom: 3%; width: 120vw; }
-    .cl-loop { right: 20px; bottom: 40px; width: 58vw; }
-    .cl-rail .cl-tag { left: calc(20px + 20%); }
     .polaroid { width: min(100%, 380px); margin: 0 auto; }
     .polaroid figcaption { font-size: 25px; }
     .name .sheet { padding: 40px 30px 36px; }
@@ -274,7 +228,8 @@
     .role { margin-top: 26px; font-size: 19px; }
     .loc { font-size: 16px; }
     .sec { padding-top: 48px; padding-bottom: 48px; }
-    .head { font-size: 50px; margin-bottom: 34px; }
+    .head { font-size: 38px; margin-bottom: 28px; padding: 12px 20px 12px 14px; gap: 12px; }
+    .head.end { font-size: 28px; }
     .about > .sheet { grid-template-columns: minmax(0, 1fr); gap: 44px; padding: 40px 28px 44px; }
     .about h3 { font-size: 30px; }
     .about p { font-size: 17px; }
@@ -311,52 +266,22 @@
     <feComposite in="SourceGraphic" in2="grain" operator="in" result="wax"/>
     <feDisplacementMap in="wax" in2="tooth" scale="3" xChannelSelector="R" yChannelSelector="G"/>
   </filter>
-  <!-- handmade paper: a deckled, cut edge and a pressed, bumpy surface lit from the top left -->
-  <filter id="paper" x="-4%" y="-4%" width="108%" height="108%" color-interpolation-filters="sRGB">
-    <feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="11" result="lumps"/>
-    <feDisplacementMap in="SourceGraphic" in2="lumps" scale="9" xChannelSelector="R" yChannelSelector="G" result="cut"/>
-    <feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="3" seed="5" result="grain"/>
-    <feDiffuseLighting in="grain" surfaceScale="1.4" lighting-color="#fff" result="lit"><feDistantLight azimuth="225" elevation="60"/></feDiffuseLighting>
-    <feComposite in="lit" in2="cut" operator="arithmetic" k1=".55" k2="0" k3=".5" k4="0"/>
-  </filter>
-  <filter id="paperSm" x="-10%" y="-4%" width="120%" height="108%" color-interpolation-filters="sRGB">
-    <feTurbulence type="fractalNoise" baseFrequency=".08" numOctaves="2" seed="21" result="lumps"/>
-    <feDisplacementMap in="SourceGraphic" in2="lumps" scale="2.5" xChannelSelector="R" yChannelSelector="G" result="cut"/>
-    <feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="3" seed="5" result="grain"/>
-    <feDiffuseLighting in="grain" surfaceScale="1.4" lighting-color="#fff" result="lit"><feDistantLight azimuth="225" elevation="60"/></feDiffuseLighting>
-    <feComposite in="lit" in2="cut" operator="arithmetic" k1=".55" k2="0" k3=".5" k4="0"/>
-  </filter>
-  <filter id="shade" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".62 0 0 0 0  0 .62 0 0 0  0 0 .62 0 0  0 0 0 1 0"/></filter>
-  <filter id="paperflat" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
-    <feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="3" seed="9" result="grain"/>
-    <feDiffuseLighting in="grain" surfaceScale="1.4" lighting-color="#fff" result="lit"><feDistantLight azimuth="225" elevation="60"/></feDiffuseLighting>
-    <feComposite in="lit" in2="SourceGraphic" operator="arithmetic" k1=".55" k2="0" k3=".5" k4="0"/>
-  </filter>
 </svg>
-<script>document.documentElement.classList.add('js');</script>
+<script>
+  document.documentElement.classList.add('js');
+  try { if (document.createElement('canvas').getContext('webgl2')) document.documentElement.classList.add('w3d'); } catch (e) {}
+</script>
 <script src="transition.js?v=20261231slow"></script>
 
 <header class="sh">
   <a class="sh-home" href="index.html" aria-label="Mayukh Mallick, home"><svg class="sh-mark" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="7" height="7" rx="1.6"/><rect x="11" y="2" width="7" height="7" rx="3.5"/><rect x="2" y="11" width="7" height="7" rx="1.6"/><path d="M11 11h7v7h-3.5A3.5 3.5 0 0 1 11 14.5z"/></svg><span class="sh-path"><span class="sh-name">Mayukh Mallick</span><span class="sh-sep" aria-hidden="true">/</span><span class="sh-here">About</span></span></a>
-  <div class="sh-r"><nav class="sh-nav" aria-label="Site"><a href="index.html#work">Work</a><a href="about.html" class="sh-opt" aria-current="page">About</a><a href="https://drive.google.com/file/d/1-JZFGbHOA5dz-EjMepoAYr3hyfAK_iZG/view?usp=sharing" class="sh-opt" target="_blank" rel="noopener">Resume</a></nav><button class="sh-cta" id="contactBtn" type="button">Get in touch</button></div>
+  <div class="sh-r"><nav class="sh-nav" aria-label="Site"><a href="index.html#work">Work</a><a href="about.html" class="sh-opt" aria-current="page">About</a><a href="https://drive.google.com/file/d/1-JZFGbHOA5dz-EjMepoAYr3hyfAK_iZG/view?usp=sharing" class="sh-opt" target="_blank" rel="noopener">Resume</a></nav><button class="snd" type="button" aria-pressed="true" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path class="spk" d="M3 7.5h3l4-3.5v12l-4-3.5H3z"/><path class="on" d="M13 7a4 4 0 0 1 0 6M15.2 4.8a7 7 0 0 1 0 10.4"/><path class="off" d="M13.5 7.5l5 5M18.5 7.5l-5 5"/></svg><span>Chimes</span></button><button class="sh-cta" id="contactBtn" type="button">Get in touch</button></div>
 </header>
 
-<div class="stage">
+<canvas class="world" id="world" aria-hidden="true"></canvas>
 <main class="wrap">
 
   <section class="hero" id="hello" aria-label="Hello">
-    <div class="collage" aria-hidden="true">
-      <div class="cl-core"></div>
-      <div class="cl-sheet">
-        <svg class="cl-base"><rect width="100%" height="100%" fill="#3358e0" filter="url(#paperflat)"/></svg>
-        <svg class="pc clp cl-blob-a lay" viewBox="0 0 600 600"><path fill="#5d7df0" filter="url(#paper)" d="M300 40 C430 30 560 120 570 260 C580 400 470 560 310 565 C150 570 30 470 35 320 C40 170 170 50 300 40Z"/></svg>
-        <svg class="pc clp cl-blob-b lay" viewBox="0 0 600 400" style="--d:.05s"><path fill="#f3ead6" filter="url(#paper)" d="M60 120 C140 20 330 0 460 50 C580 95 610 250 520 330 C420 410 180 400 90 330 C20 270 10 180 60 120Z"/></svg>
-        <figure class="pc clp cl-rail lay" style="--d:.15s"><svg viewBox="0 0 800 220"><defs><g id="rw-sl"><path fill="none" stroke="#b98a5c" stroke-width="46" stroke-dasharray="8 14" d="M0 120 C220 90 420 120 560 170 C660 205 740 240 820 300"/></g><g id="rw-r" fill="none" stroke="#d5d9e2" stroke-width="6" stroke-linecap="round"><path d="M0 103 C220 73 420 103 560 153 C660 188 740 223 820 283"/><path d="M0 137 C220 107 420 137 560 187 C660 222 740 257 820 317"/></g></defs><g filter="url(#paper)"><g filter="url(#shade)"><use href="#rw-sl" x="0.0" y="4.0"/><use href="#rw-sl" x="0.0" y="3.0"/><use href="#rw-sl" x="0.0" y="2.0"/><use href="#rw-sl" x="0.0" y="1.0"/></g><use href="#rw-sl"/><g filter="url(#shade)"><use href="#rw-r" x="0.0" y="5.0"/><use href="#rw-r" x="0.0" y="4.0"/><use href="#rw-r" x="0.0" y="3.0"/><use href="#rw-r" x="0.0" y="2.0"/><use href="#rw-r" x="0.0" y="1.0"/></g><use href="#rw-r"/></g></svg><figcaption class="cl-tag">Railway</figcaption></figure>
-        <figure class="pc clp cl-loop lay" style="--d:.2s"><svg viewBox="0 0 700 380"><defs><g id="hw" fill="none"><path stroke="#d9560b" stroke-width="44" d="M0 330 C120 330 220 320 300 280 C380 240 420 160 380 100 C340 40 250 60 250 140 C250 220 340 280 460 300 C560 316 640 316 700 312"/><path stroke="#ff7d1f" stroke-width="34" d="M0 330 C120 330 220 320 300 280 C380 240 420 160 380 100 C340 40 250 60 250 140 C250 220 340 280 460 300 C560 316 640 316 700 312"/><path stroke="#ffa35c" stroke-width="3" d="M0 330 C120 330 220 320 300 280 C380 240 420 160 380 100 C340 40 250 60 250 140 C250 220 340 280 460 300 C560 316 640 316 700 312"/></g></defs><g filter="url(#paper)"><g filter="url(#shade)"><use href="#hw" x="0.0" y="12.0"/><use href="#hw" x="0.0" y="11.0"/><use href="#hw" x="0.0" y="10.0"/><use href="#hw" x="0.0" y="9.0"/><use href="#hw" x="0.0" y="8.0"/><use href="#hw" x="0.0" y="7.0"/><use href="#hw" x="0.0" y="6.0"/><use href="#hw" x="0.0" y="5.0"/><use href="#hw" x="0.0" y="4.0"/><use href="#hw" x="0.0" y="3.0"/><use href="#hw" x="0.0" y="2.0"/><use href="#hw" x="0.0" y="1.0"/></g><use href="#hw"/></g></svg><figcaption class="cl-tag">Hot Wheels loop</figcaption></figure>
-        <figure class="pc clp cl-metro lay" style="--d:.25s"><svg viewBox="0 0 420 330"><defs><g id="mt"><path fill="none" stroke="#ff8fb3" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" d="M20 296 L140 296 L250 186 L250 96 L400 96"/><circle cx="140" cy="296" r="15" fill="#fffaf0" stroke="#ff8fb3" stroke-width="7"/><circle cx="250" cy="186" r="15" fill="#fffaf0" stroke="#ff8fb3" stroke-width="7"/><circle cx="250" cy="96" r="15" fill="#fffaf0" stroke="#ff8fb3" stroke-width="7"/><circle cx="400" cy="96" r="15" fill="#fffaf0" stroke="#ff8fb3" stroke-width="7"/></g></defs><g filter="url(#paper)"><g filter="url(#shade)"><use href="#mt" x="0.0" y="7.0"/><use href="#mt" x="0.0" y="6.0"/><use href="#mt" x="0.0" y="5.0"/><use href="#mt" x="0.0" y="4.0"/><use href="#mt" x="0.0" y="3.0"/><use href="#mt" x="0.0" y="2.0"/><use href="#mt" x="0.0" y="1.0"/></g><use href="#mt"/></g></svg><figcaption class="cl-tag">Metro line</figcaption></figure>
-        <figure class="pc clp cl-lego lay" style="--d:.3s"><svg viewBox="0 0 332 166"><g filter="url(#paper)"><polygon points="250,100 322,46 322,102 250,156" fill="#c99300"/><polygon points="10,100 250,100 250,156 10,156" fill="#f0b400"/><polygon points="10,100 250,100 322,46 82,46" fill="#ffd23f"/><path d="M10 100 L250 100 L322 46" fill="none" stroke="#fff1b0" stroke-width="1.5" opacity=".8"/><rect x="75.0" y="48.5" width="38" height="11" fill="#e3a700"/><ellipse cx="94.0" cy="59.5" rx="19" ry="8.5" fill="#e3a700"/><ellipse cx="94.0" cy="48.5" rx="19" ry="8.5" fill="#ffe27a"/><rect x="135.0" y="48.5" width="38" height="11" fill="#e3a700"/><ellipse cx="154.0" cy="59.5" rx="19" ry="8.5" fill="#e3a700"/><ellipse cx="154.0" cy="48.5" rx="19" ry="8.5" fill="#ffe27a"/><rect x="195.0" y="48.5" width="38" height="11" fill="#e3a700"/><ellipse cx="214.0" cy="59.5" rx="19" ry="8.5" fill="#e3a700"/><ellipse cx="214.0" cy="48.5" rx="19" ry="8.5" fill="#ffe27a"/><rect x="255.0" y="48.5" width="38" height="11" fill="#e3a700"/><ellipse cx="274.0" cy="59.5" rx="19" ry="8.5" fill="#e3a700"/><ellipse cx="274.0" cy="48.5" rx="19" ry="8.5" fill="#ffe27a"/><rect x="39.0" y="75.5" width="38" height="11" fill="#e3a700"/><ellipse cx="58.0" cy="86.5" rx="19" ry="8.5" fill="#e3a700"/><ellipse cx="58.0" cy="75.5" rx="19" ry="8.5" fill="#ffe27a"/><rect x="99.0" y="75.5" width="38" height="11" fill="#e3a700"/><ellipse cx="118.0" cy="86.5" rx="19" ry="8.5" fill="#e3a700"/><ellipse cx="118.0" cy="75.5" rx="19" ry="8.5" fill="#ffe27a"/><rect x="159.0" y="75.5" width="38" height="11" fill="#e3a700"/><ellipse cx="178.0" cy="86.5" rx="19" ry="8.5" fill="#e3a700"/><ellipse cx="178.0" cy="75.5" rx="19" ry="8.5" fill="#ffe27a"/><rect x="219.0" y="75.5" width="38" height="11" fill="#e3a700"/><ellipse cx="238.0" cy="86.5" rx="19" ry="8.5" fill="#e3a700"/><ellipse cx="238.0" cy="75.5" rx="19" ry="8.5" fill="#ffe27a"/></g></svg><figcaption class="cl-tag">LEGO brick, 2×4</figcaption></figure>
-      </div>
-    </div>
     <figure class="pc polaroid lay">
       <div class="sheet" data-torn="3">
         <img src="assets/mayukh.webp" width="512" height="512" alt="Mayukh Mallick, smiling over a plate of chicken rice at a hawker centre in Singapore" />
@@ -374,11 +299,9 @@
     </div>
   </section>
 
-  <svg class="metro" aria-hidden="true"><path class="m-track"/><path class="m-run-s"/><path class="m-run"/><g class="m-stns"></g></svg>
-  <div class="train" aria-hidden="true"></div>
 
   <section class="sec" id="about-me" aria-labelledby="h-me">
-    <h2 class="head hand lay" id="h-me" data-stn>About me<svg class="mark pencil" viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path d="M4 7 C 90 3, 200 11, 296 6"/></svg></h2>
+    <h2 class="pc head lay" id="h-me"><span class="hand">About me</span></h2>
     <div class="pc about lay">
       <div class="sheet" data-torn="6">
         <div>
@@ -415,7 +338,7 @@
   </section>
 
   <section class="sec" id="experience" aria-labelledby="h-exp">
-    <h2 class="head hand lay" id="h-exp" data-stn>Experience<svg class="mark pencil" viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path d="M4 8 C 80 3, 190 11, 296 5"/></svg></h2>
+    <h2 class="pc head lay" id="h-exp"><span class="hand">Experience</span></h2>
     <div class="pc exp lay">
       <div class="sheet" data-torn="6">
         <div class="job">
@@ -459,7 +382,7 @@
   </section>
 
   <section class="sec" id="notes" aria-labelledby="h-notes">
-    <h2 class="head hand lay" id="h-notes" data-stn>Notes from the team<svg class="mark pencil" viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path d="M4 7 C 90 11, 200 3, 296 8"/></svg></h2>
+    <h2 class="pc head lay" id="h-notes"><span class="hand">Notes from the team</span></h2>
     <div class="notes">
       <figure class="pc note y lay">
         <div class="sheet" data-torn="2">
@@ -486,7 +409,7 @@
   </section>
 
   <section class="sec" id="education" aria-labelledby="h-edu">
-    <h2 class="head hand lay" id="h-edu" data-stn>Education<svg class="mark pencil" viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path d="M4 6 C 100 10, 180 4, 296 9"/></svg></h2>
+    <h2 class="pc head lay" id="h-edu"><span class="hand">Education</span></h2>
     <div class="edu">
       <div class="pc card lay">
         <div class="sheet" data-torn="2">
@@ -508,21 +431,10 @@
     </div>
   </section>
 
-  <div class="sec terminus" data-stn><p class="hand">This train terminates here. Thanks for riding.</p></div>
+  <div class="terminus"><p class="pc head end lay"><span class="hand">This line is a loop. Keep scrolling for another lap.</span></p></div>
 
 </main>
-</div>
-<div class="spacer" aria-hidden="true"></div>
 
-<nav class="strip" aria-label="Stops on this page">
-  <ol>
-    <li><a href="#hello">Hello</a></li>
-    <li><a href="#about-me">About</a></li>
-    <li><a href="#experience">Experience</a></li>
-    <li><a href="#notes">Notes</a></li>
-    <li><a href="#education">Education</a></li>
-  </ol>
-</nav>
 
 <div class="cur" id="you" aria-hidden="true"><span class="who">You</span></div>
 
@@ -549,120 +461,6 @@
   const ro = new ResizeObserver((es) => es.forEach((e) => tear(e.target)));
   sheets.forEach((s) => ro.observe(s));
 
-  // the hero's collage tears along the bottom: the coloured face, and the white core a little below it
-  const col = document.querySelector('.collage');
-  const tearCollage = () => {
-    const w = col.offsetWidth, h = col.offsetHeight, rnd = seeded(4241), face = [], core = [];
-    for (let x = w; x > -12; x -= 6 + rnd() * 10) { const y = h - 16 + rnd() * 9; face.push([x, y]); core.push([x, y + 3 + rnd() * 5]); }
-    const poly = (pts) => `polygon(0 0, ${w}px 0, ${pts.map(([x, y]) => `${Math.max(0, x).toFixed(1)}px ${y.toFixed(1)}px`).join(',')})`;
-    col.querySelector('.cl-sheet').style.clipPath = poly(face);
-    col.querySelector('.cl-core').style.clipPath = poly(core);
-  };
-  new ResizeObserver(tearCollage).observe(col);
-
-  // ---------- the page is a paper diorama on one tilted plane ----------
-  // The stage stays fixed; scrolling moves the camera along the plane. The plane tilts about the reading line,
-  // so what you read sits flat and sharp, what's ahead leans away, and what's passed comes towards you.
-  const main = document.querySelector('main'), stage = document.querySelector('.stage'), spacer = document.querySelector('.spacer');
-  const flat = matchMedia('(prefers-reduced-motion: reduce)');
-  const d3 = () => !flat.matches;
-  const READ = .45; // the reading line, as a share of the screen height
-  const yIn = (el) => { let y = 0; for (let n = el; n && n !== main; n = n.offsetParent) y += n.offsetTop; return y; };
-  const tilt = () => (innerWidth <= 880 ? 14 : 22);
-  const place = () => {
-    if (!d3()) { main.style.transform = main.style.transformOrigin = ''; return; }
-    const s = scrollY, o = s + innerHeight * READ;
-    main.style.transformOrigin = `50% ${o}px`;
-    main.style.transform = `translate3d(0, ${-s}px, 0) rotateX(${tilt()}deg)`;
-  };
-  const size = () => {
-    document.documentElement.classList.toggle('d3', d3());
-    spacer.style.height = d3() ? main.offsetHeight + 'px' : '0px';
-    place();
-  };
-
-  // ---------- the metro line: a raised paper strip down the left, a station at each section ----------
-  const metro = main.querySelector('.metro');
-  const track = metro.querySelector('.m-track'), run = metro.querySelector('.m-run'), runS = metro.querySelector('.m-run-s'), stnG = metro.querySelector('.m-stns');
-  const stops = [...main.querySelectorAll('[data-stn]')], hero = main.querySelector('.hero');
-  const secs = [...document.querySelectorAll('.strip a')].map((a) => document.querySelector(a.getAttribute('href')));
-  const lis = [...document.querySelectorAll('.strip li')];
-  let y0 = 0, y1 = 0, len = 0, ys = [], circles = [], k = 1;
-
-  // the train: three paper cars, folded into boxes, standing on the plane and nose first down the line
-  const train = main.querySelector('.train'), CAR = 56, GAP = 6, CARS = 3, TRAIN = CARS * CAR + (CARS - 1) * GAP;
-  train.innerHTML = Array.from({ length: CARS }, (_, i) =>
-    `<div class="car${i ? '' : ' nose'}" style="top:${-(i + 1) * CAR - i * GAP}px"><i class="f-shadow"></i><i class="f-l"></i><i class="f-r"></i><i class="f-back"></i><i class="f-front"></i><i class="f-roof"></i></div>` +
-    (i ? `<i class="coupler" style="top:${-i * CAR - i * GAP}px"></i>` : '')).join('');
-
-  // stopping at stations: as you scroll, the train holds at each station for a stretch, then carries on
-  const DWELL = () => (innerWidth <= 880 ? 110 : 170);
-  const toTrack = (at) => {
-    const D = DWELL(), first = ys[0];
-    let prevRaw = first, prevY = first;
-    for (const y of ys) {
-      if (y <= first) continue;
-      const a = y - D / 2, b = y + D / 2;
-      if (at < a) return prevY + (y - prevY) * Math.max(0, (at - prevRaw) / (a - prevRaw || 1));
-      if (at <= b) return y;
-      prevRaw = b; prevY = y;
-    }
-    return prevY;
-  };
-  const ride = () => {
-    const s = scrollY, max = document.documentElement.scrollHeight - innerHeight;
-    let at = s + innerHeight * (READ + .08);
-    // near the end there's no scroll left to carry the nose on, so ease it into the terminus over the last half screen
-    const left = max - s, ease = Math.max(0, Math.min(1, 1 - left / (innerHeight * .5)));
-    at += Math.max(0, y1 + 1 - (at + left)) * ease;
-    // it waits at the first station to start, its last car still coming out from under the hero
-    const head = Math.max(ys[0], Math.min(y1, toTrack(at)));
-    train.style.transform = `translate3d(0, ${head.toFixed(1)}px, 0) scale(${k})`;
-    const f = Math.max(0, Math.min(1, (head - y0) / (y1 - y0 || 1)));
-    run.style.strokeDashoffset = runS.style.strokeDashoffset = len * (1 - f);
-    circles.forEach((c, i) => c.classList.toggle('on', head >= ys[i] - 2));
-    let cur = 0;
-    secs.forEach((sec, i) => { if (yIn(sec) <= s + innerHeight * READ) cur = i; });
-    if (left <= 4) cur = secs.length - 1;
-    lis.forEach((li, i) => {
-      li.classList.toggle('done', i <= cur);
-      const a = li.firstElementChild;
-      if (i === cur) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
-    });
-  };
-  const layoutLine = () => {
-    const narrow = innerWidth <= 880;
-    const x = parseFloat(getComputedStyle(main).paddingLeft) + (narrow ? 12 : 30);
-    k = narrow ? .75 : 1;
-    train.style.left = x + 'px';
-    // each station sits level with the first line of its name
-    ys = stops.map((el) => { const t = el.querySelector('p') || el; return yIn(t) + parseFloat(getComputedStyle(t).fontSize) * .58; });
-    y0 = hero.offsetHeight + 6; y1 = ys[ys.length - 1];
-    const rnd = seeded(733), pts = [];
-    for (let y = y0, i = 0; y < y1; y += 26, i++) pts.push([x + Math.sin(i * .6) * 1.3 + (rnd() - .5) * 1.4, y]);
-    pts.push([x, y1]);
-    const d = 'M' + pts.map(([px, py]) => `${px.toFixed(1)} ${py.toFixed(1)}`).join(' L');
-    track.setAttribute('d', d); run.setAttribute('d', d); runS.setAttribute('d', d);
-    len = run.getTotalLength(); run.style.strokeDasharray = runS.style.strokeDasharray = len;
-    // stations are paper discs with a thickness; the last is the end of the line, with a bar across it as on a transit map
-    stnG.innerHTML = ys.map((y, i) => (i === ys.length - 1 ? `<path class="s-bar-s" d="M${x - 15.5} ${y + 2.5} L${x + 18.5} ${y + 2.5}"/><path class="s-bar" d="M${x - 17} ${y} L${x + 17} ${y}"/>` : '') +
-      `<circle class="s-side" cx="${x + 1.5}" cy="${y + 2.5}" r="10"/><circle class="s-top" cx="${x}" cy="${y}" r="10"/>`).join('');
-    circles = [...stnG.querySelectorAll('.s-top')];
-    size(); ride();
-  };
-  let tick = 0;
-  addEventListener('scroll', () => { if (!tick) tick = requestAnimationFrame(() => { tick = 0; place(); ride(); }); }, { passive: true });
-  addEventListener('resize', () => { place(); ride(); });
-  flat.addEventListener('change', layoutLine);
-  new ResizeObserver(layoutLine).observe(main);
-  if (document.fonts) document.fonts.ready.then(layoutLine);
-  // the strip's stops: jump the camera, since the plane is moved by script and not by the page's own scroll
-  document.querySelectorAll('.strip a').forEach((a) => a.addEventListener('click', (e) => {
-    const t = document.querySelector(a.getAttribute('href'));
-    if (!t) return;
-    e.preventDefault();
-    scrollTo({ top: t.classList.contains('hero') ? 0 : yIn(t) - innerHeight * .22, behavior: flat.matches ? 'auto' : 'smooth' });
-  }));
 
   // marks: measure each stroke as drawn on screen (the svg stretches), so it can draw itself on
   const measure = () => document.querySelectorAll('.mark path').forEach((p) => {
@@ -687,6 +485,11 @@
     document.documentElement.addEventListener('pointerleave', () => { you.style.opacity = 0; });
   }
 })();
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js"}}</script>
+<script type="module">
+  // the island loads after the page; if it can't (no WebGL, or the library doesn't arrive), the page lays out without it
+  import('./about3d.js?v=20261231solid').catch(() => document.documentElement.classList.remove('w3d'));
 </script>
 <script src="chrome.js?v=20261231bar"></script>
 </body>
