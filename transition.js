@@ -48,12 +48,26 @@
     <div class="pt-sheet"><p class="pt-j"></p></div>`;
   const svg = pt.querySelector('svg'), ink = pt.querySelector('.pt-ink'), fill = pt.querySelector('.pt-fill');
   const sheet = pt.querySelector('.pt-sheet'), joke = pt.querySelector('.pt-j');
-  // the joke the last page showed while it left carries over, so it gets its full three seconds
+  // the words ink in one by one, light grey to pencil, so the joke itself is the progress bar;
+  // it finishes a beat before the sheet leaves
+  const SWEEP = HOLD - 500;
+  let text = '';
+  const say = (t, since) => {
+    text = t; joke.textContent = '';
+    const words = t.split(' '), gone = Date.now() - since;
+    words.forEach((w, i) => {
+      const s = document.createElement('span');
+      s.textContent = w;
+      s.style.animationDelay = Math.round((i / words.length) * SWEEP - gone) + 'ms';
+      joke.append(s, i < words.length - 1 ? ' ' : '');
+    });
+  };
+  // the joke the last page showed while it left carries over, sweep and all, so it gets its full three seconds
   let shown = Date.now();
   try {
     const was = JSON.parse(read('pt-now') || 'null');
-    if (was && Date.now() - was.t < 6000) { joke.textContent = was.j; shown = was.t; } else joke.textContent = pick();
-  } catch (e) { joke.textContent = pick(); }
+    if (was && Date.now() - was.t < 6000) { shown = was.t; say(was.j, shown); } else say(pick(), shown);
+  } catch (e) { say(pick(), shown); }
   store('pt-now');
   document.body.prepend(pt);
 
@@ -146,12 +160,14 @@
     if (url.pathname === location.pathname && url.search === location.search) return; // same page, maybe a hash
     e.preventDefault();
     going = true;
-    joke.textContent = pick();
+    const next = pick();
+    joke.textContent = '';
     scribble(); at(0); sheet.style.opacity = 0;
     pt.classList.remove('off'); pt.classList.add('busy');
     play(0, 1, 640, null, () => {
-      sheet.style.opacity = 1;
-      store('pt-now', JSON.stringify({ j: joke.textContent, t: Date.now() }));
+      const now = Date.now();
+      say(next, now); sheet.style.opacity = 1;
+      store('pt-now', JSON.stringify({ j: text, t: now }));
       setTimeout(() => { location.href = url.href; }, FPS * 2);
     });
   });
