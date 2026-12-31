@@ -111,3 +111,35 @@ if (IS_MOBILE && bar) {
   if (mc) mc.addEventListener('click', () => { setOpen(false); contactBtn.click(); });
   document.addEventListener('pointerdown', (e) => { if (menu.classList.contains('open') && !e.target.closest('.menu, .ham')) setOpen(false); });
 }
+
+// ---------- page scrollbar: a thumb that floats over the page, so there's no track or gutter ----------
+(() => {
+  if (!matchMedia('(pointer: fine)').matches) return;
+  const root = document.documentElement, bar = document.createElement('div');
+  bar.className = 'sbar'; bar.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(bar);
+  let h = 0, room = 0, max = 0, raf = 0;
+  const place = () => {
+    raf = 0;
+    const vh = innerHeight; max = root.scrollHeight - vh;
+    bar.classList.toggle('on', max > 2);
+    if (max <= 2) return;
+    h = Math.max(36, vh * vh / root.scrollHeight); room = vh - h - 6;
+    bar.style.height = h + 'px';
+    bar.style.transform = `translateY(${(3 + room * Math.min(1, Math.max(0, scrollY / max))).toFixed(1)}px)`;
+  };
+  const ask = () => { if (!raf) raf = requestAnimationFrame(place); };
+  addEventListener('scroll', ask, { passive: true });
+  addEventListener('resize', ask);
+  addEventListener('load', ask);
+  new ResizeObserver(ask).observe(document.body);
+  place();
+  // drag it like the real one
+  bar.addEventListener('pointerdown', (e) => {
+    e.preventDefault(); bar.setPointerCapture(e.pointerId); bar.classList.add('drag');
+    const y0 = e.clientY, s0 = scrollY;
+    const move = (m) => scrollTo({ top: s0 + (m.clientY - y0) / room * max, behavior: 'instant' });
+    const up = () => { bar.classList.remove('drag'); bar.removeEventListener('pointermove', move); bar.removeEventListener('pointerup', up); bar.removeEventListener('pointercancel', up); };
+    bar.addEventListener('pointermove', move); bar.addEventListener('pointerup', up); bar.addEventListener('pointercancel', up);
+  });
+})();
