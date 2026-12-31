@@ -13,7 +13,7 @@
     'Every LEGO build starts as a pile of bricks. So do pages.',
     'Mario jumps. This page just loads. Equally heroic.',
   ];
-  const HOLD = 2600; // how long a joke stays up, counted from when it first shows
+  const HOLD = 3600; // how long a joke stays up, counted from when it first shows
   const store = (k, v) => { try { v === undefined ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, v); } catch (e) { /* private mode */ } };
   const read = (k) => { try { return sessionStorage.getItem(k); } catch (e) { return null; } };
   const pick = () => {
