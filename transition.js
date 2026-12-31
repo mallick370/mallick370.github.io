@@ -12,6 +12,10 @@
     'Ted would bring biscuits. I brought a page.',
     'Every LEGO build starts as a pile of bricks. So do pages.',
     'Mario jumps. This page just loads. Equally heroic.',
+    'How hard can it be? This page is finding out.',
+    'Some say this page loads itself. All we know is, it’s nearly here.',
+    'POWERRR. Well, a bit. This page is on its way.',
+    'Through Gambon, and over the line. Nearly there.',
   ];
   const HOLD = 3600; // how long a joke stays up, counted from when it first shows
   const store = (k, v) => { try { v === undefined ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, v); } catch (e) { /* private mode */ } };
