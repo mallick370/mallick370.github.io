@@ -19,7 +19,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Host+Grotesk:wght@400..600&family=Fragment+Mono&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/mayukh.webp">
 <link rel="stylesheet" href="chrome.css?v=20261231c">
-<link rel="stylesheet" href="sketchbook.css?v=20261231c">
+<link rel="stylesheet" href="sketchbook.css?v=20261231d">
 <link rel="stylesheet" href="header.css?v=20261231c">
 <link rel="stylesheet" href="transition.css?v=20261231b">
 </head>
@@ -217,13 +217,13 @@
     </div>
 
     <!-- screen-space layer: selection, marquee and the presenter's cursor -->
-    <div class="ov" aria-hidden="true">
-      <div class="sel" id="sel"><i></i><i></i><i></i><i></i><span class="dims" id="dims"></span></div>
-      <div class="marq" id="marq"></div>
+    <div class="ov">
+      <div class="sel" id="sel" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="dims" id="dims"></span></div>
+      <div class="marq" id="marq" aria-hidden="true"></div>
       <div class="cur" id="cur">
-        <svg viewBox="0 0 20 22"><path d="M2.5 2.2 17 10.4l-6.6 1.5-3.4 6.3z"/></svg>
-        <span class="who">Mayukh</span>
-        <span class="chat" id="chat"></span>
+        <svg viewBox="0 0 20 22" aria-hidden="true"><path d="M2.5 2.2 17 10.4l-6.6 1.5-3.4 6.3z"/></svg>
+        <span class="who" aria-hidden="true">Mayukh</span>
+        <span class="chat" id="chat"><span class="say" id="chatSay" aria-hidden="true"></span><a class="chat-go" id="chatGo" href="" hidden>Read the case study <span aria-hidden="true">→</span></a></span>
       </div>
     </div>
   </div>
@@ -289,6 +289,6 @@
 </template>
 
 <script src="chrome.js?v=20261231c"></script>
-<script src="sketchbook.js?v=20261231c"></script>
+<script src="sketchbook.js?v=20261231d"></script>
 </body>
 </html>

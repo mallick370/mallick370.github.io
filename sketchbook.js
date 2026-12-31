@@ -19,7 +19,7 @@
   const scene = $('#scene'), desk = $('#desk'), cover = $('#cover'), band = $('#band'), hint = $('#hint');
   const shadeR = $('#shadeR'), shF = $('#shF'), shB = $('#shB');
   const cv = $('#cv'), world = $('#world'), ink = $('#ink');
-  const sel = $('#sel'), dims = $('#dims'), marq = $('#marq'), cur = $('#cur'), chat = $('#chat');
+  const sel = $('#sel'), dims = $('#dims'), marq = $('#marq'), cur = $('#cur'), chat = $('#chat'), chatSay = $('#chatSay'), chatGo = $('#chatGo');
   const track = $('#track'), zoomEl = $('#zoom'), followBtn = $('#followBtn'), followTxt = $('#followTxt');
   const lpList = $('#lpList'), rpName = $('#rpName'), rpW = $('#rpW'), rpH = $('#rpH'), rpTitle = $('#rpTitle'), rpDl = $('#rpDl'), rpLink = $('#rpLink');
   const nowName = $('#nowName'), nowIdx = $('#nowIdx'), clearBtn = $('#clearInk');
@@ -43,6 +43,9 @@
     notes: { t: 'Comments', rows: [['Keying Bi', 'Director of Design, Harness'], ['June Hong', 'Senior Manager, Harness'], ['Jyoti Bansal', 'CEO, Harness']], link: ['about.html', 'About me'] },
     hi: { t: 'Contact', rows: [['Email', 'mallick370@gmail.com'], ['Based in', 'Bengaluru, India']], link: ['mailto:mallick370@gmail.com', 'Write to me'] },
   };
+
+  // the four projects: their bubbles and pictures lead to the case study
+  const CASE = { ads: 1, cat: 1, cde: 1, lit: 1 };
 
   // stops of the tour; m: the same stop split into closer views for tall, narrow screens
   const STOPS = [
@@ -216,11 +219,19 @@
     cur.style.transform = `translate(${tx + cwx * s}px, ${ty + cwy * s}px)`;
     const near = Math.hypot(gx - cwx, gy - cwy) * s < 24;
     const say = settled && near && alpha > .95 ? st.chat : '';
-    if (say && chat.textContent !== say) { chat.classList.remove('show'); chat.textContent = say; void chat.offsetWidth; }
+    if (say && chatSay.textContent !== say) {
+      // on a project, the bubble also offers its case study
+      const go = CASE[st.info];
+      chat.classList.remove('show'); chatSay.textContent = say;
+      chatGo.hidden = !go;
+      if (go) { chatGo.href = INFO[st.info].link[0]; chatGo.setAttribute('aria-label', `Read the ${INFO[st.info].t} case study`); }
+      void chat.offsetWidth;
+    }
     chat.classList.toggle('show', !!say);
+    chatGo.tabIndex = say ? 0 : -1;
     // the chat bubble opens to the left when it would run off the screen
     const csx = tx + cwx * s;
-    if (chat.textContent) {
+    if (chatSay.textContent) {
       // keep the bubble inside the visible canvas: between the panels, above the dock
       const L = (vw >= 1100 ? 240 : 0) + 12, R = vw - (vw >= 1280 ? 248 : 0) - 12, B = vh - 76;
       const csy = ty + cwy * s, cw = chat.offsetWidth, ch = chat.offsetHeight;
@@ -321,6 +332,15 @@
   const clearPicks = () => $$('.picked', world).forEach(x => x.classList.remove('picked'));
   const view = () => { const A = area(), b = toScreen(cam || fits[0], A); return { s: b.s * uz, tx: b.tx * uz + ux, ty: b.ty * uz + uy }; };
 
+  // a picture in a project opens that project's case study, through the page transition
+  const caseLink = (n) => n && n.matches('.fr') && n.closest('.sec')?.querySelector('.sec-link');
+  $$('.sec .fr', world).forEach(f => caseLink(f) && f.classList.add('go'));
+  const openCase = (n) => { const a = caseLink(n); if (a) a.click(); return !!a; };
+  // touch never starts a drag, so a tap on a picture arrives as a plain click
+  let lastPT = 'mouse';
+  addEventListener('pointerdown', (e) => { lastPT = e.pointerType; }, true);
+  world.addEventListener('click', (e) => { if ((e.pointerType || lastPT) === 'touch') openCase(e.target.closest('.fr')); });
+
   let drag = null;
   cv.addEventListener('pointerdown', (e) => {
     if (e.pointerType === 'touch' || !body.classList.contains('cnv')) return;
@@ -374,6 +394,7 @@
       marq.style.display = 'none';
       if (!drag.moved) {
         const hit = drag.target.closest && drag.target.closest('.fr, .sticky, .cmt');
+        if (openCase(hit)) { drag = null; return; }
         manual = hit ? { el: hit, cam: active } : null;
         lastInfo = '';
       }

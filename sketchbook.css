@@ -300,7 +300,19 @@ body.cnv .cv { visibility: visible; }
   background: var(--me); color: #fff; font: 500 14px/1.35 var(--font); opacity: 0; transform: translateY(-4px) scale(.96); transform-origin: 0 0;
   transition: opacity .2s, transform .25s cubic-bezier(.3,.7,.2,1);
 }
-.cur .chat.show { opacity: 1; transform: none; }
+.cur .chat.show { opacity: 1; transform: none; pointer-events: auto; }
+.cur .say { display: block; }
+.chat-go {
+  display: inline-flex; align-items: center; gap: 6px; margin: 8px 0 2px; padding: 6px 12px; border-radius: 980px;
+  background: #fff; color: var(--me); font: 600 13px/1.2 var(--font); text-decoration: none; transition: transform .1s ease-out;
+}
+.chat-go[hidden] { display: none; }
+.chat-go:active { transform: scale(.97); }
+.chat-go:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.fr.go { cursor: pointer; }
+.cv.t-hand .fr.go { cursor: inherit; }
+.cv.t-pen .fr.go { cursor: inherit; }
+@media (hover: hover) { .cv:not(.t-hand):not(.t-pen) .fr.go:hover { outline: calc(2px * var(--inv)) solid var(--blue); } }
 .cur.flip .chat { left: auto; right: 2px; border-radius: 14px 3px 14px 14px; transform-origin: 100% 0; }
 .cur.up .chat { top: auto; bottom: 26px; border-radius: 14px 14px 14px 3px; transform-origin: 0 100%; }
 .cur.up.flip .chat { border-radius: 14px 14px 3px 14px; transform-origin: 100% 100%; }
