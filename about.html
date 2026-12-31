@@ -14,7 +14,7 @@
 <link rel="preload" as="image" href="assets/mayukh.webp">
 <link rel="stylesheet" href="chrome.css?v=20261231bar2" />
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="header.css?v=20261231face">
+<link rel="stylesheet" href="header.css?v=20261231res">
 <link rel="stylesheet" href="transition.css?v=20261231mid">
 <style>
   /* ---------- About: a collage of paper on the sketchbook's desk ---------- */
@@ -147,7 +147,7 @@
     background: linear-gradient(180deg, rgba(255,255,255,.3), rgba(255,255,255,0) 28%), linear-gradient(172deg, rgba(0,0,0,0) 72%, rgba(60,40,10,.06)), var(--c); }
   .note.y { --c: #ffe46e; --r: -1.5deg; } .note.p { --c: #ffc7cf; --r: 1.5deg; } .note.b { --c: #c4e2ff; --r: -1.5deg; }
   .note .tape { left: 50%; top: -12px; margin-left: -48px; transform: rotate(-2deg); }
-  .note blockquote { margin: 0; font-size: 27px; line-height: 1.2; }
+  .note blockquote { margin: 0; font-size: 20px; line-height: 1.45; font-weight: 500; }
   .note figcaption { display: flex; align-items: center; gap: 14px; }
   .av { flex: none; display: block; width: 44px; height: 44px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px rgba(255,255,255,.7); }
   .note figcaption span { display: flex; flex-direction: column; gap: 3px; font-size: 14px; line-height: 1.3; color: rgba(38,34,28,.74); }
@@ -246,7 +246,7 @@
     .notes, .edu { grid-template-columns: minmax(0, 1fr); gap: 36px; }
     .note.p, .note.b, .card + .card { margin-top: 0; }
     .note .sheet { min-height: 0; }
-    .note blockquote { font-size: 25px; }
+    .note blockquote { font-size: 19px; }
     .card .sheet { padding-left: 24px; padding-right: 24px; }
   }
 </style>
@@ -276,11 +276,11 @@
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   if (!location.hash) addEventListener('pageshow', (e) => { if (!e.persisted) scrollTo(0, 0); });
 </script>
-<script src="transition.js?v=20261231tg"></script>
+<script src="transition.js?v=20261231back"></script>
 
 <header class="sh" data-tone="fixed">
   <a class="sh-home" href="index.html" aria-label="Mayukh Mallick, home"><img class="sh-mark" src="assets/mayukh-mark.jpg" alt="" width="24" height="24"><span class="sh-path"><span class="sh-name">Mayukh Mallick</span><span class="sh-sep" aria-hidden="true">/</span><span class="sh-here">About</span></span></a>
-  <div class="sh-r"><nav class="sh-nav" aria-label="Site"><a href="index.html#work">Work</a><a href="about.html" class="sh-opt" aria-current="page">About</a><a href="https://drive.google.com/file/d/1-JZFGbHOA5dz-EjMepoAYr3hyfAK_iZG/view?usp=sharing" class="sh-opt" target="_blank" rel="noopener">Resume</a></nav><button class="snd" type="button" aria-pressed="true" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path class="spk" d="M3 7.5h3l4-3.5v12l-4-3.5H3z"/><path class="on" d="M13 7a4 4 0 0 1 0 6M15.2 4.8a7 7 0 0 1 0 10.4"/><path class="off" d="M13.5 7.5l5 5M18.5 7.5l-5 5"/></svg><span>Chimes</span></button><button class="sh-cta" id="contactBtn" type="button">Get in touch</button></div>
+  <div class="sh-r"><nav class="sh-nav" aria-label="Site"><a href="index.html#work">Work</a><a href="about.html" class="sh-opt" aria-current="page">About</a><a href="https://drive.google.com/file/d/1-JZFGbHOA5dz-EjMepoAYr3hyfAK_iZG/view?usp=sharing" target="_blank" rel="noopener">Resume</a></nav><button class="snd" type="button" aria-pressed="true" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path class="spk" d="M3 7.5h3l4-3.5v12l-4-3.5H3z"/><path class="on" d="M13 7a4 4 0 0 1 0 6M15.2 4.8a7 7 0 0 1 0 10.4"/><path class="off" d="M13.5 7.5l5 5M18.5 7.5l-5 5"/></svg><span>Chimes</span></button><button class="sh-cta" id="contactBtn" type="button"><span class="sh-cta-l">Get in touch</span><span class="sh-cta-s">Contact</span></button></div>
 </header>
 
 <canvas class="world" id="world" aria-hidden="true"></canvas>
@@ -311,7 +311,7 @@
       <div class="sheet" data-torn="6">
         <div>
           <h3>A different way of seeing. A thoughtful way of designing.</h3>
-          <p>I’m a Senior Product Designer at Aurasell, based in Bengaluru. I like problems with too many moving parts. I find the pattern, untangle it, and hand back something that feels simple. Think Batman’s detective work, minus the cape.</p>
+          <p>I’m a Senior Product Designer at Aurasell, based in Bengaluru. I like problems with too many moving parts. I find the pattern, untangle it, and hand back something that feels simple.</p>
           <p>I’m autistic, and I’ve always wanted to know how things fit together. Off the clock, that means trains, public transport, LEGO and collecting Hot Wheels. Different hobbies, same question: how does this work?</p>
           <p>Ted Lasso says be curious, not judgmental. I’d add one step: be curious, then make it easier. That’s the job.</p>
         </div>
@@ -391,21 +391,21 @@
     <div class="notes">
       <figure class="pc note y lay">
         <div class="sheet" data-torn="2">
-          <blockquote class="hand">“Mayukh led the delivery of large-scale initiatives such as IDP 2.0, IDP Catalog, and the SSEM NAB prototype, which directly contributed to securing the $****** million deal.”</blockquote>
+          <blockquote>“Mayukh led the delivery of large-scale initiatives such as IDP 2.0, IDP Catalog, and the SSEM NAB prototype, which directly contributed to securing the $[undisclosed] million deal.”</blockquote>
           <figcaption><img class="av" src="assets/people/keying-bi.jpg" alt="" width="44" height="44" loading="lazy"><span><b>Keying Bi</b>Director of Design, Harness</span></figcaption>
         </div>
         <i class="tape" aria-hidden="true"></i>
       </figure>
       <figure class="pc note p lay" style="--d:.1s">
         <div class="sheet" data-torn="2">
-          <blockquote class="hand">“Mayukh consistently brings bold, forward-thinking ideas that challenge convention.”</blockquote>
+          <blockquote>“Mayukh consistently brings bold, forward-thinking ideas that challenge convention.”</blockquote>
           <figcaption><img class="av" src="assets/people/june-hong.jpg" alt="" width="44" height="44" loading="lazy"><span><b>June Hong</b>Senior Manager, Harness</span></figcaption>
         </div>
         <i class="tape" aria-hidden="true"></i>
       </figure>
       <figure class="pc note b lay" style="--d:.2s">
         <div class="sheet" data-torn="2">
-          <blockquote class="hand">“Mayukh jumped in as a subject matter expert to help design and deliver the Chaos Engineering module and also helped shipping multiple Litmus projects. He’s humble, proactive and always thinking of how we can improve on what we did yesterday.”</blockquote>
+          <blockquote>“Mayukh jumped in as a subject matter expert to help design and deliver the Chaos Engineering module and also helped shipping multiple Litmus projects. He’s humble, proactive and always thinking of how we can improve on what we did yesterday.”</blockquote>
           <figcaption><img class="av" src="assets/people/jyoti-bansal.jpg" alt="" width="44" height="44" loading="lazy"><span><b>Jyoti Bansal</b>CEO, Harness, naming Mayukh a 2023 top performer</span></figcaption>
         </div>
         <i class="tape" aria-hidden="true"></i>
