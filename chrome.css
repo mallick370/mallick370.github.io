@@ -142,3 +142,7 @@ html.mobile .ham { display: flex; flex-direction: column; align-items: center; j
 .menu .on { background: var(--chrome-select); color: #fff; }
 .menu-help { margin: 6px 6px 4px; padding-top: 10px; border-top: 1px solid var(--chrome-line); font-size: 12px; font-weight: 500; line-height: 1.5; color: var(--chrome-muted); white-space: normal; }
 .menu-help kbd { background: var(--chrome-chip); padding: 1px 5px; border-radius: 4px; font-family: inherit; }
+
+/* ---------- no visible scrollbars: everything still scrolls by wheel, trackpad, touch and keys ---------- */
+html, * { scrollbar-width: none; }
+html::-webkit-scrollbar, *::-webkit-scrollbar { display: none; width: 0; height: 0; }
