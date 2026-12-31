@@ -48,20 +48,32 @@
     <div class="pt-sheet"><p class="pt-j"></p></div>`;
   const svg = pt.querySelector('svg'), ink = pt.querySelector('.pt-ink'), fill = pt.querySelector('.pt-fill');
   const sheet = pt.querySelector('.pt-sheet'), joke = pt.querySelector('.pt-j');
-  // the words ink in one by one, light grey to pencil, so the joke itself is the progress bar;
-  // it finishes a beat before the sheet leaves
+  // the joke is the progress bar: one ink front sweeps left to right through every word at a steady
+  // speed, line by line, and finishes a beat before the sheet leaves. Each word fills for a share of
+  // the time equal to its share of the text's width, so a long word never rushes and a short one never waits.
   const SWEEP = HOLD - 500;
-  let text = '';
-  const say = (t, since) => {
-    text = t; joke.textContent = '';
-    const words = t.split(' '), gone = Date.now() - since;
+  let text = '', since = 0;
+  const time = () => {
+    const words = [...joke.children], widths = words.map((w) => w.offsetWidth), total = widths.reduce((a, b) => a + b, 0) || 1;
+    const gone = Date.now() - since;
+    let at = 0;
     words.forEach((w, i) => {
-      const s = document.createElement('span');
-      s.textContent = w;
-      s.style.animationDelay = Math.round((i / words.length) * SWEEP - gone) + 'ms';
-      joke.append(s, i < words.length - 1 ? ' ' : '');
+      const d = widths[i] / total * SWEEP;
+      w.style.animationDuration = Math.round(d) + 'ms';
+      w.style.animationDelay = Math.round(at - gone) + 'ms';
+      at += d;
     });
   };
+  const say = (t, from) => {
+    text = t; since = from; joke.textContent = '';
+    t.split(' ').forEach((w, i, all) => {
+      const s = document.createElement('span');
+      s.textContent = w;
+      joke.append(s, i < all.length - 1 ? ' ' : '');
+    });
+    time();
+  };
+  if (document.fonts) document.fonts.ready.then(() => { if (text) time(); }); // re-measure once the real font is in
   // the joke the last page showed while it left carries over, sweep and all, so it gets its full three seconds
   let shown = Date.now();
   try {
@@ -70,6 +82,7 @@
   } catch (e) { say(pick(), shown); }
   store('pt-now');
   document.body.prepend(pt);
+  time(); // now it has a width to measure
 
   // one scribble: a zig-zag of loose curves, top to bottom and back, left to right, wide enough to cover.
   // Each frame redraws it with a little jitter, the pencil outline separately from the paper, so it boils.
