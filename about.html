@@ -73,6 +73,23 @@
   .role { margin: 36px 0 0; font-size: 22px; line-height: 1.3; font-weight: 500; }
   .loc { margin: 6px 0 0; font-size: 18px; line-height: 1.4; color: var(--muted); }
 
+
+  /* ---------- the hero's collage: handmade paper cut into the things I collect and ride ---------- */
+  /* LEGO, a Hot Wheels loop, a railway in crayon and a metro line, on cobalt paper torn along the bottom */
+  .hero { position: relative; isolation: isolate; }
+  .hero > .pc { z-index: 1; }
+  .collage { position: absolute; top: 0; bottom: 0; left: 50%; width: 100vw; margin-left: -50vw; z-index: 0; pointer-events: none; }
+  .cl-core { position: absolute; inset: 0; background: #f4ede0; }   /* the paper's white core, seen where it tore */
+  .cl-sheet { position: absolute; inset: 0; overflow: hidden; }
+  .cl-base { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .clp { position: absolute; display: block; height: auto; overflow: visible; }
+  .cl-blob-a { left: -8%; top: 15%; width: min(46vw, 640px); }
+  .cl-blob-b { right: -6%; bottom: -10%; width: min(42vw, 600px); }
+  .cl-rail { left: -2%; bottom: -4%; width: min(60vw, 860px); }
+  .cl-loop { right: -2%; bottom: 3%; width: min(32vw, 460px); --r: -4deg; }
+  .cl-metro { right: 4%; top: 11%; width: clamp(170px, 24vw, 380px); }
+  .cl-lego { left: 5%; top: 10%; width: clamp(120px, 15vw, 230px); --r: -14deg; }
+
   /* ---------- section titles: written in pencil on the desk ---------- */
   .sec { padding: 72px 0; }
   .head { position: relative; display: inline-block; margin: 0 0 44px 6px; font-size: 64px; line-height: 1; }
@@ -120,7 +137,7 @@
   .note .tape { left: 50%; top: -12px; margin-left: -48px; transform: rotate(-2deg); }
   .note blockquote { margin: 0; font-size: 27px; line-height: 1.2; }
   .note figcaption { display: flex; align-items: center; gap: 14px; }
-  .av { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--a); color: #fff; font: 600 16px/1 var(--font); font-style: normal; }
+  .av { flex: none; display: block; width: 44px; height: 44px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px rgba(255,255,255,.7); }
   .note figcaption span { display: flex; flex-direction: column; gap: 3px; font-size: 14px; line-height: 1.3; color: rgba(38,34,28,.74); }
   .note figcaption b { font-size: 16px; font-weight: 600; color: var(--ink); }
 
@@ -162,7 +179,13 @@
   }
   @media (max-width: 880px) {
     .wrap { padding: 0 20px; }
-    .hero { grid-template-columns: minmax(0, 1fr); gap: 44px; padding: 96px 0 40px; min-height: 0; }
+    .hero { grid-template-columns: minmax(0, 1fr); gap: 80px; padding: 150px 0 150px; min-height: 0; }
+    .cl-lego { left: 5%; top: 62px; width: 112px; }
+    .cl-metro { right: 4%; top: 58px; width: 150px; }
+    .cl-blob-a { left: -30%; top: 30%; width: 90vw; }
+    .cl-blob-b { right: -30%; bottom: 2%; width: 90vw; }
+    .cl-rail { left: -20%; bottom: 3%; width: 120vw; }
+    .cl-loop { right: -14%; bottom: 4%; width: 80vw; }
     .polaroid { width: min(100%, 380px); margin: 0 auto; }
     .polaroid figcaption { font-size: 25px; }
     .name .sheet { padding: 40px 30px 36px; }
@@ -204,6 +227,19 @@
     <feComposite in="SourceGraphic" in2="grain" operator="in" result="wax"/>
     <feDisplacementMap in="wax" in2="tooth" scale="3" xChannelSelector="R" yChannelSelector="G"/>
   </filter>
+  <!-- handmade paper: a deckled, cut edge and a pressed, bumpy surface lit from the top left -->
+  <filter id="paper" x="-4%" y="-4%" width="108%" height="108%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="11" result="lumps"/>
+    <feDisplacementMap in="SourceGraphic" in2="lumps" scale="9" xChannelSelector="R" yChannelSelector="G" result="cut"/>
+    <feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="3" seed="5" result="grain"/>
+    <feDiffuseLighting in="grain" surfaceScale="1.4" lighting-color="#fff" result="lit"><feDistantLight azimuth="225" elevation="60"/></feDiffuseLighting>
+    <feComposite in="lit" in2="cut" operator="arithmetic" k1=".55" k2="0" k3=".5" k4="0"/>
+  </filter>
+  <filter id="paperflat" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="3" seed="9" result="grain"/>
+    <feDiffuseLighting in="grain" surfaceScale="1.4" lighting-color="#fff" result="lit"><feDistantLight azimuth="225" elevation="60"/></feDiffuseLighting>
+    <feComposite in="lit" in2="SourceGraphic" operator="arithmetic" k1=".55" k2="0" k3=".5" k4="0"/>
+  </filter>
 </svg>
 <script>document.documentElement.classList.add('js');</script>
 <script src="transition.js?v=20261231slow"></script>
@@ -216,6 +252,18 @@
 <main class="wrap">
 
   <section class="hero" aria-label="Hello">
+    <div class="collage" aria-hidden="true">
+      <div class="cl-core"></div>
+      <div class="cl-sheet">
+        <svg class="cl-base"><rect width="100%" height="100%" fill="#3358e0" filter="url(#paperflat)"/></svg>
+        <svg class="pc clp cl-blob-a lay" viewBox="0 0 600 600"><path fill="#5d7df0" filter="url(#paper)" d="M300 40 C430 30 560 120 570 260 C580 400 470 560 310 565 C150 570 30 470 35 320 C40 170 170 50 300 40Z"/></svg>
+        <svg class="pc clp cl-blob-b lay" viewBox="0 0 600 400" style="--d:.05s"><path fill="#f3ead6" filter="url(#paper)" d="M60 120 C140 20 330 0 460 50 C580 95 610 250 520 330 C420 410 180 400 90 330 C20 270 10 180 60 120Z"/></svg>
+        <svg class="pc clp cl-rail lay" viewBox="0 0 800 220" style="--d:.15s;filter:none"><g filter="url(#crayon)" fill="none" stroke="#f6efe0"><path stroke-width="44" stroke-dasharray="6 16" d="M0 120 C220 90 420 120 560 170 C660 205 740 240 820 300"/><path stroke-width="5" stroke-linecap="round" d="M0 103 C220 73 420 103 560 153 C660 188 740 223 820 283"/><path stroke-width="5" stroke-linecap="round" d="M0 137 C220 107 420 137 560 187 C660 222 740 257 820 317"/></g></svg>
+        <svg class="pc clp cl-loop lay" viewBox="0 0 700 360" style="--d:.2s"><g filter="url(#paper)" fill="none"><path stroke="#d9560b" stroke-width="46" d="M0 330 C120 330 220 320 300 280 C380 240 420 160 380 100 C340 40 250 60 250 140 C250 220 340 280 460 300 C560 316 640 316 700 312"/><path stroke="#ff7d1f" stroke-width="36" d="M0 330 C120 330 220 320 300 280 C380 240 420 160 380 100 C340 40 250 60 250 140 C250 220 340 280 460 300 C560 316 640 316 700 312"/></g></svg>
+        <svg class="pc clp cl-metro lay" viewBox="0 0 420 320" style="--d:.25s"><g filter="url(#paper)"><path fill="none" stroke="#ff8fb3" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" d="M20 296 L140 296 L250 186 L250 96 L400 96"/><g fill="#fffaf0" stroke="#ff8fb3" stroke-width="7"><circle cx="140" cy="296" r="15"/><circle cx="250" cy="186" r="15"/><circle cx="250" cy="96" r="15"/><circle cx="400" cy="96" r="15"/></g></g></svg>
+        <svg class="pc clp cl-lego lay" viewBox="0 0 260 150" style="--d:.3s"><g filter="url(#paper)"><rect x="6" y="6" width="248" height="138" rx="8" fill="#ffcf33"/><g fill="#e5ad12"><circle cx="43" cy="49" r="21"/><circle cx="103" cy="49" r="21"/><circle cx="163" cy="49" r="21"/><circle cx="223" cy="49" r="21"/><circle cx="43" cy="109" r="21"/><circle cx="103" cy="109" r="21"/><circle cx="163" cy="109" r="21"/><circle cx="223" cy="109" r="21"/></g><g fill="#ffde6b"><circle cx="40" cy="45" r="20"/><circle cx="100" cy="45" r="20"/><circle cx="160" cy="45" r="20"/><circle cx="220" cy="45" r="20"/><circle cx="40" cy="105" r="20"/><circle cx="100" cy="105" r="20"/><circle cx="160" cy="105" r="20"/><circle cx="220" cy="105" r="20"/></g></g></svg>
+      </div>
+    </div>
     <figure class="pc polaroid lay">
       <div class="sheet" data-torn="3">
         <img src="assets/mayukh.webp" width="512" height="512" alt="Mayukh Mallick, smiling over a plate of chicken rice at a hawker centre in Singapore" />
@@ -315,21 +363,21 @@
       <figure class="pc note y lay">
         <div class="sheet" data-torn="2">
           <blockquote class="hand">“Mayukh led the delivery of large-scale initiatives such as IDP 2.0, IDP Catalog, and the SSEM NAB prototype, which directly contributed to securing the $****** million deal.”</blockquote>
-          <figcaption><i class="av" style="--a:#7b61ff" aria-hidden="true">KB</i><span><b>Keying Bi</b>Director of Design, Harness</span></figcaption>
+          <figcaption><img class="av" src="assets/people/keying-bi.jpg" alt="" width="44" height="44" loading="lazy"><span><b>Keying Bi</b>Director of Design, Harness</span></figcaption>
         </div>
         <i class="tape" aria-hidden="true"></i>
       </figure>
       <figure class="pc note p lay" style="--d:.1s">
         <div class="sheet" data-torn="2">
           <blockquote class="hand">“Mayukh consistently brings bold, forward-thinking ideas that challenge convention.”</blockquote>
-          <figcaption><i class="av" style="--a:#0f9d78" aria-hidden="true">JH</i><span><b>June Hong</b>Senior Manager, Harness</span></figcaption>
+          <figcaption><img class="av" src="assets/people/june-hong.jpg" alt="" width="44" height="44" loading="lazy"><span><b>June Hong</b>Senior Manager, Harness</span></figcaption>
         </div>
         <i class="tape" aria-hidden="true"></i>
       </figure>
       <figure class="pc note b lay" style="--d:.2s">
         <div class="sheet" data-torn="2">
           <blockquote class="hand">“Mayukh jumped in as a subject matter expert to help design and deliver the Chaos Engineering module and also helped shipping multiple Litmus projects. He’s humble, proactive and always thinking of how we can improve on what we did yesterday.”</blockquote>
-          <figcaption><i class="av" style="--a:#e0592a" aria-hidden="true">JB</i><span><b>Jyoti Bansal</b>CEO, Harness, naming Mayukh a 2023 top performer</span></figcaption>
+          <figcaption><img class="av" src="assets/people/jyoti-bansal.jpg" alt="" width="44" height="44" loading="lazy"><span><b>Jyoti Bansal</b>CEO, Harness, naming Mayukh a 2023 top performer</span></figcaption>
         </div>
         <i class="tape" aria-hidden="true"></i>
       </figure>
@@ -385,6 +433,17 @@
   };
   const ro = new ResizeObserver((es) => es.forEach((e) => tear(e.target)));
   sheets.forEach((s) => ro.observe(s));
+
+  // the hero's collage tears along the bottom: the coloured face, and the white core a little below it
+  const col = document.querySelector('.collage');
+  const tearCollage = () => {
+    const w = col.offsetWidth, h = col.offsetHeight, rnd = seeded(4241), face = [], core = [];
+    for (let x = w; x > -12; x -= 6 + rnd() * 10) { const y = h - 16 + rnd() * 9; face.push([x, y]); core.push([x, y + 3 + rnd() * 5]); }
+    const poly = (pts) => `polygon(0 0, ${w}px 0, ${pts.map(([x, y]) => `${Math.max(0, x).toFixed(1)}px ${y.toFixed(1)}px`).join(',')})`;
+    col.querySelector('.cl-sheet').style.clipPath = poly(face);
+    col.querySelector('.cl-core').style.clipPath = poly(core);
+  };
+  new ResizeObserver(tearCollage).observe(col);
 
   // marks: measure each stroke as drawn on screen (the svg stretches), so it can draw itself on
   const measure = () => document.querySelectorAll('.mark path').forEach((p) => {
