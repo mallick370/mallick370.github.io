@@ -33,7 +33,7 @@
     <feDisplacementMap in="lead" in2="tooth" scale=".9" xChannelSelector="R" yChannelSelector="G"/>
   </filter>
 </svg>
-<script src="transition.js?v=20261231barrel"></script>
+<script src="transition.js?v=20261231tg"></script>
 
 <!-- top bar: a desk at first, then the file's title bar once the page becomes a canvas -->
 <header class="tb sh" id="tb">
@@ -112,8 +112,24 @@
       <div class="fr paper" id="f-cover" data-name="Cover" data-stop="0" style="left:-1400px;top:0;width:900px;height:1250px"></div>
 
       <!-- 01 -->
-      <section class="sec" id="s-ads" data-stop="2" style="left:0;top:0;width:2600px;height:1700px" aria-labelledby="h-ads">
-        <h2 class="sec-tab" id="h-ads">01 · Aurasell Design System</h2>
+      <section class="sec" id="s-meet" data-stop="2" style="left:0;top:0;width:2600px;height:1700px" aria-labelledby="h-meet">
+        <h2 class="sec-tab" id="h-meet">01 · Meetings and Live Assist</h2>
+        <a class="sec-link" href="meetings-live-assist.html">Open the case study <span aria-hidden="true">↗</span></a>
+        <figure class="fr" id="f-mold" data-name="Problem · The old table" style="left:80px;top:140px;width:773px;height:461px"><img src="assets/work/meetings/old-table.jpg" alt="The old Meetings page in June 2026: a table of one week, with status and recording spelled out in words" width="2400" height="1318" decoding="async"></figure>
+        <figure class="fr" id="f-mnew" data-name="Before the call · The new list" style="left:80px;top:681px;width:773px;height:461px"><video autoplay muted loop playsinline preload="metadata" poster="assets/work/meetings/list-scroll.jpg" aria-label="The new Meetings list scrolling into today, every meeting a card with a picture of its state"><source src="assets/work/meetings/list-scroll.webm" type="video/webm"><source src="assets/work/meetings/list-scroll.mp4" type="video/mp4"></video></figure>
+        <figure class="fr" id="f-mla" data-name="During the call · Live Assist" style="--mat:#000;left:913px;top:140px;width:773px;height:451px"><img src="assets/work/meetings/la-browser-2.jpg" alt="A sales call with the Live Assist panel open over the rep's shared screen" width="1680" height="900" decoding="async"></figure>
+        <figure class="fr" id="f-mq" data-name="During the call · A question" style="--mat:#000;left:913px;top:671px;width:773px;height:406px"><img src="assets/work/meetings/la-question.png" alt="A Live Assist card with the buyer's pricing question and a suggested answer" width="752" height="354" decoding="async"></figure>
+        <figure class="fr" id="f-msig" data-name="After the call · Signals" style="left:1746px;top:140px;width:366px;height:425px"><img src="assets/work/meetings/after-signals.png" alt="The Signals tab after a Semarchy call: meeting interest, express interest and next step, each tied to a time in the recording" width="424" height="512" decoding="async"></figure>
+        <figure class="fr" id="f-mtask" data-name="After the call · Tasks" style="left:2153px;top:140px;width:366px;height:458px"><img src="assets/work/meetings/after-tasks.png" alt="The Tasks tab after the same call: five follow-ups, each with a due date" width="424" height="560" decoding="async"></figure>
+        <figure class="fr" id="f-mass" data-name="After the call · Assist" style="left:1746px;top:680px;width:366px;height:459px"><img src="assets/work/meetings/after-assist.png" alt="The Assist tab after the call: the buyer's question and a competitor card, each with its time" width="424" height="562" decoding="async"></figure>
+        <div class="sticky y" id="st-m1" style="left:296px;top:1230px;width:340px;height:340px;--r:-2deg"><p>From a table of words to a feed of calls</p><span class="by">Before the call</span></div>
+        <div class="sticky b" id="st-m2" style="left:1129px;top:1240px;width:340px;height:340px;--r:2deg"><p>Help while the buyer is still talking</p><span class="by">During the call</span></div>
+        <div class="sticky g" id="st-m3" style="left:1962px;top:1225px;width:340px;height:340px;--r:-3deg"><p>Leave with the signals and the tasks</p><span class="by">After the call</span></div>
+      </section>
+
+      <!-- 02 -->
+      <section class="sec" id="s-ads" data-stop="3" style="left:2900px;top:0;width:2600px;height:1700px" aria-labelledby="h-ads">
+        <h2 class="sec-tab" id="h-ads">02 · Aurasell Design System</h2>
         <a class="sec-link" href="aurasell-design-system.html">Open the case study <span aria-hidden="true">↗</span></a>
         <figure class="fr" id="f-ads" data-name="Design catalog" style="left:80px;top:140px;width:1540px;height:1020px"><img src="assets/work/aurasell-ds/hero.png" alt="The Aurasell design system catalog: One Language, Limitless possibilities" width="2464" height="1632" decoding="async"></figure>
         <figure class="fr" id="f-ads-pil" data-name="Colour, type and components" style="left:1760px;top:140px;width:760px;height:351px"><img src="assets/work/aurasell-ds/pillars.png" alt="The three foundations: colour tokens, typography and components" width="2464" height="1138" decoding="async"></figure>
@@ -126,22 +142,6 @@
           <path d="M2172 1116c34-20 52-48 54-84"/><path d="M2206 1046l20-20 18 22"/>
           <text x="2190" y="1520" class="pen-t">light and dark, same tokens</text>
         </svg>
-      </section>
-
-      <!-- 02 -->
-      <section class="sec" id="s-meet" data-stop="3" style="left:2900px;top:0;width:2600px;height:1700px" aria-labelledby="h-meet">
-        <h2 class="sec-tab" id="h-meet">02 · Meetings and Live Assist</h2>
-        <a class="sec-link" href="meetings-live-assist.html">Open the case study <span aria-hidden="true">↗</span></a>
-        <figure class="fr" id="f-mold" data-name="Problem · The old table" style="left:80px;top:140px;width:773px;height:461px"><img src="assets/work/meetings/old-table.jpg" alt="The old Meetings page in June 2026: a table of one week, with status and recording spelled out in words" width="2400" height="1318" decoding="async"></figure>
-        <figure class="fr" id="f-mnew" data-name="Before the call · The new list" style="left:80px;top:681px;width:773px;height:461px"><video autoplay muted loop playsinline preload="metadata" poster="assets/work/meetings/list-scroll.jpg" aria-label="The new Meetings list scrolling into today, every meeting a card with a picture of its state"><source src="assets/work/meetings/list-scroll.webm" type="video/webm"><source src="assets/work/meetings/list-scroll.mp4" type="video/mp4"></video></figure>
-        <figure class="fr" id="f-mla" data-name="During the call · Live Assist" style="--mat:#000;left:913px;top:140px;width:773px;height:451px"><img src="assets/work/meetings/la-browser-2.jpg" alt="A sales call with the Live Assist panel open over the rep's shared screen" width="1680" height="900" decoding="async"></figure>
-        <figure class="fr" id="f-mq" data-name="During the call · A question" style="--mat:#000;left:913px;top:671px;width:773px;height:406px"><img src="assets/work/meetings/la-question.png" alt="A Live Assist card with the buyer's pricing question and a suggested answer" width="752" height="354" decoding="async"></figure>
-        <figure class="fr" id="f-msig" data-name="After the call · Signals" style="left:1746px;top:140px;width:366px;height:425px"><img src="assets/work/meetings/after-signals.png" alt="The Signals tab after a Semarchy call: meeting interest, express interest and next step, each tied to a time in the recording" width="424" height="512" decoding="async"></figure>
-        <figure class="fr" id="f-mtask" data-name="After the call · Tasks" style="left:2153px;top:140px;width:366px;height:458px"><img src="assets/work/meetings/after-tasks.png" alt="The Tasks tab after the same call: five follow-ups, each with a due date" width="424" height="560" decoding="async"></figure>
-        <figure class="fr" id="f-mass" data-name="After the call · Assist" style="left:1746px;top:680px;width:366px;height:459px"><img src="assets/work/meetings/after-assist.png" alt="The Assist tab after the call: the buyer's question and a competitor card, each with its time" width="424" height="562" decoding="async"></figure>
-        <div class="sticky y" id="st-m1" style="left:296px;top:1230px;width:340px;height:340px;--r:-2deg"><p>From a table of words to a feed of calls</p><span class="by">Before the call</span></div>
-        <div class="sticky b" id="st-m2" style="left:1129px;top:1240px;width:340px;height:340px;--r:2deg"><p>Help while the buyer is still talking</p><span class="by">During the call</span></div>
-        <div class="sticky g" id="st-m3" style="left:1962px;top:1225px;width:340px;height:340px;--r:-3deg"><p>Leave with the signals and the tasks</p><span class="by">After the call</span></div>
       </section>
 
       <!-- 03 -->
@@ -309,7 +309,7 @@
 </template>
 
 <script src="chrome.js?v=20261231tone2"></script>
-<script src="sketchbook.js?v=20261231tg1"></script>
+<script src="sketchbook.js?v=20261231order1"></script>
 <script>if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('video[autoplay]').forEach(v=>{v.removeAttribute('autoplay');v.pause()})</script>
 </body>
 </html>
