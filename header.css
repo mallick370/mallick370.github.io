@@ -22,7 +22,7 @@
 .sh.glass .sh-cta { transition: background-color .35s ease, color .35s ease, transform .1s; }
 .sh a { color: inherit; text-decoration: none; }
 .sh-home { display: flex; align-items: center; gap: 10px; min-width: 0; font-weight: 500; }
-.sh-mark { width: 20px; height: 20px; fill: currentColor; flex: none; }
+.sh-mark { width: 24px; height: 24px; flex: none; border-radius: 50%; object-fit: cover; }
 .sh-path { display: flex; gap: 6px; min-width: 0; white-space: nowrap; }
 .sh-name, .sh-sep { color: var(--sh-dim); }
 .sh-here { overflow: hidden; text-overflow: ellipsis; }

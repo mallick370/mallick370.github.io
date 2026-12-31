@@ -28,7 +28,7 @@ a { color: inherit; }
 }
 body.cnv .tb { background: #fffefc; box-shadow: inset 0 -1px 0 var(--line); }
 .tb-file { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 500; min-width: 0; }
-.tb-mark { width: 20px; height: 20px; fill: var(--ink); flex: none; }
+.tb-mark { width: 24px; height: 24px; flex: none; border-radius: 50%; object-fit: cover; }
 .tb-path { display: flex; gap: 6px; white-space: nowrap; }
 .tb-path .dim, .tb-path .sep { color: var(--muted); }
 .tb-r { display: flex; align-items: center; gap: 8px; }
