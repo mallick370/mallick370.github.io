@@ -1,12 +1,6 @@
 // page transition: load this as the first thing inside <body>, before anything paints
 (() => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const NAMES = {
-    '': 'Sketchbook', 'index.html': 'Sketchbook', 'sketchbook/': 'Sketchbook', 'classic.html': 'The classic site',
-    'about.html': 'About', 'game.html': 'Next Level Hero', 'stats.html': 'Visits',
-    'backstage-catalog.html': 'Backstage Catalog', 'cde.html': 'Cloud Development Environments',
-    'litmus-design-system.html': 'Litmus Design System', 'aurasell-design-system.html': 'Aurasell Design System',
-  };
   // one short joke per wait, each readable in about three seconds; never the same one twice in a row
   const JOKES = [
     'Ted Lasso believes in this page. It’s nearly there.',
@@ -28,10 +22,6 @@
     const j = pool[Math.floor(Math.random() * pool.length)];
     store('pt-last', j);
     return j;
-  };
-  const page = (url) => {
-    const p = url.pathname.replace(/^.*?\/(?=[^/]*\/?$)/, '');
-    return NAMES[p] ?? NAMES[p.replace(/^.*\//, '')] ?? 'Mayukh Mallick';
   };
   const NS = 'http://www.w3.org/2000/svg';
   const NOISE = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E";
@@ -55,10 +45,9 @@
         <path class="pt-fill" stroke="url(#pt-paper)"/>
       </g>
     </svg>
-    <div class="pt-sheet"><p class="pt-k">Mayukh Mallick</p><div><p class="pt-t"></p><p class="pt-j"></p></div></div>`;
+    <div class="pt-sheet"><p class="pt-j"></p></div>`;
   const svg = pt.querySelector('svg'), ink = pt.querySelector('.pt-ink'), fill = pt.querySelector('.pt-fill');
-  const sheet = pt.querySelector('.pt-sheet'), label = pt.querySelector('.pt-t'), joke = pt.querySelector('.pt-j');
-  label.textContent = page(location);
+  const sheet = pt.querySelector('.pt-sheet'), joke = pt.querySelector('.pt-j');
   // the joke the last page showed while it left carries over, so it gets its full three seconds
   let shown = Date.now();
   try {
@@ -157,7 +146,6 @@
     if (url.pathname === location.pathname && url.search === location.search) return; // same page, maybe a hash
     e.preventDefault();
     going = true;
-    label.textContent = page(url);
     joke.textContent = pick();
     scribble(); at(0); sheet.style.opacity = 0;
     pt.classList.remove('off'); pt.classList.add('busy');
