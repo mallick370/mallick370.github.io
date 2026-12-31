@@ -6,6 +6,14 @@
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const ease = (t) => 1 - Math.pow(1 - t, 3);
 
+  // ---------- arrive at the top: no restored scroll on reload, no leftover chapter hash ----------
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  const nav = performance.getEntriesByType('navigation')[0];
+  if (!location.hash || (nav && nav.type === 'reload')) {
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    scrollTo({ top: 0, behavior: 'instant' });
+  }
+
   // ---------- arrive: fade up once, the first time a block is on screen ----------
   const rv = new IntersectionObserver((es) => es.forEach((e) => {
     if (e.isIntersecting) { e.target.classList.add('in'); rv.unobserve(e.target); }
