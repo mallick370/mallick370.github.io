@@ -4,36 +4,46 @@
    Light by default; a page can opt into the dark theme with body.dark. */
 
 :root {
-  --bg: #fff;
-  --alt: #f5f5f7;
+  --bg: #fbfaf6;
+  --alt: #f3f0e8;
   --card: #fff;
   --ink: #1d1d1f;
-  --ink-2: #6e6e73;
-  --line: #d2d2d7;
-  --frost: rgba(255, 255, 255, .72);
+  --ink-2: #68686d;
+  --line: #d6d2c8;
+  --frost: rgba(251, 250, 246, .74);
   --paper: #fff;
   --acc: #0066cc;
   --gut: max(22px, calc((100vw - 980px) / 2));
   --wide: min(1260px, calc(100vw - 44px));
   --font: Figtree, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
   --ease: cubic-bezier(.2, .7, .15, 1);
+  /* paper: a fine tooth of dark specks; the warmer sheet adds the sketchbook dot grid */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .24 0 0 0 0 .2 0 0 0 0 .14 -.5 0 0 0 .3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  --dots: radial-gradient(circle, rgba(70, 58, 38, .17) 1px, transparent 1.5px);
+  --grid: rgba(90, 72, 44, .075);
+  --fibre: #fff;
 }
 body.dark {
-  --bg: #000;
-  --alt: #161617;
-  --card: #1d1d1f;
+  /* a graphite board instead of black: chalky light specks */
+  --bg: #1c1b19;
+  --alt: #252422;
+  --card: #2b2a27;
   --ink: #f5f5f7;
   --ink-2: #a1a1a6;
-  --line: #424245;
-  --frost: rgba(22, 22, 23, .72);
+  --line: #45433f;
+  --frost: rgba(28, 27, 25, .76);
   --paper: #f5f5f7;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 .96 .38 0 0 0 -.16'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  --dots: radial-gradient(circle, rgba(255, 255, 255, .07) 1px, transparent 1.5px);
+  --grid: rgba(255, 255, 255, .045);
+  --fibre: #4a4844;
 }
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 92px; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body.cs {
-  margin: 0; background: var(--bg); color: var(--ink);
+  margin: 0; background: var(--bg) var(--grain); color: var(--ink);
   font: 400 17px/1.47 var(--font); letter-spacing: -.01em; font-synthesis-weight: none;
   -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
 }
@@ -72,7 +82,25 @@ a { color: inherit; }
 /* ---------- section scaffolding ---------- */
 main { display: block; }
 .ch { position: relative; padding: clamp(96px, 11vw, 160px) 0; scroll-margin-top: 52px; }
-.ch.alt { background: var(--alt); }
+.ch.alt { background: var(--grain), var(--dots) 0 0 / 24px 24px, var(--alt); }
+
+/* ---------- paper: where two sheets meet, the top one shows a torn edge ---------- */
+.rip::before {
+  content: ""; position: absolute; left: 0; right: 0; top: -9px; height: 14px; z-index: 1; pointer-events: none;
+  background: var(--rip) repeat-x 0 0 / 480px 14px;
+}
+/* ---------- tear: the sheet above rips open across the middle and pulls apart to show the next one ---------- */
+.torn { --pad: clamp(96px, 11vw, 160px); padding-top: 0; scroll-margin-top: calc(-1 * var(--tear-d, 55svh) - 92px); }
+.torn.tight, .torn.stm { --pad: 0px; }
+.tear {
+  position: sticky; top: 0; z-index: 6; height: 100svh; overflow: hidden; pointer-events: none;
+  margin-bottom: calc(var(--pad) + var(--tear-d, 55svh) - 100svh);
+}
+.tear.done { visibility: hidden; }
+.tear-h { position: absolute; left: 0; right: 0; top: 0; height: 100svh; will-change: transform; }
+.tear-h.open { filter: drop-shadow(0 0 10px rgba(30, 24, 14, .22)); }
+.tear-h > b, .tear-h > i { position: absolute; inset: 0; }
+.tear-h > b { background: var(--fibre); }
 .ch.tight { padding-top: 0; }
 .wrap { width: min(980px, calc(100vw - 44px)); margin: 0 auto; }
 .wrap.c { text-align: center; }
@@ -86,7 +114,13 @@ main { display: block; }
 .js .rv.in { opacity: 1; transform: none; }
 
 /* ---------- hero ---------- */
-.hero { padding: clamp(56px, 8vw, 112px) 0 0; overflow: hidden; }
+.hero { position: relative; isolation: isolate; padding: clamp(56px, 8vw, 112px) 0 0; overflow: hidden; }
+/* the opening sheet is drafting paper: a fine grid that fades as the page begins */
+.hero::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(var(--grid) 1px, transparent 1px) 50% 0 / 32px 32px, linear-gradient(90deg, var(--grid) 1px, transparent 1px) 50% 0 / 32px 32px;
+  -webkit-mask-image: linear-gradient(#000 30%, transparent 85%); mask-image: linear-gradient(#000 30%, transparent 85%);
+}
 .hero .eb { color: var(--ink-2); }
 .hero .hd { font-size: clamp(46px, 8vw, 112px); letter-spacing: -.045em; line-height: 1; }
 .hero .lede { max-width: 720px; }
@@ -158,6 +192,7 @@ main { display: block; }
 
 /* ---------- statement: words light up as you read ---------- */
 .stm { position: relative; height: 230svh; }
+.stm.torn { height: calc(230svh + var(--tear-d, 55svh)); }
 .stm-in { position: sticky; top: 0; height: 100svh; display: grid; place-items: center; }
 .stm p { margin: 0; width: min(980px, calc(100vw - 44px)); font-size: clamp(30px, 4.4vw, 64px); font-weight: 500; line-height: 1.12; letter-spacing: -.035em; text-wrap: balance; }
 .js .stm .w { opacity: .18; transition: opacity .25s linear; }
@@ -254,7 +289,7 @@ main { display: block; }
 .nx:hover .m img { transform: scale(1.02); }
 
 /* ---------- footer ---------- */
-.ft { padding: 40px 0 56px; background: var(--alt); font-size: 13px; color: var(--ink-2); }
+.ft { padding: 40px 0 56px; background: var(--grain), var(--alt); font-size: 13px; color: var(--ink-2); }
 .ft .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding-top: 18px; border-top: 1px solid var(--line); }
 .ft p { margin: 0; }
 .ft nav { display: flex; flex-wrap: wrap; gap: 20px; }
@@ -276,7 +311,7 @@ main { display: block; }
   .card { min-height: 500px; border-radius: 22px; }
   .seq { display: block; }
   .seq-m { --fh: auto; position: sticky; top: 104px; height: auto; aspect-ratio: 16 / 10; z-index: 2; }
-  .seq-m::before { content: ""; position: absolute; inset: -12px -22px -44px; background: var(--alt); z-index: -1; }
+  .seq-m::before { content: ""; position: absolute; inset: -12px -22px -44px; background: var(--grain), var(--alt); z-index: -1; }
   .seq-dots { bottom: -22px; }
   .seq-steps { position: relative; padding: 6svh 0 8svh; }
   .step { min-height: 72svh; justify-content: flex-end; padding-bottom: 8svh; }
@@ -301,6 +336,7 @@ main { display: block; }
   .ba { height: auto; padding: 80px 0; }
   .ba-in { position: static; height: auto; }
   .hero-m, .hero-txt, .zm { transform: none !important; opacity: 1 !important; }
+  .tear { display: none; }
   .seq-m .fr, .js .step { transition: opacity .2s linear; transform: none; }
 }
 @media (prefers-reduced-transparency: reduce) {
