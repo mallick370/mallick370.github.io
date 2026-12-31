@@ -4,7 +4,7 @@
    appears. On the next page the scribble draws itself away. Reduced motion: none of it. */
 .pt {
   position: fixed; inset: 0; z-index: 2147483000; pointer-events: none;
-  font-family: "Host Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; color: #23211e;
+  font-family: Figtree, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; color: #23211e;
   animation: pt-giveup 0s linear 4s forwards; /* if the script never runs, get out of the way */
 }
 .pt.js { animation: none; }

@@ -19,7 +19,7 @@
   const scene = $('#scene'), desk = $('#desk'), cover = $('#cover'), band = $('#band'), hint = $('#hint');
   const shadeR = $('#shadeR'), shF = $('#shF'), shB = $('#shB');
   const cv = $('#cv'), world = $('#world'), ink = $('#ink');
-  const sel = $('#sel'), dims = $('#dims'), marq = $('#marq'), cur = $('#cur'), chat = $('#chat');
+  const sel = $('#sel'), dims = $('#dims'), marq = $('#marq'), cur = $('#cur'), you = $('#you'), chat = $('#chat'), chatSay = $('#chatSay'), chatGo = $('#chatGo');
   const track = $('#track'), zoomEl = $('#zoom'), followBtn = $('#followBtn'), followTxt = $('#followTxt');
   const lpList = $('#lpList'), rpName = $('#rpName'), rpW = $('#rpW'), rpH = $('#rpH'), rpTitle = $('#rpTitle'), rpDl = $('#rpDl'), rpLink = $('#rpLink');
   const nowName = $('#nowName'), nowIdx = $('#nowIdx'), clearBtn = $('#clearInk');
@@ -39,10 +39,12 @@
     cde: { t: 'Cloud Dev Environments', rows: [['My role', 'Research, conceptualisation, design and delivery, plus the marketing site'], ['The team', '1 designer, 1 product manager and 3 engineers'], ['Timeline', 'Jan 2024 – Oct 2025']], link: ['cde.html', 'Open the case study'] },
     lit: { t: 'Litmus Design System', rows: [['My role', 'Researching existing design systems and laying the foundation for ours'], ['The team', '1 designer and 2 engineers'], ['Timeline', 'May 2021 – Feb 2022']], link: ['litmus-design-system.html', 'Open the case study'] },
     ads: { t: 'Aurasell Design System', rows: [['My role', 'Product designer on the system: foundations, Figma alignment, motion, sound and charts'], ['The team', 'Uday Vunnam led engineering, with Aurasell’s web engineers'], ['Timeline', 'Oct 2026 – today']], link: ['aurasell-design-system.html', 'Open the case study'] },
-    out: { t: 'Results', rows: [['Backstage Catalog', '+120% monthly use'], ['Cloud Dev Environments', '≈0 drop-off while the editor loads, and 3 design partners at launch']], link: ['backstage-catalog.html', 'Read the Backstage Catalog study'] },
     notes: { t: 'Comments', rows: [['Keying Bi', 'Director of Design, Harness'], ['June Hong', 'Senior Manager, Harness'], ['Jyoti Bansal', 'CEO, Harness']], link: ['about.html', 'About me'] },
     hi: { t: 'Contact', rows: [['Email', 'mallick370@gmail.com'], ['Based in', 'Bengaluru, India']], link: ['mailto:mallick370@gmail.com', 'Write to me'] },
   };
+
+  // the four projects: their bubbles and pictures lead to the case study
+  const CASE = { ads: 1, cat: 1, cde: 1, lit: 1 };
 
   // stops of the tour; m: the same stop split into closer views for tall, narrow screens
   const STOPS = [
@@ -54,7 +56,6 @@
     { name: '03 Cloud Dev Environments', ids: ['s-cde'], sel: 'f-cde', info: 'cde', cur: ['f-cde', .64, .62], chat: 'A 4–5 minute boot, enough for a Bond martini', m: [['f-cde'], ['f-dd']] },
     { name: 'The waiting state', ids: ['f-sketch', 'f-create', 'st-d1', 'st-d2', 'st-d3'], sel: 'f-create', info: 'cde', cur: ['st-d1', .86, 1.02], chat: 'Straight into the editor, like a warp pipe', m: [['f-sketch', 'f-create'], ['st-d1', 'st-d2'], ['st-d3']] },
     { name: '04 Litmus Design System', ids: ['s-lit'], sel: 'f-lit', info: 'lit', cur: ['st-l1', .12, 1.06], chat: 'Ted said believe, so we built a system', m: [['f-lit'], ['f-app'], ['f-pal'], ['st-l1', 'st-l2']] },
-    { name: 'What changed', ids: ['s-out'], info: 'out', cur: ['st-o2', .46, 1.02], chat: 'The receipts, licensed to brag', m: [['st-o1'], ['st-o2'], ['st-o3']] },
     { name: 'Notes from the team', ids: ['s-notes'], info: 'notes', cur: ['cm-2', .82, .92], chat: 'Real quotes, zero biscuits exchanged', m: [['cm-1'], ['cm-2'], ['cm-3']] },
     { name: 'Say hello', ids: ['s-hi'], sel: 'f-hi', info: 'hi', cur: ['f-hi', .56, .95], chat: 'No Bat-Signal needed, email works', m: [['f-hi'], ['st-h1']] },
   ];
@@ -148,6 +149,7 @@
   let ux = 0, uy = 0, uz = 1, uvx = 0, uvy = 0, uvz = 0, following = true;
   let cam = null, active = -1, settled = false, manual = null;
   let cwx = 0, cwy = 0, cvx = 0, cvy = 0, curReady = false;
+  let yx = 0, yy = 0, yvx = 0, yvy = 0, youReady = false;
   let lastInv = 0, lastInfo = '';
 
   const camAt = (Yc, A) => {
@@ -216,11 +218,19 @@
     cur.style.transform = `translate(${tx + cwx * s}px, ${ty + cwy * s}px)`;
     const near = Math.hypot(gx - cwx, gy - cwy) * s < 24;
     const say = settled && near && alpha > .95 ? st.chat : '';
-    if (say && chat.textContent !== say) { chat.classList.remove('show'); chat.textContent = say; void chat.offsetWidth; }
+    if (say && chatSay.textContent !== say) {
+      // on a project, the bubble also offers its case study
+      const go = CASE[st.info];
+      chat.classList.remove('show'); chatSay.textContent = say;
+      chatGo.hidden = !go;
+      if (go) { chatGo.href = INFO[st.info].link[0]; chatGo.setAttribute('aria-label', `Read the ${INFO[st.info].t} case study`); }
+      void chat.offsetWidth;
+    }
     chat.classList.toggle('show', !!say);
+    chatGo.tabIndex = say ? 0 : -1;
     // the chat bubble opens to the left when it would run off the screen
     const csx = tx + cwx * s;
-    if (chat.textContent) {
+    if (chatSay.textContent) {
       // keep the bubble inside the visible canvas: between the panels, above the dock
       const L = (vw >= 1100 ? 240 : 0) + 12, R = vw - (vw >= 1280 ? 248 : 0) - 12, B = vh - 76;
       const csy = ty + cwy * s, cw = chat.offsetWidth, ch = chat.offsetHeight;
@@ -232,7 +242,22 @@
     cur.classList.toggle('show', alpha > .95);
     nowName.textContent = st.name;
     nowIdx.textContent = `${cams[active].stop + 1} / ${STOPS.length}`;
-    return Math.hypot(gx - cwx, gy - cwy) * s > .3 || Math.abs(cvx) + Math.abs(cvy) > .5;
+    // the visitor's cursor trails Mayukh's while following, on the side away from the bubble
+    // beside Mayukh, in the same gap his cursor was placed in: on his left, or past his name tag
+    // when the bubble opens left or the left edge is too close; phones have no room for a second cursor
+    // and never on the frame's size tag
+    const right = 15 + cur.querySelector('.who').offsetWidth + 12, cy0 = ty + cwy * s;
+    const dr = sel.classList.contains('show') ? dims.getBoundingClientRect() : null;
+    const clear = (ox) => !dr || !(csx + ox < dr.right && csx + ox + 70 > dr.left && cy0 < dr.bottom && cy0 + 42 > dr.top);
+    const leftOk = !cur.classList.contains('flip') && csx - 64 >= (vw >= 1100 ? 240 : 0) + 12;
+    const ox = leftOk && clear(-64) ? -64 : clear(right) ? right : -64;
+    const ytx = csx + ox, yty = cy0;
+    if (!youReady || RM.matches) { yx = ytx; yy = yty; yvx = yvy = 0; youReady = true; }
+    else { [yx, yvx] = spring(yx, yvx, ytx, W(.9), dt); [yy, yvy] = spring(yy, yvy, yty, W(.9), dt); }
+    you.style.transform = `translate(${yx}px, ${yy}px)`;
+    you.classList.toggle('show', alpha > .95 && following && vw >= 700);
+    const youMoving = Math.hypot(ytx - yx, yty - yy) > .3 || Math.abs(yvx) + Math.abs(yvy) > .5;
+    return youMoving || Math.hypot(gx - cwx, gy - cwy) * s > .3 || Math.abs(cvx) + Math.abs(cvy) > .5;
   };
 
   const updateInfo = (st, pick) => {
@@ -321,6 +346,15 @@
   const clearPicks = () => $$('.picked', world).forEach(x => x.classList.remove('picked'));
   const view = () => { const A = area(), b = toScreen(cam || fits[0], A); return { s: b.s * uz, tx: b.tx * uz + ux, ty: b.ty * uz + uy }; };
 
+  // a picture in a project opens that project's case study, through the page transition
+  const caseLink = (n) => n && n.matches('.fr') && n.closest('.sec')?.querySelector('.sec-link');
+  $$('.sec .fr', world).forEach(f => caseLink(f) && f.classList.add('go'));
+  const openCase = (n) => { const a = caseLink(n); if (a) a.click(); return !!a; };
+  // touch never starts a drag, so a tap on a picture arrives as a plain click
+  let lastPT = 'mouse';
+  addEventListener('pointerdown', (e) => { lastPT = e.pointerType; }, true);
+  world.addEventListener('click', (e) => { if ((e.pointerType || lastPT) === 'touch') openCase(e.target.closest('.fr')); });
+
   let drag = null;
   cv.addEventListener('pointerdown', (e) => {
     if (e.pointerType === 'touch' || !body.classList.contains('cnv')) return;
@@ -374,6 +408,7 @@
       marq.style.display = 'none';
       if (!drag.moved) {
         const hit = drag.target.closest && drag.target.closest('.fr, .sticky, .cmt');
+        if (openCase(hit)) { drag = null; return; }
         manual = hit ? { el: hit, cam: active } : null;
         lastInfo = '';
       }
@@ -444,7 +479,7 @@
     const alpha = smooth(.88, .995, p);
     cv.style.opacity = alpha;
     if (p > .7 && renderCanvas(Y, dt, alpha)) busy = true;
-    if (p <= .7) { cur.classList.remove('show'); chat.classList.remove('show'); curReady = false; }
+    if (p <= .7) { cur.classList.remove('show'); you.classList.remove('show'); chat.classList.remove('show'); curReady = youReady = false; }
 
     if (busy) { raf = requestAnimationFrame(frame); }
     else last = 0;
@@ -463,7 +498,7 @@
   if (RM.matches) $$('.sec').forEach(s => s.classList.add('on'));
 
   // arriving from a case study (index.html#cde): land on that project, already open on the canvas
-  const HASH = { work: 1, 'aurasell-design-system': 2, 'backstage-catalog': 3, cde: 5, 'litmus-design-system': 7, contact: 10 };
+  const HASH = { work: 1, 'aurasell-design-system': 2, 'backstage-catalog': 3, cde: 5, 'litmus-design-system': 7, contact: 9 };
   const toHash = (smoothly) => {
     const i = HASH[decodeURIComponent(location.hash.slice(1))];
     if (i === undefined) return;

@@ -6,7 +6,7 @@
   --sh-cta: #23211e; --sh-cta-ink: #fff; --sh-cta-hover: #3a3733;
   position: fixed; inset: 0 0 auto; z-index: 30; height: 48px; box-sizing: border-box;
   display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 10px 0 14px;
-  font: 400 13px/1 "Host Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; letter-spacing: -.005em;
+  font: 400 13px/1 Figtree, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; letter-spacing: -.005em;
   color: var(--sh-ink); background: var(--sh-bg); box-shadow: inset 0 -1px 0 var(--sh-line);
   -webkit-backdrop-filter: saturate(160%) blur(16px); backdrop-filter: saturate(160%) blur(16px);
   -webkit-font-smoothing: antialiased;
@@ -30,7 +30,7 @@
 .sh-nav a[aria-current] { background: var(--sh-hover); }
 .sh-cta {
   appearance: none; border: 0; cursor: pointer; height: 32px; padding: 0 14px; border-radius: 8px;
-  font: 500 13px/1 "Host Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  font: 500 13px/1 Figtree, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
   color: var(--sh-cta-ink); background: var(--sh-cta); transition: transform .1s ease-out, background-color .15s;
 }
 .sh-cta:hover { background: var(--sh-cta-hover); }
