@@ -46,16 +46,17 @@
   // the four projects: their bubbles and pictures lead to the case study
   const CASE = { ads: 1, cat: 1, cde: 1, lit: 1 };
 
-  // stops of the tour; m: the same stop split into closer views for tall, narrow screens
+  // stops of the tour; m: the same stop split into closer views for tall, narrow screens.
+  // chat is about exactly what cur points at, so it only shows on the view that holds that thing
   const STOPS = [
     { name: 'Cover', ids: ['f-cover'], sel: 'f-cover', info: 'cover', cur: ['f-cover', .5, .74], chat: 'You opened my sketchbook, bold move' },
-    { name: 'Work', all: true, info: 'work', cur: ['f-cde', .5, .5], chat: 'Four worlds, Mario-style, four bosses' },
-    { name: '01 Aurasell Design System', ids: ['s-ads'], sel: 'f-ads', info: 'ads', cur: ['st-a2', .5, 1.04], chat: 'Buttons that squish like a Pixar lamp', m: [['f-ads'], ['f-ads-pil', 'f-ads-dlg'], ['f-ads-menu', 'st-a1']] },
-    { name: '02 Backstage Catalog', ids: ['s-cat'], sel: 'f-cat', info: 'cat', cur: ['f-cat', .3, .17], chat: 'Old filters: Kevin Malone’s filing system', m: [['f-cat'], ['f-views', 'st-c1']] },
-    { name: 'Filters', ids: ['f-chip', 'f-map', 'st-c2'], sel: 'f-chip', info: 'cat', cur: ['f-chip', .93, .66], chat: 'Batman rule: only carry what you need', m: [['f-chip', 'st-c2'], ['f-map', 'st-c3']] },
-    { name: '03 Cloud Dev Environments', ids: ['s-cde'], sel: 'f-cde', info: 'cde', cur: ['f-cde', .64, .62], chat: 'A 4–5 minute boot, enough for a Bond martini', m: [['f-cde'], ['f-dd']] },
+    { name: 'Work', all: true, info: 'work', cur: ['f-cde', .5, .5], chat: 'Four projects. Pick a world, Mario-style' },
+    { name: '01 Aurasell Design System', ids: ['s-ads'], sel: 'f-ads', info: 'ads', cur: ['st-a2', .5, 1.04], chat: 'Every move has a reason, like Pixar’s lamp', m: [['f-ads'], ['f-ads-pil', 'f-ads-dlg'], ['f-ads-menu', 'st-a1', 'st-a2']] },
+    { name: '02 Backstage Catalog', ids: ['s-cat'], sel: 'f-cat', info: 'cat', cur: ['f-cat', .3, .17], chat: 'Each team builds its own view, LEGO-style', m: [['f-cat'], ['f-views', 'st-c1']] },
+    { name: 'Filters', ids: ['f-chip', 'f-map', 'st-c2'], sel: 'f-chip', info: 'cat', cur: ['f-chip', .93, .66], chat: 'Is or is not: a choice Two-Face would love', m: [['f-chip', 'st-c2'], ['f-map', 'st-c3']] },
+    { name: '03 Cloud Dev Environments', ids: ['s-cde'], sel: 'f-cde', info: 'cde', cur: ['f-cde', .64, .62], chat: 'No setup, just code. Q would be proud', m: [['f-cde'], ['f-dd']] },
     { name: 'The waiting state', ids: ['f-sketch', 'f-create', 'st-d1', 'st-d2', 'st-d3'], sel: 'f-create', info: 'cde', cur: ['st-d1', .86, 1.02], chat: 'Straight into the editor, like a warp pipe', m: [['f-sketch', 'f-create'], ['st-d1', 'st-d2'], ['st-d3']] },
-    { name: '04 Litmus Design System', ids: ['s-lit'], sel: 'f-lit', info: 'lit', cur: ['st-l1', .12, 1.06], chat: 'Ted said believe, so we built a system', m: [['f-lit'], ['f-app'], ['f-pal'], ['st-l1', 'st-l2']] },
+    { name: '04 Litmus Design System', ids: ['s-lit'], sel: 'f-lit', info: 'lit', cur: ['st-l1', .12, 1.06], chat: 'Every screen audited in two weeks, a Mario speedrun', m: [['f-lit'], ['f-app'], ['f-pal'], ['st-l1', 'st-l2']] },
     { name: 'Notes from the team', ids: ['s-notes'], info: 'notes', cur: ['cm-2', .82, .92], chat: 'Real quotes, zero biscuits exchanged', m: [['cm-1'], ['cm-2'], ['cm-3']] },
     { name: 'Say hello', ids: ['s-hi'], sel: 'f-hi', info: 'hi', cur: ['f-hi', .56, .95], chat: 'No Bat-Signal needed, email works', m: [['f-hi'], ['st-h1']] },
   ];
@@ -161,10 +162,11 @@
     return { c: mix(fits[i], fits[i + 1], ease(t), A), i, t, k: t < .5 ? i : i + 1 };
   };
 
+  const holds = (c, id) => !c.ids || c.ids.some(x => x === id || el(x).contains(el(id)));
   const curTarget = (ci) => {
     const c = cams[ci], s = STOPS[c.stop];
     let [id, fx, fy] = s.cur;
-    if (c.ids && !c.ids.some(x => x === id || el(x).contains(el(id)))) { id = c.ids[c.ids.length - 1]; fx = .5; fy = 1.03; }
+    if (!holds(c, id)) { id = c.ids[c.ids.length - 1]; fx = .5; fy = 1.03; }
     const r = wrect(el(id));
     return [r.x + r.w * fx, r.y + r.h * fy];
   };
@@ -217,7 +219,7 @@
     else { [cwx, cvx] = spring(cwx, cvx, gx, W(.55), dt); [cwy, cvy] = spring(cwy, cvy, gy, W(.55), dt); }
     cur.style.transform = `translate(${tx + cwx * s}px, ${ty + cwy * s}px)`;
     const near = Math.hypot(gx - cwx, gy - cwy) * s < 24;
-    const say = settled && near && alpha > .95 ? st.chat : '';
+    const say = settled && near && alpha > .95 && holds(cams[active], st.cur[0]) ? st.chat : '';
     if (say && chatSay.textContent !== say) {
       // on a project, the bubble also offers its case study
       const go = CASE[st.info];
