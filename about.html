@@ -11,401 +11,491 @@
 <meta name="description" content="About Mayukh Mallick, Senior Product Designer at Aurasell, based in Bengaluru, India." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preload" as="image" href="assets/mayukh.webp">
 <link rel="stylesheet" href="chrome.css?v=20261231bar2" />
-<link rel="stylesheet" href="crt.css?v=20261019s" />
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="header.css?v=20261231glass2">
+<link rel="stylesheet" href="transition.css?v=20261231mid">
 <style>
+  /* ---------- About: a collage of paper on the sketchbook's desk ---------- */
   :root {
-    --canvas: #f3f3f5;
-    --frame: #ffffff;
-    --ink: #0b0b0c;
-    --muted: #6f6f76;
-    --line: #e7e7ea;
-    --chip: #f1f1f3;
-    --select: #4c7dff;        /* Figma-style selection */
-    --me: #8a5cf6;            /* "Mayukh" cursor */
-    --you: #ef4e00;           /* "You" cursor */
-    --frame-w: 720px;
-    --frame-h: 760px;
+    --font: Figtree, ui-sans-serif, system-ui, sans-serif;
+    --hand: "Hand", cursive;
+    --graphite: #1f1d1b; --graphite-2: #3a3835;
+    --ink: #23211e; --ink-2: #4a453f; --muted: #6b655d;
+    --desk: #e8e3da; --paper: #fbf9f4; --white: #fffefb; --kraft: #d6c09a;
+    --crayon: #2448d8; --you: #cc4a14;
+    --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+    --fibers: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.035 .42' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .35  0 0 0 0 .3  0 0 0 0 .22  0 0 0 -3.2 1.08'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23f)'/%3E%3C/svg%3E");
   }
+  /* handwriting: Cedarville Cursive, the same pencil as the sketchbook */
+  @font-face { font-family: "Hand"; src: url(https://fonts.gstatic.com/s/cedarvillecursive/v18/yYL00g_a2veiudhUmxjo5VKkoqA-B_nuIrpw4cNOTw.woff2) format("woff2"); font-display: swap; size-adjust: 80%; }
   * { box-sizing: border-box; }
-  html, body { margin: 0; height: 100%; }
-  body {
-    background: var(--canvas); color: var(--ink);
-    font-family: Figtree, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
-    -webkit-font-smoothing: antialiased; overflow: hidden;
-  }
-  a { color: inherit; }
+  html { background: var(--desk); overflow-x: clip; }
+  body { margin: 0; font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; font-synthesis-weight: none; overflow-x: hidden;
+    background: var(--noise) 0 0 / 180px, var(--desk); background-blend-mode: soft-light, normal; }
+  .hand { font-family: var(--hand); font-weight: 600; color: var(--graphite); filter: url(#graphite); }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 40px; }
 
-  /* ---------- canvas with frames ---------- */
-  .canvas {
-    position: fixed; inset: 0; overflow-x: auto; overflow-y: hidden;
-    display: flex; align-items: center; gap: 160px;
-    padding: 0 calc(50vw - var(--frame-w) / 2);
-    scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none;
+  /* ---------- paper ----------
+     One rule for tilt: pieces lean left and right in turn, in reading order. Small pieces lean 1.5°, sheets wider
+     than a column lean 0.5°, and the collection in the hero lies square. */
+  /* .pc is one piece on the desk: it carries the tilt and the shadow; its .sheet is clipped to a torn outline by the script */
+  .pc { position: relative; transform: rotate(var(--r, 0deg)); filter: drop-shadow(0 1px 1px rgba(40,28,15,.16)) drop-shadow(0 14px 18px rgba(40,28,15,.16)); }
+  .sheet { position: relative; background: var(--bg, var(--paper)); }
+  .sheet::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: var(--noise), var(--fibers); background-size: 180px, 240px; mix-blend-mode: multiply; opacity: var(--tooth, .18); }
+  .sheet > * { position: relative; z-index: 1; }
+  .tape {
+    position: absolute; z-index: 3; width: 96px; height: 28px; background: rgba(236,226,196,.8);
+    clip-path: polygon(0 8%, 4% 0, 9% 10%, 14% 0, 19% 8%, 100% 0, 96% 92%, 100% 100%, 0 100%, 3% 50%);
+    box-shadow: 0 1px 1px rgba(0,0,0,.08);
   }
-  .canvas::-webkit-scrollbar { display: none; }
-  .frame {
-    position: relative; flex: none; width: var(--frame-w); height: var(--frame-h);
-    background: var(--frame); border-radius: 2px; scroll-snap-align: center;
-    box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 12px 40px rgba(0,0,0,.06);
-    padding: 44px; outline: 1.5px solid transparent; outline-offset: 12px; transition: outline-color .18s;
+  /* pencil and crayon marks draw themselves on when their piece arrives */
+  .mark { position: absolute; overflow: visible; pointer-events: none; z-index: 0; }
+  .mark path { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: var(--len, 1200); stroke-dashoffset: 0; vector-effect: non-scaling-stroke; }
+  .mark.pencil path { stroke: #4a4540; stroke-width: 2.2; }
+  .mark.pencil { filter: url(#graphite); }
+  .mark.crayon path { stroke: var(--crayon); stroke-width: 12; opacity: .8; }
+  .mark.crayon { filter: url(#crayon); }
+
+  /* ---------- hero: the photo and the name ---------- */
+  .hero { min-height: 100svh; padding: 112px 0 72px; display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 1fr); gap: 72px; align-items: center; }
+  .polaroid { margin: 0; --r: -1.5deg; }
+  .polaroid .sheet { --bg: #fff; --tooth: .08; padding: 16px 16px 0; }
+  .polaroid img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; filter: saturate(.94) contrast(1.02); }
+  .polaroid figcaption { padding: 14px 4px 18px; font-size: 30px; line-height: 1; }
+  .polaroid .tape { left: 50%; top: -13px; margin-left: -48px; transform: rotate(2.5deg); }
+  .name { --r: 1.5deg; }
+  .name .sheet { padding: 56px 60px 52px; }
+  .name .tape { right: 36px; top: -12px; transform: rotate(-6deg); }
+  .name h1 { margin: 0; font-size: 76px; line-height: 1.04; font-weight: 600; letter-spacing: -.04em; }
+  .name h1 .u { position: relative; display: inline-block; }
+  .name h1 .u > span { position: relative; z-index: 1; }
+  .name h1 .mark { left: -4px; bottom: -4px; width: calc(100% + 10px); height: 22px; }
+  .role { margin: 36px 0 0; font-size: 22px; line-height: 1.3; font-weight: 500; }
+  .loc { margin: 6px 0 0; font-size: 18px; line-height: 1.4; color: var(--muted); }
+
+
+  :root { --line-c: #e2558a; }
+  /* this page's header is frosted glass: the island shows through, blurred, with a light warm tint that keeps its words readable over the dim floor, and no rule */
+  .sh { --sh-bg: rgba(255, 250, 242, .42); --sh-dim: #4a443d; box-shadow: none; -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); }
+  @media (prefers-reduced-transparency: reduce) { .sh { --sh-bg: #fffefc; box-shadow: inset 0 -1px 0 var(--sh-line); } }
+  /* chimes: a switch in the header, beside Get in touch, shaped like the header's links */
+  .snd { appearance: none; display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border: 0; border-radius: 8px; background: none;
+    color: var(--sh-ink, #23211e); font: 500 13px/1 Figtree, system-ui, sans-serif; cursor: pointer; transition: background-color .15s; }
+  .snd[hidden] { display: none; }
+  .snd:hover { background: var(--sh-hover, #f1ede6); }
+  .snd svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .snd .spk { fill: currentColor; }
+  .snd .on, .snd[aria-pressed="true"] .off { display: none; }
+  .snd[aria-pressed="true"] .on { display: inline; }
+  @media (max-width: 760px) { .snd span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .snd { padding: 0 8px; } }
+
+
+  /* ---------- section titles: each is a station's name plate, the line's ring and the name in pencil ---------- */
+  .sec { padding-top: 72px; padding-bottom: 72px; scroll-margin-top: 25vh; }
+  .head { --r: -1.5deg; display: inline-flex; align-items: center; gap: 16px; margin: 0 0 36px; padding: 14px 26px 14px 18px; border-radius: 3px;
+    background: var(--noise) 0 0 / 180px, #fffaf0; background-blend-mode: multiply, normal; font-size: 46px; line-height: 1.05; font-weight: 400; }
+  .head::before { content: ""; flex: none; width: 22px; height: 22px; border-radius: 50%; background: #fffaf0; box-shadow: inset 0 0 0 5.5px var(--line-c); }
+  .terminus { padding: 8px 0 140px; }
+  html.w3d .terminus { padding-bottom: 60vh; }
+
+  /* ---------- about ---------- */
+  .about { --r: -.5deg; }
+  .about > .sheet { --bg: var(--white); padding: 72px 72px 76px; display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 64px; align-items: start; }
+  .about h3 { margin: 0 0 28px; font-size: 40px; line-height: 1.1; letter-spacing: -.03em; font-weight: 600; max-width: 18ch; }
+  .about p { margin: 0 0 18px; font-size: 18px; line-height: 1.6; color: var(--ink-2); max-width: 60ch; }
+  .about p:last-child { margin-bottom: 0; }
+  .side { display: flex; flex-direction: column; gap: 40px; padding-top: 6px; }
+  /* a page torn out of a ruled notebook: blue rules, red margin */
+  .lined { --r: 1.5deg; }
+  .lined .sheet { --bg: #fffefa; --tooth: .1; padding: 26px 24px 22px 54px;
+    background-image: linear-gradient(90deg, transparent 37px, rgba(214,92,92,.5) 37px 38.5px, transparent 38.5px),
+                      repeating-linear-gradient(180deg, transparent 0 35px, rgba(84,128,200,.3) 35px 36px);
+    background-position: 0 0, 0 var(--rule, 15px); }
+  .lined .k, .tag .k { margin: 0; font-size: 30px; line-height: 36px; }
+  .lined ul, .tag ul { margin: 0; padding: 0; list-style: none; }
+  .lined li { font-size: 17px; line-height: 36px; font-weight: 500; }
+  /* a kraft-paper tag with a punched hole */
+  .tag { --r: -1.5deg; margin-left: 28px; }
+  .tag .sheet { --bg: var(--kraft); --tooth: .3; padding: 20px 26px 22px 58px; }
+  .tag .sheet::before { content: ""; position: absolute; left: 22px; top: 50%; width: 14px; height: 14px; margin-top: -7px; border-radius: 50%; background: var(--desk); box-shadow: inset 0 1px 2px rgba(40,28,15,.4); z-index: 2; }
+    .tag li { font-size: 17px; line-height: 30px; font-weight: 500; }
+
+  /* ---------- experience ---------- */
+  .exp { --r: .5deg; }
+  .exp > .sheet { padding: 56px 72px; }
+  .job { position: relative; display: grid; grid-template-columns: 224px 24px minmax(0, 1fr); grid-template-areas: "when stop body"; column-gap: 22px; padding: 34px 0; }
+  .job:first-child { padding-top: 0; }
+  .job .when { grid-area: when; } .job .stop { grid-area: stop; } .job > div { grid-area: body; }
+  /* each job is a station; the line runs from one to the next, and the current job is filled in */
+  .stop { justify-self: center; position: relative; z-index: 1; width: 18px; height: 18px; margin-top: 7px; border-radius: 50%; background: #fffaf0; box-shadow: inset 0 0 0 4.5px var(--line-c), 1.5px 2.5px 0 #a8365f; }
+  .job:first-child .stop { background: var(--line-c); box-shadow: 0 0 0 3px #fffaf0, 0 0 0 6px var(--line-c), 1.5px 2.5px 0 6px #a8365f; }
+  .job::before { content: ""; position: absolute; left: 258px; width: 5px; margin-left: -2.5px; top: 50px; bottom: -50px; border-radius: 3px; background: var(--line-c); box-shadow: 1.5px 2.5px 0 #a8365f; }
+  .job:first-child::before { top: 16px; }
+  .job:last-child::before { display: none; }
+  .job:last-child { padding-bottom: 0; }
+  .when { margin: 0; font-size: 27px; line-height: 1.1; padding-top: 2px; }
+  .job h3 { margin: 0; font-size: 22px; line-height: 1.25; font-weight: 600; letter-spacing: -.015em; }
+  .job .at { margin: 4px 0 12px; font-size: 16px; line-height: 1.4; color: var(--muted); }
+  .job p:last-child { margin: 0; font-size: 17px; line-height: 1.6; color: var(--ink-2); max-width: 62ch; }
+
+  /* ---------- notes from the team: sticky notes ---------- */
+  .notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px; align-items: start; padding: 0 6px; }
+  .note { margin: 0; }
+  .note .sheet { --tooth: .26; padding: 36px 30px 28px; min-height: 330px; display: flex; flex-direction: column; justify-content: space-between; gap: 28px;
+    background: linear-gradient(180deg, rgba(255,255,255,.3), rgba(255,255,255,0) 28%), linear-gradient(172deg, rgba(0,0,0,0) 72%, rgba(60,40,10,.06)), var(--c); }
+  .note.y { --c: #ffe46e; --r: -1.5deg; } .note.p { --c: #ffc7cf; --r: 1.5deg; } .note.b { --c: #c4e2ff; --r: -1.5deg; }
+  .note .tape { left: 50%; top: -12px; margin-left: -48px; transform: rotate(-2deg); }
+  .note blockquote { margin: 0; font-size: 27px; line-height: 1.2; }
+  .note figcaption { display: flex; align-items: center; gap: 14px; }
+  .av { flex: none; display: block; width: 44px; height: 44px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px rgba(255,255,255,.7); }
+  .note figcaption span { display: flex; flex-direction: column; gap: 3px; font-size: 14px; line-height: 1.3; color: rgba(38,34,28,.74); }
+  .note figcaption b { font-size: 16px; font-weight: 600; color: var(--ink); }
+
+  /* ---------- education: index cards, a red rule under the title and blue rules for the lines ---------- */
+  .edu { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px; align-items: start; padding: 0 6px 40px; }
+  .card { --r: 1.5deg; }
+  .card + .card { --r: -1.5deg; }
+  .card .sheet { --bg: #fffefb; --tooth: .1; padding: 30px 34px 30px;
+    background-image: linear-gradient(180deg, transparent 100px, rgba(214,92,92,.55) 100px 102px, transparent 102px),
+                      repeating-linear-gradient(180deg, transparent 0 31px, rgba(84,128,200,.24) 31px 32px);
+    background-position: 0 0, 0 106px; background-size: 100% 100%, 100% calc(100% - 106px); background-repeat: no-repeat; }
+  .card h3 { margin: 0; height: 64px; display: flex; align-items: flex-end; font-size: 21px; line-height: 1.25; font-weight: 600; letter-spacing: -.015em; }
+  .card p { margin: 0; font-size: 16px; line-height: 32px; color: var(--ink-2); }
+  .card h3 + p { margin-top: 22px; }
+  .card .grade { font-weight: 600; color: var(--ink); }
+  .circ { position: relative; display: inline-block; margin-left: 8px; padding: 0 2px; }
+  .circ .mark { left: -10px; top: -4px; width: calc(100% + 24px); height: calc(100% + 8px); }
+
+  /* ---------- the visitor's cursor gets a name tag, as on the sketchbook ---------- */
+  .cur { position: fixed; left: 0; top: 0; z-index: 40; opacity: 0; transition: opacity .2s; pointer-events: none; }
+  .cur .who { position: absolute; left: 15px; top: 19px; padding: 3px 7px; border-radius: 4px 9px 9px 9px; background: var(--you); color: #fff; font: 600 12px/1.25 var(--font); white-space: nowrap; }
+
+  /* ---------- arrival: each piece is laid down on the desk as it scrolls in ---------- */
+  html.js .pc { transition: opacity .45s cubic-bezier(.2,.8,.2,1) var(--d, 0s), transform .6s cubic-bezier(.2,.8,.2,1) var(--d, 0s); }
+  html.js .pc.lay { opacity: 0; transform: translateY(22px) rotate(calc(var(--r, 0deg) + 2.5deg)); }
+  html.js .mark path { transition: stroke-dashoffset .8s cubic-bezier(.3,.7,.2,1) calc(var(--d, 0s) + .3s); }
+  html.js .lay .mark path, html.js .lay.head .mark path { stroke-dashoffset: var(--len, 1200); }
+  @media (prefers-reduced-motion: reduce) {
+    html.js .pc.lay { opacity: 1; transform: rotate(var(--r, 0deg)); }
+    html.js .lay .mark path, html.js .lay.head .mark path { stroke-dashoffset: 0; }
+    html.js .pc, html.js .mark path { transition: none; }
   }
-  .frame .label {
-    position: absolute; left: 0; top: -34px; font-size: 11.5px; font-weight: 500; color: #9a9aa3; letter-spacing: .01em;
-    transition: color .18s;
+
+  /* ---------- the world: a paper island in 3D behind the page, the train stopping at each section ----------
+     Wide screens: the island fills the left, the page runs down a column on the right.
+     Phones: the island shows above the cards and in the gaps between them, so you see the train go. */
+  .world { display: none; }
+  html.w3d .world { display: block; position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+  html.w3d main.wrap { position: relative; z-index: 1; }
+  @media (min-width: 881px) {
+    html.w3d main.wrap { width: min(640px, 50vw); max-width: none; margin: 0 0 0 auto; padding: 0 48px 0 0; }
+    html.w3d .hero { display: flex; flex-direction: column; align-items: flex-start; gap: 44px; min-height: 0; padding: 120px 0 40px; }
+    html.w3d .polaroid { width: min(100%, 320px); margin-left: 12px; }
+    html.w3d .polaroid figcaption { font-size: 26px; }
+    html.w3d .name { align-self: stretch; }
+    html.w3d .name .sheet { padding: 44px 48px 42px; }
+    html.w3d .name h1 { font-size: 56px; }
+    html.w3d .role { margin-top: 28px; font-size: 20px; }
+    html.w3d .about > .sheet { grid-template-columns: minmax(0, 1fr); gap: 44px; padding: 52px 48px 56px; }
+    html.w3d .about h3 { font-size: 34px; }
+    html.w3d .side { flex-direction: row; flex-wrap: wrap; align-items: flex-start; gap: 32px; }
+    html.w3d .exp > .sheet { padding: 48px 44px; }
+    html.w3d .job { grid-template-columns: 24px minmax(0, 1fr); grid-template-areas: "stop when" ". body"; column-gap: 14px; row-gap: 10px; padding: 28px 0; }
+    html.w3d .job::before { left: 12px; top: 42px; bottom: -42px; }
+    html.w3d .job:first-child::before { top: 14px; }
+    html.w3d .stop { margin-top: 4px; }
+    html.w3d .notes, html.w3d .edu { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+    html.w3d .note .sheet { min-height: 0; }
   }
-  .frame.active, .frame.hover { outline-color: var(--select); }
-  .frame.active .label, .frame.hover .label { color: var(--select); }
-  /* selection handles */
-  .frame .handle { position: absolute; width: 8px; height: 8px; background: #fff; border: 1.5px solid var(--select); opacity: 0; transition: opacity .18s; }
-  .frame.active .handle, .frame.hover .handle { opacity: 1; }
-  .frame .handle.tl { left: -17px; top: -17px; } .frame .handle.tr { right: -17px; top: -17px; }
-  .frame .handle.bl { left: -17px; bottom: -17px; } .frame .handle.br { right: -17px; bottom: -17px; }
-
-  /* ---------- Profile ---------- */
-  .profile .photo { position: relative; width: 100%; height: 540px; overflow: hidden; border-radius: 2px; background: #ddd; }
-  .profile .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .profile .row { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 30px; gap: 20px; }
-  .profile h1 { margin: 0; font-size: 40px; font-weight: 500; letter-spacing: -.04em; line-height: 1; }
-  .profile .meta { text-align: right; color: var(--muted); font-size: 15px; line-height: 1.5; }
-
-  /* cursors with name tags */
-  .cursor { position: absolute; z-index: 3; pointer-events: none; font-family: Figtree, sans-serif; font-size: 12px; font-weight: 600; color: #fff; }
-  .cursor svg { width: 14px; height: 14px; display: block; }
-  .cursor .tag { position: absolute; left: 12px; top: 12px; padding: 4px 8px; border-radius: 6px; white-space: nowrap; box-shadow: 0 2px 6px rgba(0,0,0,.15); }
-  .cursor.me .tag { background: var(--me); } .cursor.me svg path { fill: var(--me); }
-  .cursor.you .tag { background: var(--you); } .cursor.you svg path { fill: var(--you); }
-  #you { position: fixed; left: 0; top: 0; opacity: 0; transition: opacity .2s; }
-  #you svg { display: none; }     /* the real pointer is the arrow; we only add the name tag */
-  #me { transition: transform 1.2s cubic-bezier(.4,0,.2,1); }
-
-  /* ---------- About ---------- */
-  .about h2 { margin: 0 0 24px; font-size: 36px; line-height: 1.08; letter-spacing: -.035em; font-weight: 500; }
-  .about p { margin: 0 0 14px; font-size: 16px; line-height: 1.55; color: var(--muted); }
-  .about p:last-of-type { margin-bottom: 0; }
-  .about .groups { position: absolute; left: 44px; right: 44px; bottom: 44px; display: flex; flex-direction: column; gap: 18px; }
-  .k { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-  .chip { background: var(--chip); border-radius: 7px; padding: 8px 12px; font-size: 14px; font-weight: 500; }
-
-  /* ---------- Experience / Education ---------- */
-  .frame:has(> .list) { display: flex; flex-direction: column; justify-content: center; }
-  .list { display: flex; flex-direction: column; }
-  .item { padding: 26px 0; border-bottom: 1px solid var(--line); }
-  .item:first-child { padding-top: 0; } .item:last-child { border-bottom: 0; padding-bottom: 0; }
-  .item h3 { margin: 0 0 3px; font-size: 20px; font-weight: 700; letter-spacing: -.015em; }
-  .item .sub { color: var(--muted); font-size: 14px; margin-bottom: 8px; }
-  .item p { margin: 0; font-size: 15px; line-height: 1.5; }
-
-  /* ---------- Praises: sticky notes ---------- */
-  .praises { background: #fff7ec; }
-  .board { position: relative; width: 100%; height: 100%; }
-  .note {
-    position: absolute; left: var(--x); top: var(--y); width: 300px; min-height: 290px; padding: 26px 24px 22px; box-sizing: border-box;
-    border-radius: 6px; transform: rotate(var(--r)); transform-origin: 50% 0;
-    box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 14px 28px rgba(60,40,90,.16);
-    display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
-    transition: transform .25s ease, box-shadow .25s ease, width .25s ease;
-    font-family: Figtree, sans-serif; color: #15122a;
+  @media (max-width: 880px) {
+    html.w3d .hero { padding-top: 52svh; }
+    html.w3d .sec { margin-top: 44svh; }
   }
-  .note.lavender { background: #cfc2ff; } .note.sky { background: #c6e3ff; } .note.violet { background: #d9c7ff; }
-  .note:hover { transform: rotate(var(--r)) translateY(-4px); box-shadow: 0 2px 3px rgba(0,0,0,.08), 0 22px 36px rgba(60,40,90,.2); }
-  .note { cursor: grab; touch-action: none; user-select: none; z-index: var(--z, 1); }
-  .note.dragging { cursor: grabbing; transition: none; transform: rotate(var(--r)) scale(1.03); box-shadow: 0 6px 10px rgba(0,0,0,.12), 0 34px 54px rgba(60,40,90,.3); }
-  .note.dragging .expand { pointer-events: none; }
-  .note .tape {
-    position: absolute; left: 50%; top: -9px; width: 78px; height: 18px; margin-left: -39px; transform: rotate(-1.5deg);
-    background: rgba(255,255,255,.55); border: 1px solid rgba(255,255,255,.7); box-shadow: 0 1px 2px rgba(0,0,0,.08);
-    backdrop-filter: blur(1px);
-  }
-  .note p { margin: 0; font-size: 16.5px; line-height: 1.5; letter-spacing: -.005em; display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
-  .note footer { display: flex; align-items: center; gap: 10px; }
-  .note .avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--a); border: 3px solid #fff; display: grid; place-items: center; font: 700 15px/1 Figtree, sans-serif; color: #2a2144; flex: none; }
-  .note b { display: block; font: 700 14px/1.2 Figtree, sans-serif; }
-  .note small { display: flex; align-items: center; gap: 5px; margin-top: 3px; font: 500 11.5px/1.3 Figtree, sans-serif; color: #4a4466; }
-  .note .badge { display: inline-grid; place-items: center; width: 14px; height: 14px; border-radius: 3px; background: #fff; color: #0a0a0a; font: 700 9px/1 Figtree, sans-serif; font-style: normal; flex: none; }
-  .note .expand {
-    position: absolute; right: 10px; top: 10px; width: 24px; height: 24px; border-radius: 6px; border: 0; cursor: pointer;
-    background: rgba(255,255,255,.45); color: #2a2144; display: grid; place-items: center;
-  }
-  .note .expand svg { width: 11px; height: 11px; }
-  .note .expand:hover { background: rgba(255,255,255,.8); }
-  .note.open { z-index: 50; width: 420px; left: min(var(--x), 212px); top: min(var(--y), 290px); transform: rotate(0deg) translateY(-6px); box-shadow: 0 4px 6px rgba(0,0,0,.1), 0 30px 50px rgba(60,40,90,.28); }
-  .note.open p { -webkit-line-clamp: unset; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 
-  /* ---------- small screens: stack frames vertically ---------- */
-  @media (max-width: 820px) {
-    :root { --frame-w: min(92vw, 560px); --frame-h: auto; }
-    body { overflow: auto; }
-    .canvas { position: static; display: block; height: auto; overflow: visible; padding: 72px 4vw 110px; scroll-snap-type: none; }
-    .frame { margin: 0 auto 72px; height: auto; min-height: 0; padding: 28px; }
-    .frame .label { top: -26px; }
-    .profile .photo { height: 70vw; max-height: 420px; }
-    .profile h1 { font-size: 30px; }
-    .about h2 { font-size: 26px; }
-    .about .groups { position: static; margin-top: 28px; }
-    #me, #you, .pager, .divider { display: none; }
-    .praises { padding: 24px 20px; }
-    .board { height: auto; display: flex; flex-direction: column; gap: 26px; }
-    .note { position: static; width: 100%; transform: rotate(var(--r)); }
-    .note.open { width: 100%; }
+  /* ---------- narrower screens ---------- */
+  @media (max-width: 1100px) {
+    .notes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .about > .sheet { grid-template-columns: minmax(0, 1fr) 280px; gap: 48px; padding: 60px 56px 64px; }
+  }
+  @media (max-width: 880px) {
+    .wrap { padding: 0 20px; }
+    .hero { grid-template-columns: minmax(0, 1fr); gap: 80px; padding: 150px 0 150px; min-height: 0; }
+    .polaroid { width: min(100%, 380px); margin: 0 auto; }
+    .polaroid figcaption { font-size: 25px; }
+    .name .sheet { padding: 40px 30px 36px; }
+    .name h1 { font-size: 52px; }
+    .role { margin-top: 26px; font-size: 19px; }
+    .loc { font-size: 16px; }
+    .sec { padding-top: 48px; padding-bottom: 48px; }
+    .head { font-size: 38px; margin-bottom: 28px; padding: 12px 20px 12px 14px; gap: 12px; }
+    .about > .sheet { grid-template-columns: minmax(0, 1fr); gap: 44px; padding: 40px 28px 44px; }
+    .about h3 { font-size: 30px; }
+    .about p { font-size: 17px; }
+    .side { gap: 32px; }
+    .tag { margin-left: 12px; }
+    .exp > .sheet { padding: 40px 28px; }
+    .job { grid-template-columns: 24px minmax(0, 1fr); grid-template-areas: "stop when" ". body"; column-gap: 14px; row-gap: 10px; padding: 28px 0; }
+    .job::before { left: 12px; top: 42px; bottom: -42px; }
+    .job:first-child::before { top: 14px; }
+    .stop { margin-top: 4px; }
+    .when { font-size: 25px; }
+    .job h3 { font-size: 20px; }
+    .notes, .edu { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+    .note.p, .note.b, .card + .card { margin-top: 0; }
+    .note .sheet { min-height: 0; }
+    .note blockquote { font-size: 25px; }
+    .card .sheet { padding-left: 24px; padding-right: 24px; }
   }
 </style>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="header.css?v=20261231fig">
-<link rel="stylesheet" href="transition.css?v=20261231front">
 </head>
 <body>
-<script src="transition.js?v=20261231slow"></script>
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+  <!-- pencil grain: the lead catches the paper's tooth, so strokes thin and skip in places -->
+  <filter id="graphite" x="-2%" y="-10%" width="104%" height="120%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" result="tooth"/>
+    <feColorMatrix in="tooth" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.8 1.75" result="grain"/>
+    <feComposite in="SourceGraphic" in2="grain" operator="in" result="lead"/>
+    <feDisplacementMap in="lead" in2="tooth" scale=".9" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <!-- crayon: wax skips over the paper's tooth in bigger gaps than pencil, and its edge wobbles -->
+  <filter id="crayon" x="-5%" y="-60%" width="110%" height="220%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".5 1.3" numOctaves="2" seed="3" result="tooth"/>
+    <feColorMatrix in="tooth" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 1.95" result="grain"/>
+    <feComposite in="SourceGraphic" in2="grain" operator="in" result="wax"/>
+    <feDisplacementMap in="wax" in2="tooth" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+<script>
+  document.documentElement.classList.add('js');
+  try { if (document.createElement('canvas').getContext('webgl2')) document.documentElement.classList.add('w3d'); } catch (e) {}
+  // a reload starts the ride from the beginning, on the view of the whole island, instead of where the last visit stopped;
+  // a link to a section (#experience) still lands on that section
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  if (!location.hash) addEventListener('pageshow', (e) => { if (!e.persisted) scrollTo(0, 0); });
+</script>
+<script src="transition.js?v=20261231barrel"></script>
 
-<header class="sh">
+<header class="sh" data-tone="fixed">
   <a class="sh-home" href="index.html" aria-label="Mayukh Mallick, home"><svg class="sh-mark" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="7" height="7" rx="1.6"/><rect x="11" y="2" width="7" height="7" rx="3.5"/><rect x="2" y="11" width="7" height="7" rx="1.6"/><path d="M11 11h7v7h-3.5A3.5 3.5 0 0 1 11 14.5z"/></svg><span class="sh-path"><span class="sh-name">Mayukh Mallick</span><span class="sh-sep" aria-hidden="true">/</span><span class="sh-here">About</span></span></a>
-  <div class="sh-r"><div class="sh-tools" id="chrome-controls"></div><nav class="sh-nav" aria-label="Site"><a href="index.html#work">Work</a><a href="about.html" class="sh-opt" aria-current="page">About</a><a href="https://drive.google.com/file/d/1-JZFGbHOA5dz-EjMepoAYr3hyfAK_iZG/view?usp=sharing" class="sh-opt" target="_blank" rel="noopener">Resume</a></nav><button class="sh-cta" id="contactBtn" type="button">Get in touch</button></div>
+  <div class="sh-r"><nav class="sh-nav" aria-label="Site"><a href="index.html#work">Work</a><a href="about.html" class="sh-opt" aria-current="page">About</a><a href="https://drive.google.com/file/d/1-JZFGbHOA5dz-EjMepoAYr3hyfAK_iZG/view?usp=sharing" class="sh-opt" target="_blank" rel="noopener">Resume</a></nav><button class="snd" type="button" aria-pressed="true" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path class="spk" d="M3 7.5h3l4-3.5v12l-4-3.5H3z"/><path class="on" d="M13 7a4 4 0 0 1 0 6M15.2 4.8a7 7 0 0 1 0 10.4"/><path class="off" d="M13.5 7.5l5 5M18.5 7.5l-5 5"/></svg><span>Chimes</span></button><button class="sh-cta" id="contactBtn" type="button">Get in touch</button></div>
 </header>
 
-<main class="canvas" id="canvas" aria-label="About Mayukh">
+<canvas class="world" id="world" aria-hidden="true"></canvas>
+<main class="wrap">
 
-  <section class="frame profile" data-name="Profile">
-    <span class="label">Profile</span>
-    <i class="handle tl"></i><i class="handle tr"></i><i class="handle bl"></i><i class="handle br"></i>
-    <div class="photo">
-      <img src="assets/mayukh.webp" alt="Mayukh Mallick, smiling over a plate of chicken rice at a hawker centre" />
-    </div>
-    <div class="row">
-      <h1>Hi, I'm Mayukh.</h1>
-      <div class="meta">Senior Product Designer at Aurasell<br>Based in Bengaluru, India</div>
-    </div>
-    <div class="cursor me" id="me" aria-hidden="true" style="transform: translate(600px, 470px)">
-      <svg viewBox="0 0 16 16"><path d="M2 1.5 14 8 8.3 9.6 5.8 15z"/></svg><span class="tag">Mayukh</span>
+  <section class="hero" id="hello" aria-label="Hello">
+    <figure class="pc polaroid lay">
+      <div class="sheet" data-torn="3">
+        <img src="assets/mayukh.webp" width="512" height="512" alt="Mayukh Mallick, smiling over a plate of chicken rice at a hawker centre in Singapore" />
+        <figcaption class="hand">Chicken rice, chopsticks ready</figcaption>
+      </div>
+      <i class="tape" aria-hidden="true"></i>
+    </figure>
+    <div class="pc name lay" style="--d:.12s">
+      <div class="sheet" data-torn="5">
+        <h1>Hi, I’m <span class="u"><svg class="mark crayon" viewBox="0 0 300 22" preserveAspectRatio="none" aria-hidden="true"><path d="M6 13 C 70 7, 150 16, 294 9"/></svg><span>Mayukh.</span></span></h1>
+        <p class="role">Senior Product Designer at Aurasell</p>
+        <p class="loc">Based in Bengaluru, India</p>
+      </div>
+      <i class="tape" aria-hidden="true"></i>
     </div>
   </section>
 
-  <section class="frame about" data-name="About">
-    <span class="label">About</span>
-    <i class="handle tl"></i><i class="handle tr"></i><i class="handle bl"></i><i class="handle br"></i>
-    <h2>A different way of seeing. A thoughtful way of designing.</h2>
-    <p>I’m a Product Designer at Aurasell, based in Bengaluru, India. I’m drawn to complexity — understanding how things work, finding patterns others might miss, and turning complicated problems into experiences that feel simple and intuitive.</p>
-    <p>I’m autistic, which is one part of how I experience the world. I’ve always had a deep curiosity for systems, details, and the way things fit together. That curiosity extends beyond design into trains, public transport, LEGO, and collecting Hot Wheels. Different interests, perhaps. The same instinct to understand how things work.</p>
-    <p>I believe good design starts with curiosity, gets better with intention, and earns its place by making life a little easier. That’s what I try to bring to everything I build.</p>
-    <div class="groups">
-      <div><div class="k">Skills</div><div class="chips"><span class="chip">Interaction &amp; Product Design</span><span class="chip">Visual Communication</span><span class="chip">Research</span><span class="chip">Design Strategy</span></div></div>
-      <div><div class="k">Tools</div><div class="chips"><span class="chip">Figma</span><span class="chip">Adobe XD</span><span class="chip">Framer</span></div></div>
-    </div>
-  </section>
 
-  <section class="frame" data-name="Experience">
-    <span class="label">Experience</span>
-    <i class="handle tl"></i><i class="handle tr"></i><i class="handle bl"></i><i class="handle br"></i>
-    <div class="list">
-      <div class="item">
-        <h3>Senior Product Designer</h3>
-        <div class="sub">Aurasell · Oct 2025 – Present</div>
-        <p>I lead the design of core product experiences, including meetings, dialer, and sales workflows. I define user journeys, design intuitive interfaces and prototypes, and collaborate with product and engineering teams to deliver and improve key product features.</p>
-      </div>
-      <div class="item">
-        <h3>Senior Product Designer</h3>
-        <div class="sub">Harness · Mar 2022 – Oct 2025</div>
-        <p>Leading design for the Internal Developer Platform and Cloud Development Environments, and co-leading Chaos Engineering — the first product to test resiliency directly in CI/CD pipelines.</p>
-      </div>
-      <div class="item">
-        <h3>UX Designer, Intern</h3>
-        <div class="sub">ChaosNative (later acquired by Harness) · Feb 2021 – Mar 2022</div>
-        <p>Open-source UX and UI design for Litmus, the free chaos-engineering platform now adopted by the Cloud Native Computing Foundation.</p>
-      </div>
-      <div class="item">
-        <h3>UX Engineer, Intern</h3>
-        <div class="sub">MayaData (later acquired by DataCore) · Jul 2020 – Jan 2021</div>
-        <p>Built NPM components for Kubera and its modules, speeding up development and establishing a common design guideline across the product.</p>
+  <section class="sec" id="about-me" aria-labelledby="h-me">
+    <h2 class="pc head lay" id="h-me"><span class="hand">About me</span></h2>
+    <div class="pc about lay">
+      <div class="sheet" data-torn="6">
+        <div>
+          <h3>A different way of seeing. A thoughtful way of designing.</h3>
+          <p>I’m a Senior Product Designer at Aurasell, based in Bengaluru. I like problems with too many moving parts. I find the pattern, untangle it, and hand back something that feels simple. Think Batman’s detective work, minus the cape.</p>
+          <p>I’m autistic, and I’ve always wanted to know how things fit together. Off the clock, that means trains, public transport, LEGO and collecting Hot Wheels. Different hobbies, same question: how does this work?</p>
+          <p>Ted Lasso says be curious, not judgmental. I’d add one step: be curious, then make it easier. That’s the job.</p>
+        </div>
+        <div class="side">
+          <div class="pc lined lay" style="--d:.2s">
+            <div class="sheet" data-torn="3" data-top="9">
+              <p class="k hand">Skills</p>
+              <ul>
+                <li>Interaction &amp; Product Design</li>
+                <li>Visual Communication</li>
+                <li>Research</li>
+                <li>Design Strategy</li>
+              </ul>
+            </div>
+          </div>
+          <div class="pc tag lay" style="--d:.3s">
+            <div class="sheet" data-torn="3">
+              <p class="k hand">Tools</p>
+              <ul>
+                <li>Figma</li>
+                <li>Adobe XD</li>
+                <li>Framer</li>
+              </ul>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="frame praises" data-name="Praises">
-    <span class="label">Praises</span>
-    <i class="handle tl"></i><i class="handle tr"></i><i class="handle bl"></i><i class="handle br"></i>
-    <div class="board">
-      <article class="note lavender" style="--x: 0px; --y: 30px; --r: -2.2deg">
-        <span class="tape" aria-hidden="true"></span>
-        <p>“Mayukh led the delivery of large-scale initiatives such as IDP 2.0, IDP Catalog, and the SSEM NAB prototype — which directly contributed to securing the $****** million deal.”</p>
-        <footer><span class="avatar" style="--a: #ffd166" aria-hidden="true">K</span><div><b>Keying Bi</b><small><i class="badge">H</i>Director of Design · Harness</small></div></footer>
-        <button class="expand" type="button" aria-label="Read the full note"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M7 1h4v4M5 11H1V7M11 1 7 5M1 11l4-4"/></svg></button>
-      </article>
-      <article class="note sky" style="--x: 330px; --y: 70px; --r: 1.6deg">
-        <span class="tape" aria-hidden="true"></span>
-        <p>“Mayukh consistently brings bold, forward-thinking ideas that challenge convention.”</p>
-        <footer><span class="avatar" style="--a: #7bd3b8" aria-hidden="true">J</span><div><b>June Hong</b><small><i class="badge">H</i>Senior Manager · Harness</small></div></footer>
-      </article>
-      <article class="note violet" style="--x: 150px; --y: 372px; --r: -1deg">
-        <span class="tape" aria-hidden="true"></span>
-        <p>“Mayukh jumped in as a subject matter expert to help design and deliver the Chaos Engineering module and also helped shipping multiple Litmus projects. He's humble, proactive and always thinking of how we can improve on what we did yesterday.”</p>
-        <footer><span class="avatar" style="--a: #ffb4a2" aria-hidden="true">J</span><div><b>Jyoti Bansal</b><small><i class="badge">H</i>CEO · Harness, on naming Mayukh a 2023 top performer</small></div></footer>
-        <button class="expand" type="button" aria-label="Read the full note"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M7 1h4v4M5 11H1V7M11 1 7 5M1 11l4-4"/></svg></button>
-      </article>
+  <section class="sec" id="experience" aria-labelledby="h-exp">
+    <h2 class="pc head lay" id="h-exp"><span class="hand">Experience</span></h2>
+    <div class="pc exp lay">
+      <div class="sheet" data-torn="6">
+        <div class="job">
+          <p class="when hand">Oct 2025 – Present</p>
+          <i class="stop" aria-hidden="true"></i>
+          <div>
+            <h3>Senior Product Designer</h3>
+            <p class="at">Aurasell</p>
+            <p>I lead the design of core product experiences, including meetings, dialer, and sales workflows. I define user journeys, design intuitive interfaces and prototypes, and collaborate with product and engineering teams to deliver and improve key product features.</p>
+          </div>
+        </div>
+        <div class="job">
+          <p class="when hand">Mar 2022 – Oct 2025</p>
+          <i class="stop" aria-hidden="true"></i>
+          <div>
+            <h3>Senior Product Designer</h3>
+            <p class="at">Harness</p>
+            <p>Leading design for the Internal Developer Platform and Cloud Development Environments, and co-leading Chaos Engineering, the first product to test resiliency directly in CI/CD pipelines.</p>
+          </div>
+        </div>
+        <div class="job">
+          <p class="when hand">Feb 2021 – Mar 2022</p>
+          <i class="stop" aria-hidden="true"></i>
+          <div>
+            <h3>UX Designer, Intern</h3>
+            <p class="at">ChaosNative, later acquired by Harness</p>
+            <p>Open-source UX and UI design for Litmus, the free chaos-engineering platform now adopted by the Cloud Native Computing Foundation.</p>
+          </div>
+        </div>
+        <div class="job">
+          <p class="when hand">Jul 2020 – Jan 2021</p>
+          <i class="stop" aria-hidden="true"></i>
+          <div>
+            <h3>UX Engineer, Intern</h3>
+            <p class="at">MayaData, later acquired by DataCore</p>
+            <p>Built NPM components for Kubera and its modules, speeding up development and establishing a common design guideline across the product.</p>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="frame" data-name="Education">
-    <span class="label">Education</span>
-    <i class="handle tl"></i><i class="handle tr"></i><i class="handle bl"></i><i class="handle br"></i>
-    <div class="list">
-      <div class="item">
-        <h3>Kalinga Institute of Industrial Technology</h3>
-        <div class="sub">Bachelor of Technology, Information Technology · 2018 – 2022</div>
-        <p>Grade: 9.5 / 10</p>
+  <section class="sec" id="notes" aria-labelledby="h-notes">
+    <h2 class="pc head lay" id="h-notes"><span class="hand">Notes from the team</span></h2>
+    <div class="notes">
+      <figure class="pc note y lay">
+        <div class="sheet" data-torn="2">
+          <blockquote class="hand">“Mayukh led the delivery of large-scale initiatives such as IDP 2.0, IDP Catalog, and the SSEM NAB prototype, which directly contributed to securing the $****** million deal.”</blockquote>
+          <figcaption><img class="av" src="assets/people/keying-bi.jpg" alt="" width="44" height="44" loading="lazy"><span><b>Keying Bi</b>Director of Design, Harness</span></figcaption>
+        </div>
+        <i class="tape" aria-hidden="true"></i>
+      </figure>
+      <figure class="pc note p lay" style="--d:.1s">
+        <div class="sheet" data-torn="2">
+          <blockquote class="hand">“Mayukh consistently brings bold, forward-thinking ideas that challenge convention.”</blockquote>
+          <figcaption><img class="av" src="assets/people/june-hong.jpg" alt="" width="44" height="44" loading="lazy"><span><b>June Hong</b>Senior Manager, Harness</span></figcaption>
+        </div>
+        <i class="tape" aria-hidden="true"></i>
+      </figure>
+      <figure class="pc note b lay" style="--d:.2s">
+        <div class="sheet" data-torn="2">
+          <blockquote class="hand">“Mayukh jumped in as a subject matter expert to help design and deliver the Chaos Engineering module and also helped shipping multiple Litmus projects. He’s humble, proactive and always thinking of how we can improve on what we did yesterday.”</blockquote>
+          <figcaption><img class="av" src="assets/people/jyoti-bansal.jpg" alt="" width="44" height="44" loading="lazy"><span><b>Jyoti Bansal</b>CEO, Harness, naming Mayukh a 2023 top performer</span></figcaption>
+        </div>
+        <i class="tape" aria-hidden="true"></i>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec" id="education" aria-labelledby="h-edu">
+    <h2 class="pc head lay" id="h-edu"><span class="hand">Education</span></h2>
+    <div class="edu">
+      <div class="pc card lay">
+        <div class="sheet" data-torn="2">
+          <h3>Kalinga Institute of Industrial Technology</h3>
+          <p>Bachelor of Technology, Information Technology</p>
+          <p>2018 – 2022</p>
+          <p class="grade">Grade: <span class="circ"><svg class="mark pencil" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M60 4 C 30 1, 4 8, 4 21 C 4 34, 40 39, 68 36 C 92 33, 98 22, 94 13 C 90 5, 72 2, 48 5"/></svg>9.5 / 10</span></p>
+        </div>
       </div>
-      <div class="item">
-        <h3>Calcutta Public School (ISC)</h3>
-        <div class="sub">Physics, Chemistry, Mathematics, Computer Science · 2016 – 2018</div>
-        <p>Grade: 89%. One of 30 students in the country to score 100% in Computer Science.</p>
+      <div class="pc card lay" style="--d:.1s">
+        <div class="sheet" data-torn="2">
+          <h3>Calcutta Public School (ISC)</h3>
+          <p>Physics, Chemistry, Mathematics, Computer Science</p>
+          <p>2016 – 2018</p>
+          <p class="grade">Grade: <span class="circ"><svg class="mark pencil" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M60 4 C 30 1, 4 8, 4 21 C 4 34, 40 39, 68 36 C 92 33, 98 22, 94 13 C 90 5, 72 2, 48 5"/></svg>89%</span></p>
+          <p>One of 30 students in the country to score 100% in Computer Science.</p>
+        </div>
       </div>
     </div>
   </section>
+
+  <div class="terminus" aria-hidden="true"></div>
 
 </main>
 
-<div class="cursor you" id="you" aria-hidden="true">
-  <svg viewBox="0 0 16 16"><path d="M2 1.5 14 8 8.3 9.6 5.8 15z"/></svg><span class="tag">You</span>
-</div>
 
-<nav class="bar" aria-label="Pages">
-  <a href="index.html">Works</a>
-  <a href="about.html" class="on" aria-current="page">About</a>
-  <button type="button" onclick="document.getElementById('contactBtn').click()">Contact</button>
-  <span class="divider"></span>
-  <div class="pager">
-    <button id="prev" type="button" aria-label="Previous frame"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 2.5 4 6l3.5 3.5"/></svg></button>
-    <span id="count">1 / 5</span>
-    <button id="next" type="button" aria-label="Next frame"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 2.5 3.5 3.5-3.5 3.5"/></svg></button>
-  </div>
-  <span class="divider"></span>
-  <button id="helpBtn" type="button" aria-label="Help">?</button>
-</nav>
-<div class="help" id="help" role="status" data-mobile="Scroll down to move between frames · tap a sticky note to read it">Use <kbd>←</kbd> <kbd>→</kbd> or scroll sideways to move between frames</div>
+<div class="cur" id="you" aria-hidden="true"><span class="who">You</span></div>
 
 <script>
-  const canvas = document.getElementById('canvas');
-  const frames = [...document.querySelectorAll('.frame')];
-  const count = document.getElementById('count');
-  const prev = document.getElementById('prev'), next = document.getElementById('next');
-  let current = 0;
+(() => {
+  // torn paper: each sheet gets a ragged outline, seeded so it tears the same way on every visit
+  const seeded = (s) => () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646;
+  const edge = (len, amp, rnd, step) => {
+    const pts = [];
+    for (let t = 0; t < len; t += step * (.5 + rnd())) pts.push([t, rnd() * amp * (rnd() < .18 ? 1.5 : 1)]);
+    return pts;
+  };
+  const sheets = [...document.querySelectorAll('.sheet[data-torn]')];
+  const tear = (el) => {
+    const w = el.offsetWidth, h = el.offsetHeight, a = +el.dataset.torn || 3, top = +el.dataset.top || a;
+    if (!w || !h) return;
+    const rnd = seeded(7919 * (sheets.indexOf(el) + 3)), p = [];
+    edge(w, top, rnd, 9).forEach(([x, d]) => p.push([x, d]));
+    edge(h, a, rnd, 11).forEach(([y, d]) => p.push([w - d, y]));
+    edge(w, a, rnd, 9).forEach(([x, d]) => p.push([w - x, h - d]));
+    edge(h, a, rnd, 11).forEach(([y, d]) => p.push([d, h - y]));
+    el.style.clipPath = `polygon(${p.map(([x, y]) => `${x.toFixed(1)}px ${y.toFixed(1)}px`).join(',')})`;
+  };
+  const ro = new ResizeObserver((es) => es.forEach((e) => tear(e.target)));
+  sheets.forEach((s) => ro.observe(s));
 
-  function setActive(i) {
-    current = Math.max(0, Math.min(frames.length - 1, i));
-    frames.forEach((f, k) => f.classList.toggle('active', k === current));
-    count.textContent = `${current + 1} / ${frames.length}`;
-    prev.disabled = current === 0; next.disabled = current === frames.length - 1;
-    moveMe();
-  }
-  function goTo(i) {
-    i = Math.max(0, Math.min(frames.length - 1, i));
-    frames[i].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-    setActive(i);
-  }
-  prev.addEventListener('click', () => goTo(current - 1));
-  next.addEventListener('click', () => goTo(current + 1));
-  addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); goTo(current + 1); }
-    if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   { e.preventDefault(); goTo(current - 1); }
+
+  // marks: measure each stroke as drawn on screen (the svg stretches), so it can draw itself on
+  const measure = () => document.querySelectorAll('.mark path').forEach((p) => {
+    const svg = p.ownerSVGElement, vb = svg.viewBox.baseVal;
+    const k = Math.max(svg.clientWidth / vb.width, svg.clientHeight / vb.height) || 1;
+    p.style.setProperty('--len', Math.ceil(p.getTotalLength() * k) + 4);
   });
+  measure();
+  if (document.fonts) document.fonts.ready.then(measure);
 
-  // track which frame is centred while the user scrolls / swipes
-  const io = new IntersectionObserver((entries) => {
-    for (const en of entries) if (en.isIntersecting) setActive(frames.indexOf(en.target));
-  }, { root: null, threshold: 0.6 });
-  frames.forEach(f => io.observe(f));
+  // each piece is laid on the desk as it scrolls in
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    e.target.classList.remove('lay'); io.unobserve(e.target);
+  }), { rootMargin: '0px 0px -8% 0px', threshold: .12 });
+  document.querySelectorAll('.lay').forEach((el) => io.observe(el));
 
-  // vertical wheel (mouse notch or trackpad flick) steps one frame at a time;
-  // horizontal trackpad swipes keep native scrolling with snap
-  let wheelAcc = 0, lastStep = 0;
-  canvas.addEventListener('wheel', (e) => {
-    if (innerWidth <= 820) return;
-    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-    e.preventDefault();
-    const now = performance.now();
-    if (now - lastStep < 450) { wheelAcc = 0; return; }        // ignore the momentum tail after a step
-    wheelAcc += e.deltaY;
-    if (Math.abs(wheelAcc) >= 40) { goTo(current + Math.sign(wheelAcc)); lastStep = now; wheelAcc = 0; }
-  }, { passive: false });
-
-  // hovering a frame selects it, like clicking a layer
-  frames.forEach((f) => {
-    f.addEventListener('pointerenter', () => f.classList.add('hover'));
-    f.addEventListener('pointerleave', () => f.classList.remove('hover'));
-  });
-
-  // the "Mayukh" cursor hangs around the active frame's corner and drifts a little
-  const me = document.getElementById('me');
-  function moveMe() {
-    const f = frames[current];
-    f.appendChild(me);
-    const w = f.clientWidth, h = f.clientHeight;
-    const x = w - 110 + (Math.random() * 40 - 20), y = h - 80 + (Math.random() * 30 - 15);
-    me.style.transform = `translate(${x}px, ${y}px)`;
-  }
-  setInterval(() => { if (innerWidth > 820 && !document.hidden) moveMe(); }, 2600);
-
-  // your own cursor gets a name tag, multiplayer-style
+  // your own cursor gets a name tag, as on the sketchbook
   const you = document.getElementById('you');
-  let hasMouse = matchMedia('(pointer: fine)').matches;
-  if (hasMouse) {
-    addEventListener('pointermove', (e) => {
-      you.style.opacity = 1;
-      you.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
-    }, { passive: true });
-    document.addEventListener('pointerleave', () => { you.style.opacity = 0; });
+  if (matchMedia('(pointer: fine)').matches) {
+    addEventListener('pointermove', (e) => { you.style.opacity = 1; you.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`; }, { passive: true });
+    document.documentElement.addEventListener('pointerleave', () => { you.style.opacity = 0; });
   }
-
-  // sticky notes: drag them around the board (desktop layout only)
-  let zTop = 1;
-  document.querySelectorAll('.note').forEach(note => {
-    const board = note.parentElement;
-    let drag = null;
-    note.addEventListener('pointerdown', (e) => {
-      if (innerWidth <= 820 || e.button !== 0 || e.target.closest('.expand')) return;
-      e.preventDefault();
-      note.setPointerCapture(e.pointerId);
-      const x = parseFloat(getComputedStyle(note).left), y = parseFloat(getComputedStyle(note).top);
-      drag = { px: e.clientX, py: e.clientY, x, y, moved: false };
-      note.style.setProperty('--z', ++zTop);
-    });
-    note.addEventListener('pointermove', (e) => {
-      if (!drag) return;
-      const dx = e.clientX - drag.px, dy = e.clientY - drag.py;
-      if (!drag.moved && Math.hypot(dx, dy) < 3) return;
-      if (!drag.moved) { drag.moved = true; note.classList.add('dragging'); note.classList.remove('open'); }
-      const maxX = board.clientWidth - note.offsetWidth, maxY = board.clientHeight - note.offsetHeight;
-      note.style.setProperty('--x', Math.max(-12, Math.min(maxX + 12, drag.x + dx)) + 'px');
-      note.style.setProperty('--y', Math.max(-6, Math.min(maxY + 6, drag.y + dy)) + 'px');
-    });
-    const end = () => { if (!drag) return; drag = null; note.classList.remove('dragging'); };
-    note.addEventListener('pointerup', end);
-    note.addEventListener('pointercancel', end);
-  });
-
-  // sticky notes: expand to read the long ones
-  document.querySelectorAll('.note .expand').forEach(btn => btn.addEventListener('click', (e) => {
-    e.stopPropagation(); e.preventDefault(); btn.blur();
-    const note = btn.closest('.note'), open = !note.classList.contains('open');
-    document.querySelectorAll('.note.open').forEach(n => n.classList.remove('open'));
-    note.classList.toggle('open', open);
-    btn.setAttribute('aria-label', open ? 'Collapse the note' : 'Read the full note');
-  }));
-  document.addEventListener('click', (e) => { if (!e.target.closest('.note')) document.querySelectorAll('.note.open').forEach(n => n.classList.remove('open')); });
-
-  setActive(0);
+})();
 </script>
-<script src="chrome.js?v=20261231bar"></script>
-<script type="importmap">
-{
-  "imports": {
-    "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
-    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
-  }
-}
-</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js"}}</script>
 <script type="module">
-  import { initCRT } from './crt.js?v=20261019s';
-  initCRT({ target: '#canvas', mount: '#chrome-controls' });
+  // the island loads after the page; if it can't (no WebGL, or the library doesn't arrive), the page lays out without it
+  import('./about3d.js?v=20261231clay').catch(() => document.documentElement.classList.remove('w3d'));
 </script>
+<script src="chrome.js?v=20261231tone2"></script>
 </body>
 </html>

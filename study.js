@@ -31,7 +31,18 @@
   $$('[data-count]').forEach((el) => cnt.observe(el));
 
   // ---------- chapter bar: where am I ----------
-  const links = $$('.ln nav a');
+  const links = $$('.sh-ch a');
+  // the chapters sit in the header's row when there's room between the name and the links, else on a second row of it
+  const bar = document.querySelector('.sh'), chs = document.querySelector('.sh-ch');
+  const fitBar = () => {
+    if (!bar || !chs) return;
+    bar.classList.remove('rows');
+    const c = chs.getBoundingClientRect(), l = bar.querySelector('.sh-home').getBoundingClientRect(), r = bar.querySelector('.sh-r').getBoundingClientRect();
+    bar.classList.toggle('rows', c.left < l.right + 32 || c.right > r.left - 32);
+  };
+  fitBar();
+  addEventListener('resize', fitBar);
+  document.fonts?.ready.then(fitBar);
   const byId = new Map(links.map((a) => [a.hash.slice(1), a]));
   const mark = (id) => links.forEach((a) => a === byId.get(id) ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
   const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && mark(e.target.id)), { rootMargin: '-45% 0px -50% 0px' });
@@ -125,7 +136,7 @@
   };
 
   // ---------- scroll-linked pictures ----------
-  const prog = document.querySelector('.ln-prog');
+  const prog = document.querySelector('.sh-prog');
   const hero = document.querySelector('.hero-m'), heroTxt = document.querySelector('.hero-txt');
   const zooms = $$('.zm');
   const stms = $$('.stm').map((el) => ({ el, w: $$('.w', el) }));

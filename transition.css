@@ -1,7 +1,7 @@
 /* ---------- page transition ----------
-   A stop-motion scribble: a fat stroke of sketchbook paper, outlined in pencil, is scribbled
-   across the screen at twelve frames a second until the page is covered, then a short joke
-   appears. On the next page the scribble draws itself away. Reduced motion: none of it. */
+   A cut-paper barrel: rings of black card narrow down a pipe to an iris of seven blades. Leaving, the pipe
+   closes in and the iris turns shut, at twelve frames a second, then a short joke appears in the barrel's middle.
+   On the next page the joke leaves, the iris turns open and the pipe rushes past. Plain walls, no figure. Reduced motion: none of it. */
 .pt {
   position: fixed; inset: 0; z-index: 2147483000; pointer-events: none;
   font-family: Figtree, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; color: #23211e;
@@ -11,26 +11,23 @@
 .pt.busy { pointer-events: auto; }
 .pt.off { visibility: hidden; }
 .pt svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+/* the joke sits in the middle of the barrel, light on the black card, over a soft dark pool that quiets the rings behind it */
 .pt-sheet {
   position: absolute; inset: 0; opacity: 0;
-  display: flex; flex-direction: column; justify-content: flex-end; padding: clamp(20px, 3.4vw, 48px);
-  background: radial-gradient(circle at 1px 1px, rgba(70, 58, 44, .26) 1px, transparent 1.2px) 0 0 / 24px 24px, #f6f2e8;
-}
-.pt-sheet::before {
-  content: ""; position: absolute; inset: 0; opacity: .35; mix-blend-mode: multiply; pointer-events: none;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+  display: flex; align-items: center; justify-content: center; padding: clamp(24px, 4vw, 56px); text-align: center;
+  background: radial-gradient(ellipse 62% 48% at 50% 50%, rgba(22, 21, 20, .92), rgba(22, 21, 20, .6) 55%, rgba(22, 21, 20, 0) 100%);
 }
 .pt-sheet > * { position: relative; }
-/* the ink front: a soft edge (0.3em each side) travels across each word; behind it pencil, ahead of it
-   a light grey that is still 3:1, so the joke can be read from the first frame */
+/* the ink front: a soft edge (0.3em each side) travels across each word; behind it paper white, ahead of it
+   a grey that is still over 4:1 on the black card, so the joke can be read from the first frame */
 @property --pt-front { syntax: "<length-percentage>"; inherits: false; initial-value: 0%; }
 .pt-j span {
   --pt-front: -.3em;
   color: transparent; -webkit-background-clip: text; background-clip: text;
-  background-image: linear-gradient(90deg, #23211e calc(var(--pt-front) - .3em), #938d83 calc(var(--pt-front) + .3em));
+  background-image: linear-gradient(90deg, #f6f2e8 calc(var(--pt-front) - .3em), #8a847a calc(var(--pt-front) + .3em));
   animation: pt-ink linear both;
 }
 @keyframes pt-ink { from { --pt-front: -.3em; } to { --pt-front: calc(100% + .3em); } }
-.pt-j { margin: 0; max-width: 15em; font-size: clamp(34px, 5.4vw, 84px); font-weight: 600; line-height: 1.04; letter-spacing: -.04em; text-wrap: balance; }
+.pt-j { margin: 0; max-width: 13em; font-size: clamp(28px, 4.4vw, 64px); font-weight: 600; line-height: 1.04; letter-spacing: -.04em; text-wrap: balance; }
 @keyframes pt-giveup { to { visibility: hidden; } }
 @media (prefers-reduced-motion: reduce) { .pt { display: none; } }
