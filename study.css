@@ -324,6 +324,50 @@ main { display: block; }
 .ft a { text-decoration: none; }
 .ft a:hover { color: var(--ink); text-decoration: underline; }
 
+/* ---------- a dark chapter: the graphite board inside a light page; the sheet before it tears open ---------- */
+.ch.dk {
+  --bg: #1c1b19; --alt: #252422; --card: #2b2a27; --ink: #f5f5f7; --ink-2: #a1a1a6; --line: #45433f; --acc: #2997ff; --fibre: #4a4844;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 .96 .38 0 0 0 -.16'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  --dots: radial-gradient(circle, rgba(255, 255, 255, .07) 1px, transparent 1.5px);
+  color: var(--ink); background: var(--grain), var(--dots) 0 0 / 24px 24px, var(--bg);
+}
+.ch.dk .m { box-shadow: 0 0 0 1px rgba(255, 255, 255, .08), 0 18px 50px -18px rgba(0, 0, 0, .8); }
+
+/* ---------- product rows stacked in one frame ---------- */
+.stack { display: grid; gap: 12px; width: 100%; }
+.m.pad .stack img, .card-m .stack img { width: 100%; height: auto; max-height: none; border-radius: 10px; box-shadow: 0 0 0 1px rgba(0, 0, 0, .07), 0 6px 20px -10px rgba(0, 0, 0, .18); }
+.card-m .stack { gap: 10px; }
+/* screenshots that bring their own black frame sit on black, closer to the edge */
+.g2.fit > .f { margin-inline: 0; }
+.g2.fit .m.pad { padding: clamp(12px, 2vw, 24px); }
+
+/* ---------- sketch of the old list: grey boxes, no state ---------- */
+
+/* ---------- sketch of the day headings: the past recedes, today is red ---------- */
+.days { display: grid; grid-template-columns: repeat(3, auto); justify-content: center; gap: 28px clamp(32px, 5vw, 72px); text-align: left; }
+.day { display: flex; align-items: center; gap: 18px; }
+.day .dt { flex: none; width: 56px; overflow: hidden; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, .1); text-align: center; }
+.day .dt b { display: block; padding: 3px 0; font-size: 12px; font-weight: 600; color: #fff; }
+.day .dt i { display: block; padding: 4px 0 6px; font-style: normal; font-size: 24px; font-weight: 600; line-height: 1.1; color: #1d1d1f; }
+.day p { margin: 0; font-size: clamp(24px, 3vw, 34px); font-weight: 600; letter-spacing: -.02em; line-height: 1.1; }
+.day small { display: block; margin-top: 4px; font-size: 15px; font-weight: 400; letter-spacing: 0; color: #6e6e73; }
+.day.past p, .day.past .dt i { color: #6e6e73; }
+.day.past .dt b { background: #6e6e73; }
+.day.now p { color: #e0241b; }
+.day.now .dt b { background: #e0241b; }
+.day.next p { color: #1d1d1f; }
+.day.next .dt b { background: #1d1d1f; }
+
+.m video { display: block; width: 100%; height: auto; }
+.g3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: start; }
+.g3 > .f { margin: 0; }
+.g3 .m.pad { padding: clamp(12px, 1.6vw, 20px); }
+.g3 .m.pad img { width: 100%; height: auto; max-height: none; border-radius: 10px; box-shadow: 0 0 0 1px rgba(0, 0, 0, .07), 0 6px 20px -10px rgba(0, 0, 0, .18); }
+.log { list-style: none; margin: 40px auto 0; padding: 0; width: min(760px, 100%); text-align: left; }
+.log li { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 24px; padding: 18px 0; border-top: 1px solid var(--line); font-size: 17px; line-height: 1.45; color: var(--ink); text-wrap: pretty; }
+.log li:last-child { border-bottom: 1px solid var(--line); }
+.log time { font-weight: 600; color: var(--acc); font-variant-numeric: tabular-nums; }
+
 /* ---------- smaller screens ---------- */
 @media (max-width: 1068px) {
   .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -346,6 +390,13 @@ main { display: block; }
   .ba-f { width: calc(100vw - 44px); }
   .ba-tag { font-size: 12px; }
   .who-l { gap: 28px 40px; }
+  .days { grid-template-columns: auto; gap: 20px; }
+  .g3 { grid-template-columns: minmax(0, 1fr); width: min(440px, 100%); margin-inline: auto; }
+  .log li { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 16px 0; }
+  .stack { gap: 8px; }
+  .m.pad:has(> .stack) { padding: 10px; }
+  .g2.fit .m.pad { aspect-ratio: auto; }
+  .g2.fit .m.pad img { height: auto; }
   .m { border-radius: 14px; }
   .hero-m .m { border-radius: 16px; }
 }

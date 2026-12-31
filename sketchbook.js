@@ -34,30 +34,32 @@
   const RESUME = 'https://drive.google.com/file/d/1-JZFGbHOA5dz-EjMepoAYr3hyfAK_iZG/view?usp=sharing';
   const INFO = {
     cover: { t: 'About', rows: [['Owner', 'Mayukh Mallick'], ['Role', 'Senior Product Designer, Aurasell'], ['Based in', 'Bengaluru, India']], link: ['about.html', 'About me'] },
-    work: { t: 'Page', rows: [['Projects', 'Four, from 2021 to 2026'], ['Teams', 'Aurasell, Harness and ChaosNative']], link: [RESUME, 'Resume ↗', 1] },
+    work: { t: 'Page', rows: [['Projects', 'Five, from 2021 to 2026'], ['Teams', 'Aurasell, Harness and ChaosNative']], link: [RESUME, 'Resume ↗', 1] },
     cat: { t: 'Backstage Catalog', rows: [['My role', 'Research, conceptualisation, design and delivery of key feature areas'], ['The team', '1 designer, 1 product manager and 8 engineers'], ['Timeline', 'May 2024 – Jan 2025']], link: ['backstage-catalog.html', 'Open the case study'] },
     cde: { t: 'Cloud Dev Environments', rows: [['My role', 'Research, conceptualisation, design and delivery, plus the marketing site'], ['The team', '1 designer, 1 product manager and 3 engineers'], ['Timeline', 'Jan 2024 – Oct 2025']], link: ['cde.html', 'Open the case study'] },
     lit: { t: 'Litmus Design System', rows: [['My role', 'Researching existing design systems and laying the foundation for ours'], ['The team', '1 designer and 2 engineers'], ['Timeline', 'May 2021 – Feb 2022']], link: ['litmus-design-system.html', 'Open the case study'] },
+    meet: { t: 'Meetings and Live Assist', rows: [['My role', 'Design of both, plus the follow-up polish on the list in code'], ['The team', 'Aurasell’s meetings and AI engineers'], ['Timeline', '2026']], link: ['meetings-live-assist.html', 'Open the case study'] },
     ads: { t: 'Aurasell Design System', rows: [['My role', 'Product designer on the system: foundations, Figma alignment, motion, sound and charts'], ['The team', 'Uday Vunnam led engineering, with Aurasell’s web engineers'], ['Timeline', 'Oct 2026 – today']], link: ['aurasell-design-system.html', 'Open the case study'] },
     notes: { t: 'Comments', rows: [['Keying Bi', 'Director of Design, Harness'], ['June Hong', 'Senior Manager, Harness'], ['Jyoti Bansal', 'CEO, Harness']], link: ['about.html', 'About me'] },
     hi: { t: 'Contact', rows: [['Email', 'mallick370@gmail.com'], ['Based in', 'Bengaluru, India']], link: ['mailto:mallick370@gmail.com', 'Write to me'] },
   };
 
-  // the four projects: their bubbles and pictures lead to the case study
-  const CASE = { ads: 1, cat: 1, cde: 1, lit: 1 };
+  // the five projects: their bubbles and pictures lead to the case study
+  const CASE = { ads: 1, meet: 1, cat: 1, cde: 1, lit: 1 };
 
   // stops of the tour; m: the same stop split into closer views for tall, narrow screens.
   // Every line is about exactly what its cursor points at: a view that holds the stop's cur says the
   // stop's chat; any other view brings its own cur and chat, so the cursor never goes somewhere unexplained
   const STOPS = [
     { name: 'Cover', ids: ['f-cover'], sel: 'f-cover', info: 'cover', cur: ['f-cover', .5, .74], chat: 'You opened my book, bold move' },
-    { name: 'Work', all: true, info: 'work', cur: ['f-cde', .5, .5], chat: 'Four projects. Pick a world, Mario-style' },
+    { name: 'Work', all: true, info: 'work', cur: ['f-cde', .5, .5], chat: 'Five projects. Pick a world, Mario-style' },
     { name: '01 Aurasell Design System', ids: ['s-ads'], sel: 'f-ads', info: 'ads', cur: ['st-a2', .5, 1.04], chat: 'Every move has a reason, like Pixar’s lamp', m: [{ ids: ['f-ads'], cur: ['f-ads', 0.55, 0.85], chat: '145 documented parts, each with a live example' }, { ids: ['f-ads-pil', 'f-ads-dlg'], cur: ['f-ads-dlg', 0.55, 0.85], chat: 'Same tokens, another light. Batman approves' }, ['f-ads-menu', 'st-a1', 'st-a2']] },
-    { name: '02 Backstage Catalog', ids: ['s-cat'], sel: 'f-cat', info: 'cat', cur: ['f-cat', .3, .17], chat: 'Each team builds its own view, LEGO-style', m: [['f-cat'], { ids: ['f-views', 'st-c1'], cur: ['f-views', 0.55, 0.85], chat: 'Save a view, share it with the team' }] },
+    { name: '02 Meetings and Live Assist', ids: ['s-meet'], sel: 'f-mnew', info: 'meet', cur: ['f-mq', .5, .62], chat: 'One call, start to finish. An answer mid-call, like JARVIS for sales reps', m: [{ ids: ['f-mold'], cur: ['f-mold', 0.55, 0.85], chat: 'Before: a table of words, a week at a time' }, { ids: ['f-mnew'], cur: ['f-mnew', 0.55, 0.85], chat: 'After: every call a card, its state in the picture' }, ['f-mla', 'f-mq'], { ids: ['f-msig', 'f-mtask'], cur: ['f-mtask', 0.5, 0.9], chat: 'After the call, the signals and tasks are waiting' }, { ids: ['st-m1', 'st-m2', 'st-m3'], cur: ['st-m3', 0.5, 1.04], chat: 'Before, during and after. Three acts, like a good heist movie' }] },
+    { name: '03 Backstage Catalog', ids: ['s-cat'], sel: 'f-cat', info: 'cat', cur: ['f-cat', .3, .17], chat: 'Each team builds its own view, LEGO-style', m: [['f-cat'], { ids: ['f-views', 'st-c1'], cur: ['f-views', 0.55, 0.85], chat: 'Save a view, share it with the team' }] },
     { name: 'Filters', ids: ['f-chip', 'f-map', 'st-c2'], sel: 'f-chip', info: 'cat', cur: ['f-chip', .93, .66], chat: 'Is or is not: a choice Two-Face would love', m: [['f-chip', 'st-c2'], { ids: ['f-map', 'st-c3'], cur: ['st-c3', 0.5, 1.04], chat: 'Teams now set it up themselves. Usage up 120%' }] },
-    { name: '03 Cloud Dev Environments', ids: ['s-cde'], sel: 'f-cde', info: 'cde', cur: ['f-cde', .64, .62], chat: 'No setup, just code. Q would be proud', m: [['f-cde'], { ids: ['f-dd'], cur: ['f-dd', 0.55, 0.85], chat: 'Four steps: discover, define, develop, deliver' }] },
+    { name: '04 Cloud Dev Environments', ids: ['s-cde'], sel: 'f-cde', info: 'cde', cur: ['f-cde', .64, .62], chat: 'No setup, just code. Q would be proud', m: [['f-cde'], { ids: ['f-dd'], cur: ['f-dd', 0.55, 0.85], chat: 'Four steps: discover, define, develop, deliver' }] },
     { name: 'The waiting state', ids: ['f-sketch', 'f-create', 'st-d1', 'st-d2', 'st-d3'], sel: 'f-create', info: 'cde', cur: ['st-d1', .86, 1.02], chat: 'Straight into the editor, like a warp pipe', m: [{ ids: ['f-sketch', 'f-create'], cur: ['f-create', 0.55, 0.85], chat: 'A Gitspace, created from one screen' }, ['st-d1', 'st-d2'], { ids: ['st-d3'], cur: ['st-d3', 0.5, 1.04], chat: 'Beta at Unscripted, with 3 design partners' }] },
-    { name: '04 Litmus Design System', ids: ['s-lit'], sel: 'f-lit', info: 'lit', cur: ['st-l1', .12, 1.06], chat: 'Every screen audited in two weeks, a Mario speedrun', m: [{ ids: ['f-lit'], cur: ['f-lit', 0.55, 0.85], chat: 'One library, shared in Figma and in code' }, { ids: ['f-app'], cur: ['f-app', 0.55, 0.85], chat: 'The Litmus app, built on the new system' }, { ids: ['f-pal'], cur: ['f-pal', 0.55, 0.85], chat: 'Re-skin for a partner in a snap, Thanos-style' }, ['st-l1', 'st-l2']] },
+    { name: '05 Litmus Design System', ids: ['s-lit'], sel: 'f-lit', info: 'lit', cur: ['st-l1', .12, 1.06], chat: 'Every screen audited in two weeks, a Mario speedrun', m: [{ ids: ['f-lit'], cur: ['f-lit', 0.55, 0.85], chat: 'One library, shared in Figma and in code' }, { ids: ['f-app'], cur: ['f-app', 0.55, 0.85], chat: 'The Litmus app, built on the new system' }, { ids: ['f-pal'], cur: ['f-pal', 0.55, 0.85], chat: 'Re-skin for a partner in a snap, Thanos-style' }, ['st-l1', 'st-l2']] },
     { name: 'Notes from the team', ids: ['s-notes'], info: 'notes', cur: ['cm-2', .82, .92], chat: 'Real quotes, zero biscuits exchanged', m: [{ ids: ['cm-1'], cur: ['cm-1', 0.82, 0.92], chat: 'A note from Harness’s Director of Design' }, ['cm-2'], { ids: ['cm-3'], cur: ['cm-3', 0.82, 0.92], chat: 'From Harness’s CEO, on 2023’s top performers' }] },
     { name: 'Say hello', ids: ['s-hi'], sel: 'f-hi', info: 'hi', cur: ['f-hi', .56, .95], chat: 'No Bat-Signal needed, email works', m: [['f-hi'], { ids: ['st-h1'], cur: ['st-h1', 0.5, 1.04], chat: 'How I think about design, on one sticky' }] },
   ];

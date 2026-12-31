@@ -209,7 +209,7 @@ body.cnv .cv { visibility: visible; }
 /* frames: name above, white surface, the screen inside */
 .fr { margin: 0; background: var(--mat, #fff); box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 6px 18px rgba(40,28,15,.08); }
 .fr::before {
-  content: attr(data-name); position: absolute; left: 0; bottom: 100%; margin-bottom: calc(5px * var(--inv)); white-space: nowrap;
+  content: attr(data-name); position: absolute; left: 0; bottom: 100%; margin-bottom: calc(5px * var(--inv)); white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis;
   font: 500 calc(11px * var(--inv))/1 var(--font); color: #6b655d; pointer-events: none;
 }
 .world.far .fr::before { opacity: 0; }
@@ -217,6 +217,7 @@ body.cnv .cv { visibility: visible; }
 /* every picture sits on a mat of its own background, so nothing runs into the frame edge */
 .fr img { display: block; width: 100%; height: 100%; object-fit: contain; background: var(--mat, #fff); }
 .fr > img { padding: 40px; }
+.fr > video { display: block; width: 100%; height: 100%; padding: 40px; object-fit: contain; background: var(--mat, #fff); }
 /* a picture cut off in its source runs off that edge instead of stopping short inside the mat */
 .fr.bl-r > img { padding-right: 0; object-position: right; }
 .fr.bl-b > img { padding-bottom: 0; object-position: bottom; }
