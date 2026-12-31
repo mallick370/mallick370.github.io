@@ -1,6 +1,6 @@
 /* ---------- Sketchbook: a real book on a desk that opens into a design file ---------- */
 :root {
-  --font: "Host Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font: Figtree, ui-sans-serif, system-ui, sans-serif;
   --mono: "Fragment Mono", ui-monospace, Menlo, monospace;
   --hand: "Caveat", "Bradley Hand", cursive;
   --ink: #23211e; --muted: #6b655d; --line: #e6e1d8;

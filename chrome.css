@@ -2,7 +2,7 @@
    Sits above the CRT glass (z 10) like controls on the set's bezel. */
 :root { --chrome-ink: #0b0b0c; --chrome-muted: #6f6f76; --chrome-line: #e7e7ea; --chrome-chip: #f1f1f3; --chrome-select: #4c7dff; }
 .crumb {
-  position: fixed; left: 20px; top: 16px; z-index: 11; font-family: "Host Grotesk", system-ui, sans-serif; font-size: 13px; font-weight: 600; color: var(--chrome-ink);
+  position: fixed; left: 20px; top: 16px; z-index: 11; font-family: Figtree, system-ui, sans-serif; font-size: 13px; font-weight: 600; color: var(--chrome-ink);
   display: flex; gap: 6px; align-items: center; pointer-events: auto;
 }
 .crumb a { text-decoration: none; color: inherit; }
@@ -24,7 +24,7 @@ body.on-dark .tool:hover { background: rgba(255,255,255,.18); border-color: rgba
 .bar {
   position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 11;
   display: flex; align-items: center; gap: 6px; padding: 5px; background: #fff; border: 1px solid var(--chrome-line); border-radius: 10px;
-  box-shadow: 0 6px 24px rgba(0,0,0,.08); font-family: "Host Grotesk", system-ui, sans-serif; font-size: 12px; font-weight: 600;
+  box-shadow: 0 6px 24px rgba(0,0,0,.08); font-family: Figtree, system-ui, sans-serif; font-size: 12px; font-weight: 600;
 }
 .bar a, .bar button {
   appearance: none; border: 0; background: none; font: inherit; color: var(--chrome-ink); text-decoration: none;
@@ -41,7 +41,7 @@ body.on-dark .tool:hover { background: rgba(255,255,255,.18); border-color: rgba
 .bar .divider { width: 1px; height: 18px; background: var(--chrome-line); }
 .help {
   position: fixed; left: 50%; bottom: 64px; transform: translateX(-50%) translateY(6px); z-index: 11; opacity: 0; pointer-events: none;
-  background: #111; color: #fff; font-family: "Host Grotesk", system-ui, sans-serif; font-size: 12px; padding: 8px 12px; border-radius: 8px; white-space: nowrap; transition: opacity .15s, transform .15s;
+  background: #111; color: #fff; font-family: Figtree, system-ui, sans-serif; font-size: 12px; padding: 8px 12px; border-radius: 8px; white-space: nowrap; transition: opacity .15s, transform .15s;
 }
 .help.show { opacity: 1; transform: translateX(-50%); }
 .help kbd { background: rgba(255,255,255,.15); padding: 1px 6px; border-radius: 4px; font-family: inherit; }
@@ -50,12 +50,12 @@ body.on-dark .tool:hover { background: rgba(255,255,255,.18); border-color: rgba
 .contact {
   position: fixed; inset: 0; z-index: 12; display: grid; place-items: center; padding: 24px;
   background: rgba(10, 10, 14, .62); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-  opacity: 0; pointer-events: none; transition: opacity .2s; font-family: "Host Grotesk", system-ui, sans-serif; color: #fff;
+  opacity: 0; pointer-events: none; transition: opacity .2s; font-family: Figtree, system-ui, sans-serif; color: #fff;
 }
 .contact.show { opacity: 1; pointer-events: auto; }
 .contact-x {
   position: absolute; right: 18px; top: 14px; width: 36px; height: 36px; border-radius: 10px; border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.08);
-  color: #fff; font: 400 22px/1 "Host Grotesk", system-ui, sans-serif; cursor: pointer; display: grid; place-items: center;
+  color: #fff; font: 400 22px/1 Figtree, system-ui, sans-serif; cursor: pointer; display: grid; place-items: center;
 }
 .contact-x:hover { background: rgba(255,255,255,.16); }
 .contact-in { width: min(100%, 1040px); transform: translateY(14px) scale(.98); transition: transform .25s cubic-bezier(.2,.8,.2,1); }
@@ -63,7 +63,7 @@ body.on-dark .tool:hover { background: rgba(255,255,255,.18); border-color: rgba
 .ck-psst { margin: 0 0 40px; text-align: center; font-size: 14px; font-weight: 600; color: rgba(255,255,255,.75); }
 .ck-psst kbd {
   display: inline-grid; place-items: center; min-width: 26px; height: 24px; padding: 0 6px; margin-left: 2px; border-radius: 6px;
-  background: #fff; color: #222; font: 600 12px "Host Grotesk", system-ui, sans-serif; box-shadow: 0 2px 0 #cfcfd4;
+  background: #fff; color: #222; font: 600 12px Figtree, system-ui, sans-serif; box-shadow: 0 2px 0 #cfcfd4;
 }
 .ck-keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; align-items: center; }
 .ck-slot { position: relative; display: grid; grid-template-rows: 84px auto 84px; justify-items: center; align-items: end; row-gap: 14px; }
@@ -133,7 +133,7 @@ html.mobile .ham { display: flex; flex-direction: column; align-items: center; j
 .menu {
   position: fixed; right: 14px; top: 58px; z-index: 13; min-width: 220px; max-width: calc(100vw - 28px); padding: 8px; display: none; flex-direction: column;
   background: #fff; border: 1px solid var(--chrome-line); border-radius: 14px; box-shadow: 0 16px 40px rgba(0,0,0,.22);
-  font-family: "Host Grotesk", system-ui, sans-serif; font-size: 16px; font-weight: 600; color: var(--chrome-ink); transform-origin: top right;
+  font-family: Figtree, system-ui, sans-serif; font-size: 16px; font-weight: 600; color: var(--chrome-ink); transform-origin: top right;
 }
 .menu.open { display: flex; animation: menu-in .18s cubic-bezier(.2,.8,.2,1); }
 @keyframes menu-in { from { transform: scale(.94) translateY(-6px); } }
