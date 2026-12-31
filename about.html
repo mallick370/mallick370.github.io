@@ -96,7 +96,6 @@
   .head::before { content: ""; flex: none; width: 22px; height: 22px; border-radius: 50%; background: #fffaf0; box-shadow: inset 0 0 0 5.5px var(--line-c); }
   .terminus { padding: 8px 0 140px; }
   html.w3d .terminus { padding-bottom: 60vh; }
-  .head.end { --r: 1.5deg; margin: 0; font-size: 34px; }
 
   /* ---------- about ---------- */
   .about { --r: -.5deg; }
@@ -171,9 +170,9 @@
   .cur .who { position: absolute; left: 15px; top: 19px; padding: 3px 7px; border-radius: 4px 9px 9px 9px; background: var(--you); color: #fff; font: 600 12px/1.25 var(--font); white-space: nowrap; }
 
   /* ---------- arrival: each piece is laid down on the desk as it scrolls in ---------- */
-  html.js .pc { transition: opacity .6s cubic-bezier(.2,.8,.2,1) var(--d, 0s), transform .8s cubic-bezier(.2,.8,.2,1) var(--d, 0s); }
+  html.js .pc { transition: opacity .45s cubic-bezier(.2,.8,.2,1) var(--d, 0s), transform .6s cubic-bezier(.2,.8,.2,1) var(--d, 0s); }
   html.js .pc.lay { opacity: 0; transform: translateY(22px) rotate(calc(var(--r, 0deg) + 2.5deg)); }
-  html.js .mark path { transition: stroke-dashoffset 1s cubic-bezier(.3,.7,.2,1) calc(var(--d, 0s) + .45s); }
+  html.js .mark path { transition: stroke-dashoffset .8s cubic-bezier(.3,.7,.2,1) calc(var(--d, 0s) + .3s); }
   html.js .lay .mark path, html.js .lay.head .mark path { stroke-dashoffset: var(--len, 1200); }
   @media (prefers-reduced-motion: reduce) {
     html.js .pc.lay { opacity: 1; transform: rotate(var(--r, 0deg)); }
@@ -229,7 +228,6 @@
     .loc { font-size: 16px; }
     .sec { padding-top: 48px; padding-bottom: 48px; }
     .head { font-size: 38px; margin-bottom: 28px; padding: 12px 20px 12px 14px; gap: 12px; }
-    .head.end { font-size: 28px; }
     .about > .sheet { grid-template-columns: minmax(0, 1fr); gap: 44px; padding: 40px 28px 44px; }
     .about h3 { font-size: 30px; }
     .about p { font-size: 17px; }
@@ -431,7 +429,7 @@
     </div>
   </section>
 
-  <div class="terminus"><p class="pc head end lay"><span class="hand">This line is a loop. Keep scrolling for another lap.</span></p></div>
+  <div class="terminus" aria-hidden="true"></div>
 
 </main>
 
@@ -489,7 +487,7 @@
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js"}}</script>
 <script type="module">
   // the island loads after the page; if it can't (no WebGL, or the library doesn't arrive), the page lays out without it
-  import('./about3d.js?v=20261231solid').catch(() => document.documentElement.classList.remove('w3d'));
+  import('./about3d.js?v=20261231noend').catch(() => document.documentElement.classList.remove('w3d'));
 </script>
 <script src="chrome.js?v=20261231bar"></script>
 </body>

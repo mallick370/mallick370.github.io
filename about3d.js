@@ -271,6 +271,30 @@ const placeBeetle = (d) => {
   car.position.copy(A.p).lerp(B.p, f).addScaledVector(by, .035);
 };
 placeBeetle(.4);
+// its run: launched at V0, slowed by the climb (v² = V0² − 2gh), then rolling out along the exit to a stop
+const V0 = 3.4, G = 2.2, START = .4;
+const heightAt = (d) => {
+  const { at, frames } = beetle;
+  let i = 1;
+  while (i < at.length - 1 && at[i] < d) i++;
+  const f = Math.max(0, Math.min(1, (d - at[i - 1]) / (at[i] - at[i - 1] || 1)));
+  return frames[i - 1].p.y + (frames[i].p.y - frames[i - 1].p.y) * f;
+};
+const ride = { phase: 'wait', t: 0, d: START };
+const runBeetle = (dt) => {
+  const { len, at, car } = beetle, out = at[74], stop = len - .4;
+  ride.t += dt;
+  if (ride.phase === 'wait') { car.scale.setScalar(Math.min(1, ride.t / .2)); if (ride.t > .8) Object.assign(ride, { phase: 'go', t: 0 }); }
+  else if (ride.phase === 'go') {
+    const v = ride.d < out ? Math.sqrt(Math.max(.3, V0 * V0 - 2 * G * heightAt(ride.d))) : V0 * Math.sqrt(Math.max(0, (stop - ride.d) / (stop - out))) + .04;
+    ride.d = Math.min(stop, ride.d + v * dt);
+    if (ride.d >= stop) Object.assign(ride, { phase: 'rest', t: 0 });
+  } else if (ride.phase === 'rest') {
+    car.scale.setScalar(Math.max(0, 1 - Math.max(0, ride.t - .7) / .2));
+    if (ride.t > .9) Object.assign(ride, { phase: 'wait', t: 0, d: START });
+  }
+  placeBeetle(ride.d);
+};
 // Experience: office towers, lit floor by floor
 const windows = (cols, rows) => {
   const c = document.createElement('canvas'), cw = 24, ch = 26;
@@ -458,15 +482,23 @@ const uOf = (p) => {
 };
 // the loop follows the scroll: keep scrolling past the end and the page wraps to the top while the train carries on
 // into Hello for another lap; scroll up past the top after a lap and it wraps back the same way
-let lap = 0, push = 0;
+let lap = 0, push = 0, lastPush = 0, edgeSince = 0;
+addEventListener('scroll', () => {
+  const edge = scrollY <= 0 || scrollY >= root.scrollHeight - innerHeight - 2;
+  edgeSince = edge ? edgeSince || performance.now() : 0;
+}, { passive: true });
 const wrap = (dy) => {
-  const max = root.scrollHeight - innerHeight;
+  const max = root.scrollHeight - innerHeight, t = performance.now();
+  // a fling that lands on the edge keeps sending wheel events for a moment; those aren't a request for another lap
+  if (!edgeSince || t - edgeSince < 650) { push = 0; return; }
+  if (t - lastPush > 300) push = 0;
+  lastPush = t;
   if (dy > 0 && scrollY >= max - 2) {
     push += dy;
-    if (push > 140) { push = 0; lap++; scrollTo({ top: 0, behavior: 'instant' }); }
+    if (push > 140) { push = 0; edgeSince = 0; lap++; scrollTo({ top: 0, behavior: 'instant' }); }
   } else if (dy < 0 && scrollY <= 0 && lap > 0) {
     push += dy;
-    if (push < -140) { push = 0; lap--; scrollTo({ top: max, behavior: 'instant' }); }
+    if (push < -140) { push = 0; edgeSince = 0; lap--; scrollTo({ top: max, behavior: 'instant' }); }
   } else push = 0;
 };
 addEventListener('wheel', (e) => wrap(e.deltaY), { passive: true });
@@ -552,13 +584,17 @@ const aim = () => {
   camera.updateProjectionMatrix();
 };
 // phones: the widest stretch of open desk between the cards, where the island should show
-const blocks = [...document.querySelectorAll('.hero > .pc, .sec, .terminus')];
-const openBand = () => {
+const blocks = [...document.querySelectorAll('.hero > .pc, .sec')];
+const openBand = (prev) => {
   const H = innerHeight, lo = 56, hi = H - 16;
   const cov = blocks.map((el) => el.getBoundingClientRect()).filter((r) => r.bottom > lo && r.top < hi).map((r) => [Math.max(lo, r.top), Math.min(hi, r.bottom)]).sort((a, b) => a[0] - b[0]);
   let y = lo, best = [lo, lo];
   for (const [a, b] of cov) { if (a - y > best[1] - best[0]) best = [y, a]; y = Math.max(y, b); }
   if (hi - y > best[1] - best[0]) best = [y, hi];
+  if (prev) {
+    let y2 = lo;
+    for (const [a, b] of [...cov, [hi, hi]]) { if (prev - y2 >= 90 && a - prev >= 90) return prev; y2 = Math.max(y2, b); }
+  }
   return best[1] - best[0] > 80 ? (best[0] + best[1]) / 2 : H * .3;
 };
 // how far back the camera must stand to fit a half-width x and half-depth y in the world's space
@@ -567,16 +603,17 @@ const fit = (x, y) => {
   return Math.max(x / (t * view.rw / innerHeight), y / (t * view.rh / innerHeight));
 };
 
-const now = { u: 0, ov: 1, spin: still.matches ? 0 : .55, p: 0, py: 0 };
-const goal = { u: 0, ov: 1, spin: 0, p: 0, py: 0, base: 0 };
+const now = { u: 0, ov: 1, p: 0, py: 0 };
+const goal = { u: 0, ov: 1, p: 0, py: 0, base: 0 };
 let az = null;
 const read = () => {
   const s = scrollY;
   goal.base = stopAt(s) + lap * STN_U.length;
   goal.p = goal.base;
   goal.u = uOf(goal.p);
-  goal.py = narrow() ? openBand() : 0;
-  goal.ov = 1 - ease(Math.max(0, Math.min(1, s / Math.max(1, S[1] * .6))));
+  goal.py = narrow() ? openBand(goal.py) : 0;
+  // the view of the whole island is only for arriving at the page; after a lap the camera stays riding with the train
+  goal.ov = still.matches ? 1 : lap > 0 ? 0 : 1 - ease(Math.max(0, Math.min(1, s / Math.max(1, S[1] * .6))));
 };
 const tgt = V(), cam = V();
 const draw = () => {
@@ -587,8 +624,8 @@ const draw = () => {
   az = a;
   const f = 1 - now.ov, travel = Math.sin(Math.PI * (now.p % 1));
   tgt.set(0, TOP, 0).lerp(V(mid.x * .82, RAIL_TOP + .2, mid.z * .82), f);
-  const dist = THREE.MathUtils.lerp(fit(14.2, 10.4) * 1.08, fit(5.2, 3.3) * (1 + .22 * travel), f);
-  const el = THREE.MathUtils.lerp(.86, .5, f), ang = az - .5 + now.spin;
+  const dist = THREE.MathUtils.lerp(fit(14.2, 10.4) * 1.08, fit(5.2, 3.3) * (1 + .1 * travel), f);
+  const el = THREE.MathUtils.lerp(.86, .5, f), ang = az - .5;
   cam.set(Math.cos(el) * Math.cos(ang), Math.sin(el), Math.cos(el) * Math.sin(ang)).multiplyScalar(dist).add(tgt);
   camera.position.copy(cam);
   camera.lookAt(tgt);
@@ -601,22 +638,17 @@ const tick = (t) => {
   const dt = Math.min(.05, last ? (t - last) / 1000 : .016);
   last = t;
   const k = still.matches ? 1 : 1 - Math.exp(-dt * 6);
-  const nearLoop = Math.abs((((now.p % 5) + 5) % 5) - 1) < 1.3 || now.ov > .25;
-  if (nearLoop && !still.matches) {
-    // a pause at the start, as if just let go, then once through the loop and out
-    beetle.t += dt;
-    const go = beetle.len / 2.6, cycle = go + .9, ph = beetle.t % cycle;
-    placeBeetle(ph < .9 ? .4 : .4 + (beetle.len - .8) * Math.min(1, (ph - .9) / go) ** 1.15);
-  }
+  const nearLoop = Math.abs((((now.p % 5) + 5) % 5) - 1) < 1.3;
+  if (nearLoop && !still.matches) runBeetle(dt);
   let moving = nearLoop && !still.matches;
-  for (const key of ['u', 'ov', 'spin', 'p', 'py']) {
+  for (const key of ['u', 'ov', 'p', 'py']) {
     const d = goal[key] - now[key];
-    now[key] = Math.abs(d) < (key === 'py' ? .5 : 1e-5) ? goal[key] : now[key] + d * (key === 'spin' ? 1 - Math.exp(-dt * 2.2) : k);
+    now[key] = Math.abs(d) < (key === 'py' ? .5 : 1e-5) ? goal[key] : now[key] + d * k;
     if (now[key] !== goal[key]) moving = true;
   }
   // a chime as the train comes to rest at a stop it wasn't already at
   const at = Math.round(now.p);
-  if (Math.abs(now.p - at) < .004 && Math.abs(goal.p - at) < 1e-6 && at !== docked) { docked = at; chime(at); }
+  if (Math.abs(now.p - at) < .012 && Math.abs(goal.p - at) < 1e-6 && at !== docked) { docked = at; chime(at); }
   draw();
   if (moving) raf = requestAnimationFrame(tick);
   else last = 0;
