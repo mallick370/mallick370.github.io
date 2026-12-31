@@ -19,7 +19,7 @@
   const scene = $('#scene'), desk = $('#desk'), cover = $('#cover'), band = $('#band'), hint = $('#hint');
   const shadeR = $('#shadeR'), shF = $('#shF'), shB = $('#shB');
   const cv = $('#cv'), world = $('#world'), ink = $('#ink');
-  const sel = $('#sel'), dims = $('#dims'), marq = $('#marq'), cur = $('#cur'), chat = $('#chat'), chatSay = $('#chatSay'), chatGo = $('#chatGo');
+  const sel = $('#sel'), dims = $('#dims'), marq = $('#marq'), cur = $('#cur'), you = $('#you'), chat = $('#chat'), chatSay = $('#chatSay'), chatGo = $('#chatGo');
   const track = $('#track'), zoomEl = $('#zoom'), followBtn = $('#followBtn'), followTxt = $('#followTxt');
   const lpList = $('#lpList'), rpName = $('#rpName'), rpW = $('#rpW'), rpH = $('#rpH'), rpTitle = $('#rpTitle'), rpDl = $('#rpDl'), rpLink = $('#rpLink');
   const nowName = $('#nowName'), nowIdx = $('#nowIdx'), clearBtn = $('#clearInk');
@@ -149,6 +149,7 @@
   let ux = 0, uy = 0, uz = 1, uvx = 0, uvy = 0, uvz = 0, following = true;
   let cam = null, active = -1, settled = false, manual = null;
   let cwx = 0, cwy = 0, cvx = 0, cvy = 0, curReady = false;
+  let yx = 0, yy = 0, yvx = 0, yvy = 0, youReady = false;
   let lastInv = 0, lastInfo = '';
 
   const camAt = (Yc, A) => {
@@ -241,7 +242,22 @@
     cur.classList.toggle('show', alpha > .95);
     nowName.textContent = st.name;
     nowIdx.textContent = `${cams[active].stop + 1} / ${STOPS.length}`;
-    return Math.hypot(gx - cwx, gy - cwy) * s > .3 || Math.abs(cvx) + Math.abs(cvy) > .5;
+    // the visitor's cursor trails Mayukh's while following, on the side away from the bubble
+    // beside Mayukh, in the same gap his cursor was placed in: on his left, or past his name tag
+    // when the bubble opens left or the left edge is too close; phones have no room for a second cursor
+    // and never on the frame's size tag
+    const right = 15 + cur.querySelector('.who').offsetWidth + 12, cy0 = ty + cwy * s;
+    const dr = sel.classList.contains('show') ? dims.getBoundingClientRect() : null;
+    const clear = (ox) => !dr || !(csx + ox < dr.right && csx + ox + 70 > dr.left && cy0 < dr.bottom && cy0 + 42 > dr.top);
+    const leftOk = !cur.classList.contains('flip') && csx - 64 >= (vw >= 1100 ? 240 : 0) + 12;
+    const ox = leftOk && clear(-64) ? -64 : clear(right) ? right : -64;
+    const ytx = csx + ox, yty = cy0;
+    if (!youReady || RM.matches) { yx = ytx; yy = yty; yvx = yvy = 0; youReady = true; }
+    else { [yx, yvx] = spring(yx, yvx, ytx, W(.9), dt); [yy, yvy] = spring(yy, yvy, yty, W(.9), dt); }
+    you.style.transform = `translate(${yx}px, ${yy}px)`;
+    you.classList.toggle('show', alpha > .95 && following && vw >= 700);
+    const youMoving = Math.hypot(ytx - yx, yty - yy) > .3 || Math.abs(yvx) + Math.abs(yvy) > .5;
+    return youMoving || Math.hypot(gx - cwx, gy - cwy) * s > .3 || Math.abs(cvx) + Math.abs(cvy) > .5;
   };
 
   const updateInfo = (st, pick) => {
@@ -463,7 +479,7 @@
     const alpha = smooth(.88, .995, p);
     cv.style.opacity = alpha;
     if (p > .7 && renderCanvas(Y, dt, alpha)) busy = true;
-    if (p <= .7) { cur.classList.remove('show'); chat.classList.remove('show'); curReady = false; }
+    if (p <= .7) { cur.classList.remove('show'); you.classList.remove('show'); chat.classList.remove('show'); curReady = youReady = false; }
 
     if (busy) { raf = requestAnimationFrame(frame); }
     else last = 0;

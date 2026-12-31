@@ -16,14 +16,23 @@
 <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/favicon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Figtree:wght@400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/mayukh.webp">
 <link rel="stylesheet" href="chrome.css?v=20261231fig">
-<link rel="stylesheet" href="sketchbook.css?v=20261231nomono">
+<link rel="stylesheet" href="sketchbook.css?v=20261231notes">
 <link rel="stylesheet" href="header.css?v=20261231fig">
 <link rel="stylesheet" href="transition.css?v=20261231fig">
 </head>
 <body>
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+  <!-- pencil grain: the lead catches the paper's tooth, so strokes thin and skip in places -->
+  <filter id="graphite" x="-2%" y="-10%" width="104%" height="120%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" result="tooth"/>
+    <feColorMatrix in="tooth" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.75" result="grain"/>
+    <feComposite in="SourceGraphic" in2="grain" operator="in" result="lead"/>
+    <feDisplacementMap in="lead" in2="tooth" scale=".9" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
 <script src="transition.js?v=20261231b"></script>
 
 <!-- top bar: a desk at first, then the file's title bar once the page becomes a canvas -->
@@ -202,7 +211,7 @@
           </div>
           <a class="hi-back" href="classic.html"><span aria-hidden="true">←</span> The classic site</a>
         </div>
-        <div class="sticky y" id="st-h1" style="left:1280px;top:140px;width:460px;height:460px;--r:2.5deg"><p>Good design starts with curiosity. Intention makes it better. Ease is how you know it worked.</p><span class="by">Mayukh</span></div>
+        <div class="sticky y" id="st-h1" style="left:1280px;top:140px;width:460px;height:520px;--r:2.5deg"><p>Good design starts with curiosity. Intention makes it better. Ease is how you know it worked.</p><span class="by">Mayukh</span></div>
       </section>
 
       <svg class="ink" id="ink" aria-hidden="true"></svg>
@@ -212,6 +221,10 @@
     <div class="ov">
       <div class="sel" id="sel" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="dims" id="dims"></span></div>
       <div class="marq" id="marq" aria-hidden="true"></div>
+      <div class="cur you" id="you" aria-hidden="true">
+        <svg viewBox="0 0 20 22"><path d="M2.5 2.2 17 10.4l-6.6 1.5-3.4 6.3z"/></svg>
+        <span class="who">You</span>
+      </div>
       <div class="cur" id="cur">
         <svg viewBox="0 0 20 22" aria-hidden="true"><path d="M2.5 2.2 17 10.4l-6.6 1.5-3.4 6.3z"/></svg>
         <span class="who" aria-hidden="true">Mayukh</span>
@@ -281,6 +294,6 @@
 </template>
 
 <script src="chrome.js?v=20261231c"></script>
-<script src="sketchbook.js?v=20261231e"></script>
+<script src="sketchbook.js?v=20261231you4"></script>
 </body>
 </html>
