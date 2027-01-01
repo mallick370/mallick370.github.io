@@ -24,7 +24,7 @@
     --graphite: #1f1d1b; --graphite-2: #3a3835;
     --ink: #23211e; --ink-2: #4a453f; --muted: #6b655d;
     --desk: #e8e3da; --paper: #fbf9f4; --white: #fffefb; --kraft: #d6c09a;
-    --crayon: #2448d8; --you: #cc4a14;
+    --crayon: #2448d8;
     --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
     --fibers: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.035 .42' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .35  0 0 0 0 .3  0 0 0 0 .22  0 0 0 -3.2 1.08'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23f)'/%3E%3C/svg%3E");
   }
@@ -167,10 +167,6 @@
   .card .grade { font-weight: 600; color: var(--ink); }
   .circ { position: relative; display: inline-block; margin-left: 8px; padding: 0 2px; }
   .circ .mark { left: -10px; top: -4px; width: calc(100% + 24px); height: calc(100% + 8px); }
-
-  /* ---------- the visitor's cursor gets a name tag, as on the sketchbook ---------- */
-  .cur { position: fixed; left: 0; top: 0; z-index: 40; opacity: 0; transition: opacity .2s; pointer-events: none; }
-  .cur .who { position: absolute; left: 15px; top: 19px; padding: 3px 7px; border-radius: 4px 9px 9px 9px; background: var(--you); color: #fff; font: 600 12px/1.25 var(--font); white-space: nowrap; }
 
   /* ---------- arrival: each piece is laid down on the desk as it scrolls in ---------- */
   html.js .pc { transition: opacity .45s cubic-bezier(.2,.8,.2,1) var(--d, 0s), transform .6s cubic-bezier(.2,.8,.2,1) var(--d, 0s); }
@@ -441,7 +437,6 @@
 </main>
 
 
-<div class="cur" id="you" aria-hidden="true"><span class="who">You</span></div>
 
 <script>
 (() => {
@@ -483,12 +478,6 @@
   }), { rootMargin: '0px 0px -8% 0px', threshold: .12 });
   document.querySelectorAll('.lay').forEach((el) => io.observe(el));
 
-  // your own cursor gets a name tag, as on the sketchbook
-  const you = document.getElementById('you');
-  if (matchMedia('(pointer: fine)').matches) {
-    addEventListener('pointermove', (e) => { you.style.opacity = 1; you.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`; }, { passive: true });
-    document.documentElement.addEventListener('pointerleave', () => { you.style.opacity = 0; });
-  }
 })();
 </script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js"}}</script>
@@ -496,6 +485,6 @@
   // the island loads after the page; if it can't (no WebGL, or the library doesn't arrive), the page lays out without it
   import('./about3d.js?v=20261231clay').catch(() => document.documentElement.classList.remove('w3d'));
 </script>
-<script src="chrome.js?v=20261231tone2"></script>
+<script src="chrome.js?v=20270101yc"></script>
 </body>
 </html>

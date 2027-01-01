@@ -6,7 +6,7 @@
   --ink: #23211e; --muted: #6b655d; --line: #e6e1d8;
   --desk: #e8e3da; --paper: #fbf9f4; --canvas: #f1eee8;
   --board: #2b2a28;
-  --blue: #0071e3; --me: #0071e3; --you: #cc4a14;
+  --blue: #0071e3; --me: #0071e3;
   --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
   --fibers: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.035 .42' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .35  0 0 0 0 .3  0 0 0 0 .22  0 0 0 -3.2 1.08'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23f)'/%3E%3C/svg%3E");
 }
@@ -330,7 +330,6 @@ body.cnv .cv { visibility: visible; }
 .marq { position: absolute; left: 0; top: 0; border: 1px solid var(--blue); background: rgba(0,113,227,.08); display: none; }
 .cur { position: absolute; left: 0; top: 0; opacity: 0; transition: opacity .3s; }
 .cur.show { opacity: 1; }
-.cur.you { --me: var(--you); }
 .cur svg { display: block; width: 20px; height: 22px; fill: var(--me); stroke: #fff; stroke-width: 1.4; stroke-linejoin: round; filter: drop-shadow(0 1px 1.5px rgba(0,0,0,.3)); }
 .cur .who { position: absolute; left: 15px; top: 19px; padding: 3px 7px; border-radius: 4px 9px 9px 9px; background: var(--me); color: #fff; font: 600 12px/1.25 var(--font); white-space: nowrap; }
 .cur .chat {
