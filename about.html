@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/favicon-192.png">
@@ -12,9 +12,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="preload" as="image" href="assets/mayukh.webp">
-<link rel="stylesheet" href="chrome.css?v=20261231bar2" />
+<link rel="stylesheet" href="chrome.css?v=20270101mob2" />
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="header.css?v=20261231res">
+<link rel="stylesheet" href="header.css?v=20270101mob1">
 <link rel="stylesheet" href="work-nav.css?v=20270101wn">
 <link rel="stylesheet" href="transition.css?v=20261231mid">
 <style>
@@ -60,7 +60,7 @@
   .mark.crayon { filter: url(#crayon); }
 
   /* ---------- hero: the photo and the name ---------- */
-  .hero { min-height: 100svh; padding: 112px 0 72px; display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 1fr); gap: 72px; align-items: center; }
+  .hero { min-height: 100svh; padding: calc(112px + var(--st, 0px)) 0 72px; display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 1fr); gap: 72px; align-items: center; }
   .polaroid { margin: 0; --r: -1.5deg; }
   .polaroid .sheet { --bg: #fff; --tooth: .08; padding: 16px 16px 0; }
   .polaroid img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; filter: saturate(.94) contrast(1.02); }
@@ -85,7 +85,7 @@
   .snd { appearance: none; display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border: 0; border-radius: 8px; background: none;
     color: var(--sh-ink, #23211e); font: 500 13px/1 Figtree, system-ui, sans-serif; cursor: pointer; transition: background-color .15s; }
   .snd[hidden] { display: none; }
-  .snd:hover { background: var(--sh-hover, #f1ede6); }
+  @media (hover: hover) and (pointer: fine) { .snd:hover { background: var(--sh-hover, #f1ede6); } }
   .snd svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
   .snd .spk { fill: currentColor; }
   .snd .on, .snd[aria-pressed="true"] .off { display: none; }
@@ -486,7 +486,7 @@
   // the island loads after the page; if it can't (no WebGL, or the library doesn't arrive), the page lays out without it
   import('./about3d.js?v=20261231clay').catch(() => document.documentElement.classList.remove('w3d'));
 </script>
-<script src="chrome.js?v=20270101sh1"></script>
+<script src="chrome.js?v=20270101mob1"></script>
 <script src="work-nav.js?v=20270101wn2"></script>
 <script async src="https://bestportfolio.in/badge.js" data-portfolio="mayukh-mallick"></script>
 </body>

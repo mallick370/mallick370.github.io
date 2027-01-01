@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/favicon-192.png">
@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="chrome.css?v=20261231bar2" />
+<link rel="stylesheet" href="chrome.css?v=20270101mob2" />
 <link rel="stylesheet" href="crt.css?v=20261019s" />
 <style>
   :root {
@@ -90,7 +90,7 @@
     box-shadow: inset 0 31.5px 31.5px 0 rgba(255,255,255,.12), inset 0 -5.25px 5.25px 0 rgba(48,48,48,.10);
     transition: transform .12s ease, box-shadow .12s ease;
   }
-  .cta:hover { transform: translateY(-2px); box-shadow: inset 0 31.5px 31.5px 0 rgba(255,255,255,.12), inset 0 -5.25px 5.25px 0 rgba(48,48,48,.10), 0 8px 0 0 rgba(0,0,0,.35); }
+  @media (hover: hover) and (pointer: fine) { .cta:hover { transform: translateY(-2px); box-shadow: inset 0 31.5px 31.5px 0 rgba(255,255,255,.12), inset 0 -5.25px 5.25px 0 rgba(48,48,48,.10), 0 8px 0 0 rgba(0,0,0,.35); } }
   .cta:active { transform: translateY(2px); }
 
   /* Coins */
@@ -164,7 +164,8 @@
     box-shadow: inset 0 0 0 10px #ffdcc5, 14px 14px 0 rgba(0,0,0,.35);
     transition: transform .2s ease;
   }
-  .billboard:hover .bb-board, .billboard:focus-visible .bb-board { transform: translateY(-10px); }
+  .billboard:focus-visible .bb-board { transform: translateY(-10px); }
+  @media (hover: hover) and (pointer: fine) { .billboard:hover .bb-board { transform: translateY(-10px); } }
   .billboard .bb-board img { display: block; width: 100%; height: 100%; object-fit: cover; background: #222; }
   .billboard .bb-tag {
     position: absolute; right: 36px; bottom: 36px; padding: 12px 14px 10px;
@@ -253,7 +254,7 @@
   }
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="header.css?v=20261231res">
+<link rel="stylesheet" href="header.css?v=20270101mob1">
 <link rel="stylesheet" href="work-nav.css?v=20270101wn">
 <link rel="stylesheet" href="transition.css?v=20261231mid">
 </head>
@@ -663,7 +664,7 @@
   import { initCRT } from './crt.js?v=20261019s';
   initCRT({ target: '#world', mount: '#chrome-controls' });
 </script>
-<script src="chrome.js?v=20270101sh1"></script>
+<script src="chrome.js?v=20270101mob1"></script>
 <script src="work-nav.js?v=20270101wn2"></script>
 <script type="module" src="game.js?v=20261019s"></script>
 <script async src="https://bestportfolio.in/badge.js" data-portfolio="mayukh-mallick"></script>

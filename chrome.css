@@ -1,5 +1,10 @@
 /* ---------- shared page chrome: breadcrumb, icon tools, bottom toolbar ----------
    Sits above the CRT glass (z 10) like controls on the set's bezel. */
+:root { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; } /* no font inflation in landscape */
+/* controls answer a tap at once (no double-tap-zoom wait), and a long press doesn't select their label */
+a, button, [role="button"], summary, label { touch-action: manipulation; }
+button, [role="button"], summary { -webkit-user-select: none; user-select: none; }
+:root { --st: env(safe-area-inset-top, 0px); --sl: env(safe-area-inset-left, 0px); --sr: env(safe-area-inset-right, 0px); --sx: calc(var(--sl) + var(--sr)); }
 :root { --chrome-ink: #0b0b0c; --chrome-muted: #6f6f76; --chrome-line: #e7e7ea; --chrome-chip: #f1f1f3; --chrome-select: #4c7dff; }
 .crumb {
   position: fixed; left: 20px; top: 16px; z-index: 11; font-family: Figtree, system-ui, sans-serif; font-size: 13px; font-weight: 600; color: var(--chrome-ink);
@@ -12,14 +17,14 @@
   width: 30px; height: 30px; border-radius: 7px; display: grid; place-items: center; color: #333; text-decoration: none;
   border: 1px solid transparent; transition: background .15s, border-color .15s;
 }
-.tool:hover { background: #fff; border-color: var(--chrome-line); }
+@media (hover: hover) and (pointer: fine) { .tool:hover { background: #fff; border-color: var(--chrome-line); } }
 .tool svg { width: 15px; height: 15px; }
 .tools .gap { width: 10px; }
 
 /* on the sky-blue hero the chrome is white */
 body.on-dark .crumb, body.on-dark .crumb .sep, body.on-dark .crumb .here { color: #fff; text-shadow: 0 1px 0 rgba(0,0,0,.25); }
 body.on-dark .tool { color: #fff; }
-body.on-dark .tool:hover { background: rgba(255,255,255,.18); border-color: rgba(255,255,255,.35); }
+@media (hover: hover) and (pointer: fine) { body.on-dark .tool:hover { background: rgba(255,255,255,.18); border-color: rgba(255,255,255,.35); } }
 
 .bar {
   position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 11;
@@ -30,13 +35,13 @@ body.on-dark .tool:hover { background: rgba(255,255,255,.18); border-color: rgba
   appearance: none; border: 0; background: none; font: inherit; color: var(--chrome-ink); text-decoration: none;
   padding: 7px 10px; border-radius: 6px; cursor: pointer; display: inline-grid; place-items: center; min-width: 30px;
 }
-.bar a:hover, .bar button:hover { background: var(--chrome-chip); }
+@media (hover: hover) and (pointer: fine) { .bar a:hover, .bar button:hover { background: var(--chrome-chip); } }
 .bar .on { background: var(--chrome-select); color: #fff; }
-.bar .on:hover { background: var(--chrome-select); }
+@media (hover: hover) and (pointer: fine) { .bar .on:hover { background: var(--chrome-select); } }
 .bar .pager { display: flex; align-items: center; gap: 2px; color: var(--chrome-muted); font-weight: 500; padding: 0 2px; }
 .bar .pager span { min-width: 36px; text-align: center; font-variant-numeric: tabular-nums; }
 .bar button:disabled { opacity: .3; cursor: default; }
-.bar button:disabled:hover { background: none; }
+@media (hover: hover) and (pointer: fine) { .bar button:disabled:hover { background: none; } }
 .bar svg { width: 12px; height: 12px; }
 .bar .divider { width: 1px; height: 18px; background: var(--chrome-line); }
 .help {
@@ -57,7 +62,7 @@ body.on-dark .tool:hover { background: rgba(255,255,255,.18); border-color: rgba
   position: absolute; right: 18px; top: 14px; width: 36px; height: 36px; border-radius: 10px; border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.08);
   color: #fff; font: 400 22px/1 Figtree, system-ui, sans-serif; cursor: pointer; display: grid; place-items: center;
 }
-.contact-x:hover { background: rgba(255,255,255,.16); }
+@media (hover: hover) and (pointer: fine) { .contact-x:hover { background: rgba(255,255,255,.16); } }
 .contact-in { width: min(100%, 1040px); transform: translateY(14px) scale(.98); transition: transform .25s cubic-bezier(.2,.8,.2,1); }
 .contact.show .contact-in { transform: none; }
 .ck-psst { margin: 0 0 40px; text-align: center; font-size: 14px; font-weight: 600; color: rgba(255,255,255,.75); }
@@ -77,7 +82,7 @@ body.on-dark .tool:hover { background: rgba(255,255,255,.18); border-color: rgba
   width: 24px; height: 24px; border-radius: 6px; border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.08); color: #fff; cursor: pointer; display: grid; place-items: center; padding: 0;
 }
 .ck-copy svg { width: 14px; height: 14px; }
-.ck-copy:hover { background: rgba(255,255,255,.18); }
+@media (hover: hover) and (pointer: fine) { .ck-copy:hover { background: rgba(255,255,255,.18); } }
 .ck-copy.ok { background: #2ecc71; border-color: #2ecc71; color: #042; }
 
 /* the keycap itself: dark base, coloured cap, a letter in the corner */
@@ -97,7 +102,7 @@ body.on-dark .tool:hover { background: rgba(255,255,255,.18); border-color: rgba
 .ck-key .ck-tile svg { width: 40px; height: 40px; }
 .ck-key .fig { width: 36px; height: 54px; }
 .ck-key .arrow { width: 48px; height: 48px; }
-.ck-key:hover { transform: translateY(-3px); box-shadow: 0 24px 40px rgba(0,0,0,.5), 0 2px 0 rgba(255,255,255,.08) inset; }
+@media (hover: hover) and (pointer: fine) { .ck-key:hover { transform: translateY(-3px); box-shadow: 0 24px 40px rgba(0,0,0,.5), 0 2px 0 rgba(255,255,255,.08) inset; } }
 .ck-key:focus-visible { box-shadow: 0 0 0 3px #fff, 0 18px 36px rgba(0,0,0,.45); }
 .ck-key:active, .ck-key.down { transform: translateY(4px); box-shadow: 0 8px 18px rgba(0,0,0,.4), 0 2px 0 rgba(255,255,255,.08) inset; }
 .ck-key:active .ck-cap, .ck-key.down .ck-cap { top: 9px; bottom: 9px; }
@@ -161,5 +166,6 @@ html.mobile .ham { display: flex; flex-direction: column; align-items: center; j
   touch-action: none; cursor: default;
 }
 .sbar.on { opacity: 1; }
-.sbar:hover, .sbar.drag { width: 9px; background: rgba(128, 124, 118, .8); }
+.sbar.drag { width: 9px; background: rgba(128, 124, 118, .8); }
+@media (hover: hover) and (pointer: fine) { .sbar:hover { width: 9px; background: rgba(128, 124, 118, .8); } }
 @media (forced-colors: active) { .sbar { background: CanvasText; } }

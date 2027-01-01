@@ -158,20 +158,24 @@ if (IS_MOBILE && bar) {
     const [r, g, b, a = 1] = m[1].split(/[\s,/]+/).filter(Boolean).map(Number);
     return a < .5 ? null : [r, g, b];
   };
-  // the colour behind a point: the topmost visible thing under the header there that paints a solid background.
-  // Painted layers often ignore the pointer (torn edges, backdrops), so for one look everything is made hittable;
-  // anything faded out or hidden, the loading screen and the header itself are skipped.
-  const hit = document.createElement('style');
-  hit.textContent = '*{pointer-events:auto!important}';
+  // the colour behind a point: the innermost visible thing under the header there that paints a solid background.
+  // The painted blocks are listed once (and again when the page changes size); a look is then a few rectangle checks,
+  // so scrolling never waits on a restyle of the whole page. The loading screen and the header itself are skipped.
   const shown = (e) => { for (; e && e !== document.body; e = e.parentElement) { const c = getComputedStyle(e); if (+c.opacity < .05 || c.visibility === 'hidden' || c.display === 'none') return false; } return true; };
-  const behind = (x, y) => {
-    document.head.append(hit);
-    const stack = document.elementsFromPoint(x, y);
-    hit.remove();
-    for (const e of stack) {
-      if (sh.contains(e) || e.closest('.pt')) continue;
+  let painted = [];
+  const list = () => {
+    painted = [];
+    const wide = innerWidth * .5;
+    for (const e of document.body.querySelectorAll('*')) {
+      if (e.offsetWidth < wide || sh.contains(e) || e.closest('.pt, dialog')) continue;
       const c = rgb(getComputedStyle(e).backgroundColor);
-      if (c && shown(e)) return c;
+      if (c) painted.push([e, c]);
+    }
+  };
+  const behind = (x, y) => {
+    for (let i = painted.length - 1; i >= 0; i--) {
+      const [e, c] = painted[i], r = e.getBoundingClientRect();
+      if (x >= r.left && x <= r.right && y >= r.top && y <= r.bottom && shown(e)) return c;
     }
     return rgb(getComputedStyle(document.body).backgroundColor) || [250, 249, 246];
   };
@@ -201,10 +205,13 @@ if (IS_MOBILE && bar) {
     if (queued || performance.now() - lastRun < 100) return;
     queued = requestAnimationFrame(() => { queued = 0; lastRun = performance.now(); tone(); });
   };
+  let relist = 0;
+  const again = () => { clearTimeout(relist); relist = setTimeout(() => { list(); last = ''; tone(); }, 200); };
   addEventListener('scroll', soon, { passive: true });
-  addEventListener('resize', soon);
-  addEventListener('load', soon);
-  tone();
+  addEventListener('resize', again);
+  addEventListener('load', again);
+  new ResizeObserver(again).observe(document.body);
+  list(); tone();
 })();
 
 // ---------- your cursor: the sketchbook's orange arrow, on every page ----------

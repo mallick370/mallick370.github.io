@@ -52,7 +52,13 @@
   addEventListener('resize', fitBar);
   document.fonts?.ready.then(fitBar);
   const byId = new Map(links.map((a) => [a.hash.slice(1), a]));
-  const mark = (id) => links.forEach((a) => a === byId.get(id) ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+  // on a phone the chapter row scrolls sideways: keep the current chapter in view
+  const show = (a) => {
+    const row = a.parentElement;
+    if (row.scrollWidth <= row.clientWidth + 1) return;
+    row.scrollTo({ left: Math.max(0, a.offsetLeft - (row.clientWidth - a.offsetWidth) / 2), behavior: still.matches ? 'auto' : 'smooth' });
+  };
+  const mark = (id) => links.forEach((a) => { if (a === byId.get(id)) { if (!a.hasAttribute('aria-current')) show(a); a.setAttribute('aria-current', 'true'); } else a.removeAttribute('aria-current'); });
   const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && mark(e.target.id)), { rootMargin: '-45% 0px -50% 0px' });
   byId.forEach((_, id) => { const s = document.getElementById(id); if (s) io.observe(s); });
 
@@ -240,9 +246,16 @@
   const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
   addEventListener('scroll', kick, { passive: true });
   const remeasure = () => { measure(); kick(); };
-  addEventListener('resize', remeasure);
+  // a phone's address bar sliding in or out changes only the height, a little: keep the layout, so the page doesn't jump mid-swipe
+  let lw = innerWidth, lh = innerHeight;
+  addEventListener('resize', () => {
+    const bar = innerWidth === lw && Math.abs(innerHeight - lh) < 160;
+    lw = innerWidth; lh = innerHeight;
+    if (bar) kick(); else remeasure();
+  });
   addEventListener('load', remeasure);
-  new ResizeObserver(remeasure).observe(document.body);
+  let ro = 0;
+  new ResizeObserver(() => { if (!ro) ro = requestAnimationFrame(() => { ro = 0; remeasure(); }); }).observe(document.body);
   measure(); paint(ys);
 })();
 
