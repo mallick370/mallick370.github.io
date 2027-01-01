@@ -249,3 +249,31 @@
   }), { rootMargin: '120px 0px' });
   clips.forEach((v) => { io.observe(v); v.addEventListener('click', () => (v.paused ? v.play() : v.pause())); });
 })();
+
+// what he fell for: the button opens the whole clip with sound, in a dialog that grows out of it and shrinks back into it
+(() => {
+  const btn = document.querySelector('.rk-play'), dlg = document.getElementById('rk-modal');
+  if (!btn || !dlg) return;
+  const v = dlg.querySelector('video'), bg = document.querySelector('.pc-hero video');
+  const origin = () => {
+    const b = btn.getBoundingClientRect(), d = dlg.getBoundingClientRect();
+    dlg.style.transformOrigin = `${b.left + b.width / 2 - d.left}px ${b.top + b.height / 2 - d.top}px`;
+  };
+  btn.addEventListener('click', () => {
+    dlg.showModal(); origin();
+    if (bg) bg.pause();
+    v.currentTime = 0; v.muted = false; v.play().catch(() => {});
+  });
+  const close = () => {
+    if (!dlg.open || dlg.classList.contains('closing')) return;
+    v.pause(); origin(); dlg.classList.add('closing');
+    let done = false;
+    const end = () => { if (done) return; done = true; dlg.classList.remove('closing'); dlg.close(); };
+    dlg.addEventListener('animationend', (e) => { if (e.target === dlg) end(); }, { once: true });
+    setTimeout(end, 400);
+  };
+  dlg.querySelector('.rk-x').addEventListener('click', close);
+  dlg.addEventListener('cancel', (e) => { e.preventDefault(); close(); });
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) close(); });
+  dlg.addEventListener('close', () => { v.pause(); if (bg && bg.getBoundingClientRect().bottom > 0) bg.play().catch(() => {}); btn.focus(); });
+})();
