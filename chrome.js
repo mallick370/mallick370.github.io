@@ -206,3 +206,42 @@ if (IS_MOBILE && bar) {
   addEventListener('load', soon);
   tone();
 })();
+
+// ---------- your cursor: the sketchbook's orange arrow with a "You" tag, on every page ----------
+// It replaces the system arrow only where that arrow would show. Places that need their own cursor
+// (the canvas hand and pen tools, the game's spinning tower, text fields), an open dialog and
+// fullscreen video keep the system cursor. Touch screens never see it.
+(() => {
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  const NATIVE = '.cv.t-hand, .cv.t-pen, #level .tower, input:not([type=range]), textarea, select, [contenteditable]';
+  const css = document.createElement('style');
+  css.textContent = `
+    html.yc, html.yc * { cursor: none !important; }
+    .yc-cur { position: fixed; left: 0; top: 0; z-index: 2147483646; pointer-events: none; opacity: 0; will-change: transform; }
+    .yc-cur.on { opacity: 1; }
+    .yc-cur svg { display: block; width: 20px; height: 22px; fill: #cc4a14; stroke: #fff; stroke-width: 1.4; stroke-linejoin: round; filter: drop-shadow(0 1px 1.5px rgba(0,0,0,.3)); }
+    .yc-cur span { position: absolute; left: 15px; top: 19px; padding: 3px 7px; border-radius: 4px 9px 9px 9px; background: #cc4a14; color: #fff; font: 600 12px/1.25 Figtree, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; white-space: nowrap; }
+    @media (forced-colors: active) { html.yc, html.yc * { cursor: auto !important; } .yc-cur { display: none; } }`;
+  document.head.appendChild(css);
+  const cur = document.createElement('div');
+  cur.className = 'yc-cur';
+  cur.setAttribute('aria-hidden', 'true');
+  cur.innerHTML = '<svg viewBox="0 0 20 22"><path d="M2.5 2.2 17 10.4l-6.6 1.5-3.4 6.3z"/></svg><span>You</span>';
+  document.body.appendChild(cur);
+  const root = document.documentElement;
+  const mine = (on) => { root.classList.toggle('yc', on); cur.classList.toggle('on', on); };
+  let px = -1, py = -1;
+  const check = (t) => mine(px >= 0 && !document.fullscreenElement && !document.querySelector('dialog:modal') && !(t instanceof Element && t.closest(NATIVE)));
+  addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse') { px = -1; mine(false); return; }
+    px = e.clientX; py = e.clientY;
+    cur.style.transform = `translate(${px - 2.5}px, ${py - 2.2}px)`;
+    check(e.target);
+  }, { passive: true });
+  // a tool picked by key or click, or a dialog that opens or closes, changes the cursor without a move
+  const recheck = () => requestAnimationFrame(() => { if (px >= 0) check(document.elementFromPoint(px, py)); });
+  addEventListener('keyup', recheck); addEventListener('click', recheck); document.addEventListener('close', recheck, true);
+  document.addEventListener('mouseout', (e) => { if (!e.relatedTarget) { px = -1; mine(false); } });
+  addEventListener('blur', () => mine(false));
+  document.addEventListener('fullscreenchange', () => { if (document.fullscreenElement) mine(false); });
+})();
