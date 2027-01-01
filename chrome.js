@@ -207,7 +207,7 @@ if (IS_MOBILE && bar) {
   tone();
 })();
 
-// ---------- your cursor: the sketchbook's orange arrow with a "You" tag, on every page ----------
+// ---------- your cursor: the sketchbook's orange arrow, on every page ----------
 // It replaces the system arrow only where that arrow would show. Places that need their own cursor
 // (the canvas hand and pen tools, the game's spinning tower, text fields), an open dialog and
 // fullscreen video keep the system cursor. Touch screens never see it.
@@ -219,21 +219,49 @@ if (IS_MOBILE && bar) {
     html.yc, html.yc * { cursor: none !important; }
     .yc-cur { position: fixed; left: 0; top: 0; z-index: 2147483646; pointer-events: none; opacity: 0; will-change: transform; }
     .yc-cur.on { opacity: 1; }
-    .yc-cur svg { display: block; width: 20px; height: 22px; fill: #cc4a14; stroke: #fff; stroke-width: 1.4; stroke-linejoin: round; filter: drop-shadow(0 1px 1.5px rgba(0,0,0,.3)); }
-    .yc-cur span { position: absolute; left: 15px; top: 19px; padding: 3px 7px; border-radius: 4px 9px 9px 9px; background: #cc4a14; color: #fff; font: 600 12px/1.25 Figtree, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; white-space: nowrap; }
+    .yc-cur svg { display: block; width: 20px; height: 22px; fill: #cc4a14; stroke: #fff; stroke-width: 1.4; stroke-linejoin: round; filter: drop-shadow(0 1px 1.5px rgba(0,0,0,.3)); transform-origin: 2.5px 2.2px; }
     @media (forced-colors: active) { html.yc, html.yc * { cursor: auto !important; } .yc-cur { display: none; } }`;
   document.head.appendChild(css);
   const cur = document.createElement('div');
   cur.className = 'yc-cur';
   cur.setAttribute('aria-hidden', 'true');
-  cur.innerHTML = '<svg viewBox="0 0 20 22"><path d="M2.5 2.2 17 10.4l-6.6 1.5-3.4 6.3z"/></svg><span>You</span>';
+  cur.innerHTML = '<svg viewBox="0 0 20 22"><path d="M2.5 2.2 17 10.4l-6.6 1.5-3.4 6.3z"/></svg>';
   document.body.appendChild(cur);
   const root = document.documentElement;
   const mine = (on) => { root.classList.toggle('yc', on); cur.classList.toggle('on', on); };
   let px = -1, py = -1;
   const check = (t) => mine(px >= 0 && !document.fullscreenElement && !document.querySelector('dialog:modal') && !(t instanceof Element && t.closest(NATIVE)));
+  // shake to find it, as macOS does: a quick back-and-forth grows the arrow from its tip, up to 2.5 times,
+  // for as long as the shake lasts; once the hand rests it settles back. Fast travel in one direction never counts:
+  // it takes two turns within 0.7s at speed. A critically damped spring, so it grows and settles without a bounce;
+  // with reduced motion the size follows the shake directly, with no spring.
+  const arrow = cur.querySelector('svg'), calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const MAX = 2.5, START = 240, SPAN = 300, FADE = .22, K = 380;
+  let lx = 0, ly = 0, lt = 0, sx = 0, sy = 0, turns = [], energy = 0, size = 1, vel = 0, spin = 0, last = 0;
+  const grow = (now) => {
+    const dt = Math.min(.05, last ? (now - last) / 1000 : 0); last = now;
+    energy *= Math.exp(-dt / FADE);
+    const goal = 1 + Math.min(MAX - 1, Math.max(0, energy - START) / SPAN);
+    if (calm.matches) { size = goal; vel = 0; } else { vel += (K * (goal - size) - 2 * Math.sqrt(K) * vel) * dt; size += vel * dt; }
+    if (goal === 1 && Math.abs(size - 1) < .003 && Math.abs(vel) < .02) { size = 1; vel = 0; arrow.style.scale = ''; spin = 0; last = 0; return; }
+    arrow.style.scale = size.toFixed(3);
+    spin = requestAnimationFrame(grow);
+  };
+  const shake = (e) => {
+    const now = e.timeStamp, dx = e.clientX - lx, dy = e.clientY - ly, dt = now - lt;
+    if (lt && dt > 0 && dt < 100) {
+      const fx = Math.abs(dx) > 1 ? Math.sign(dx) : 0, fy = Math.abs(dy) > 1 ? Math.sign(dy) : 0;
+      if ((fx && sx && fx !== sx) || (fy && sy && fy !== sy)) turns.push(now);
+      while (turns.length && now - turns[0] > 700) turns.shift();
+      if (Math.hypot(dx, dy) / dt > .9 && turns.length >= 2) { energy += Math.hypot(dx, dy); if (!spin) spin = requestAnimationFrame(grow); }
+      if (fx) sx = fx;
+      if (fy) sy = fy;
+    }
+    lx = e.clientX; ly = e.clientY; lt = now;
+  };
   addEventListener('pointermove', (e) => {
     if (e.pointerType !== 'mouse') { px = -1; mine(false); return; }
+    shake(e);
     px = e.clientX; py = e.clientY;
     cur.style.transform = `translate(${px - 2.5}px, ${py - 2.2}px)`;
     check(e.target);

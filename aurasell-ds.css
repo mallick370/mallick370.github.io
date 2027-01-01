@@ -9,15 +9,78 @@
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 .96 .38 0 0 0 -.16'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
   --dots: radial-gradient(circle, rgba(255, 255, 255, .07) 1px, transparent 1.5px); --fibre: #4a4844; --ink: #f5f5f7; --ink-2: #a1a1a6; --alt: #252422; --card: #2b2a27; --line: #45433f; --acc: #9887ef; --c-new: #9887ef; --c-old: #e76624; }
 
-/* ---------- hero: real components glide along the lines into the mark ---------- */
-.hero-m { width: 100%; }
-.tun { position: relative; width: 100%; height: clamp(440px, 56vw, 760px); overflow: hidden; -webkit-user-select: none; user-select: none; }
-.tun svg.tl { position: absolute; inset: 0; width: 100%; height: 100%; }
-.tun .tc { position: absolute; left: 0; top: 0; margin: 0; border-radius: 14px; overflow: hidden; background: #f3f4f6; box-shadow: 0 0 0 1px rgba(0, 0, 0, .06); opacity: 0; will-change: transform, opacity; }
-.tun .tc img { display: block; width: 100%; height: auto; }
-.tun .tmark { position: absolute; left: 50%; top: 50%; width: clamp(76px, 8.4vw, 120px); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; display: grid; place-items: center; z-index: 500; background: radial-gradient(circle at 50% 30%, #2f3036, #07070a 70%); box-shadow: inset 0 0 0 3px #17181c, inset 0 1px 0 3px rgba(255, 255, 255, .1); }
-.tun .tmark svg { width: 50%; height: auto; }
-.tun-cap { margin: 8px 0 0; text-align: center; font-size: 14px; color: var(--ink-2); }
+/* ---------- hero: every real core-ui component in a bento of tiles, stacked in columns that run deeper toward the middle,
+   so the wall funnels down into the Aurasell mark. On scroll the tiles fly into the mark, each its own way; then the title.
+   Desktop is a 1440 x 900 sheet: --u is one sheet pixel. Tiles sit on a 10-column grid, 108 cells with 14 gutters. */
+.hero.ds { --u: min(1.1px, calc(100vw / 1440), calc(100svh / 900)); --top: calc((100svh - var(--u) * 900) / 2); overflow: clip; padding: 0 0 clamp(64px, 8vw, 112px); }
+.hero.ds .hero-txt::before { display: none; }
+.dsw { position: relative; height: 220svh; }
+.dss { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.dpile { position: absolute; inset: 0; pointer-events: none; -webkit-user-select: none; user-select: none; }
+.dp { position: absolute; margin: 0; left: calc(50% + (var(--c) * 122 + 117 - 720 - 14 + var(--nx, 0)) * var(--u)); top: calc(var(--top) + (80 - 8 + var(--r) * 122 + var(--ny, 0)) * var(--u));
+  width: calc((var(--cw) * 122 + 14) * var(--u)); height: calc((var(--ch) * 122 + 2) * var(--u)); rotate: calc(var(--tr, 0) * 1deg); z-index: var(--z, 1); will-change: translate, rotate, scale;
+  padding: calc(var(--u) * 10); box-sizing: border-box; border-radius: calc(var(--u) * 20); background: #f3f4f6;
+  box-shadow: 0 calc(var(--u) * 18) calc(var(--u) * 36) calc(var(--u) * -16) rgba(6, 18, 90, .5), 0 0 0 1px rgba(255, 255, 255, .5); }
+.dp img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.f-sw { --c: 0; --r: 0; --cw: 2; --ch: 1; --tr: -2; --nx: 4; --ny: -2; --z: 2; }
+.f-btn { --c: 2; --r: 0; --cw: 2; --ch: 1; --mc: 0; --mr: 0; --mcw: 2; --mch: 1; --tr: 2; --nx: -2; --ny: 3; --z: 3; }
+.f-step { --c: 4; --r: 0; --cw: 2; --ch: 1; --tr: -1.5; --nx: 0; --ny: -3; --z: 1; }
+.f-cot { --c: 6; --r: 0; --cw: 2; --ch: 1; --tr: 2.5; --nx: 4; --ny: 2; --z: 3; }
+.f-sl { --c: 8; --r: 0; --cw: 2; --ch: 1; --mc: 2; --mr: 0; --mcw: 2; --mch: 1; --tr: -2; --nx: -4; --ny: -1; --z: 2; }
+.f-orb { --c: 1; --r: 1; --cw: 2; --ch: 1; --tr: 1.5; --nx: -3; --ny: 2; --z: 4; }
+.f-tabs { --c: 3; --r: 1; --cw: 2; --ch: 1; --tr: -2.5; --nx: 3; --ny: -2; --z: 5; }
+.f-in { --c: 5; --r: 1; --cw: 2; --ch: 1; --mc: 2; --mr: 1; --mcw: 2; --mch: 1; --tr: 2; --nx: -2; --ny: 1; --z: 4; }
+.f-al { --c: 7; --r: 1; --cw: 2; --ch: 1; --tr: -1.5; --nx: 2; --ny: -2; --z: 3; }
+.f-dlg { --c: 2; --r: 2; --cw: 2; --ch: 1; --mc: 0; --mr: 1; --mcw: 2; --mch: 1; --tr: -2; --nx: 2; --ny: 3; --z: 6; }
+.f-cal { --c: 4; --r: 2; --cw: 2; --ch: 2; --mc: 1; --mr: 2; --mcw: 2; --mch: 2; --tr: 1; --nx: 0; --ny: 0; --z: 7; }
+.f-dlgd { --c: 6; --r: 2; --cw: 2; --ch: 1; --tr: 2.5; --nx: -3; --ny: 2; --z: 6; }
+.f-menu { --c: 3; --r: 3; --cw: 1; --ch: 1; --mc: 3; --mr: 2; --mcw: 1; --mch: 1; --tr: -3; --nx: 4; --ny: -2; --z: 8; }
+.f-cb { --c: 6; --r: 3; --cw: 1; --ch: 1; --mc: 0; --mr: 2; --mcw: 1; --mch: 1; --tr: 3; --nx: -4; --ny: -2; --z: 8; }
+.f-chart { --c: 4; --r: 4; --cw: 2; --ch: 1; --tr: -1.5; --nx: 0; --ny: -4; --z: 9; }
+.dj { position: absolute; left: calc(50% + (var(--x) - 720) * var(--u)); top: calc(var(--top) + var(--y) * var(--u)); width: calc(var(--w) * var(--u)); margin: 0; rotate: calc(var(--rt, 0) * 1deg);
+  display: flex; flex-direction: column; gap: calc(var(--u) * 6); font: 600 calc(var(--u) * 26)/1.2 "Hand", cursive; color: rgba(255, 255, 255, .92); text-wrap: balance; }
+.dj svg { flex: none; width: calc(var(--u) * 40); height: calc(var(--u) * 40); fill: none; stroke: rgba(255, 255, 255, .78); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.j-hex { --x: 20; --y: 218; --w: 170; --rt: -5; }
+.j-back { --x: 58; --y: 436; --w: 270; --rt: 3; flex-direction: row; align-items: flex-end; gap: calc(var(--u) * 10); }
+.j-tok { --x: 1236; --y: 210; --w: 176; --rt: 4; align-items: flex-end; text-align: right; }
+.j-dark { --x: 1112; --y: 350; --w: 250; --rt: -4; align-items: flex-end; text-align: right; }
+/* the mark, like an app icon, with its name under it */
+.dmark { position: absolute; z-index: 20; left: 0; right: 0; top: calc(var(--top) + var(--u) * 700); display: grid; justify-items: center; gap: max(18px, calc(var(--u) * 26)); pointer-events: none; }
+.dm-t { display: grid; place-items: center; width: calc(var(--u) * 118); aspect-ratio: 1; border-radius: 23%; background: radial-gradient(circle at 50% 28%, #2f3036, #07070a 72%);
+  box-shadow: inset 0 0 0 2px #17181c, inset 0 1px 0 2px rgba(255, 255, 255, .1), 0 calc(var(--u) * 24) calc(var(--u) * 48) calc(var(--u) * -18) rgba(6, 18, 90, .6); }
+.dm-t svg { width: 52%; height: auto; }
+.dmark .eb { position: relative; z-index: 1; margin: 0; font-size: max(17px, calc(var(--u) * 28)); line-height: 1.2; font-weight: 600; letter-spacing: -.02em; color: #fff; }
+/* then the title */
+/* the stage is see-through, so the title rises into the room under the mark as the last tiles go in */
+.hero.ds { --end: 894; }
+.hero.ds .hero-txt { margin-top: min(0px, calc(var(--top) + var(--u) * var(--end) - 100svh)); padding-top: clamp(24px, 4vw, 56px); }
+.hero.ds .hd { font-size: clamp(46px, 8vw, 112px); }
+.dpile-cap { margin: 28px 0 0; font-size: 14px; color: var(--ink-2); }
+@media (prefers-reduced-motion: no-preference) {
+  .js .dp, .js .dj { animation: fl-in .8s var(--ease) calc(.4s + var(--i, 8) * 45ms) both; }
+  .js .dm-t { animation: dm-in .9s cubic-bezier(.2, 1.25, .4, 1) 1.05s both; }
+}
+@media (prefers-reduced-motion: reduce) { .dsw { height: auto; } .dss { position: relative; } }
+@keyframes fl-in { from { opacity: 0; transform: translateY(calc(var(--u) * -24)) scale(.9); } }
+@keyframes dm-in { from { opacity: 0; transform: scale(.6); } }
+.j-hex { --i: 16; } .j-back { --i: 17; } .j-tok { --i: 16; } .j-dark { --i: 17; }
+
+/* narrower or shorter screens: a 4-column bento of seven tiles on a 390 x 560 sheet, the mark under it, two jokes either side */
+@media (max-width: 1023px), (max-height: 599px) {
+  .hero.ds { --u: min(calc(100vw / 390), calc((100svh - var(--bar) - 16px) / 560)); --top: calc(var(--bar) + 8px); }
+  .dp { left: calc(50% + (var(--mc) * 88 + 23 - 195 - 8 + var(--nx, 0) * .5) * var(--u)); top: calc(var(--top) + (16 - 4 + var(--mr) * 88 + var(--ny, 0) * .5) * var(--u));
+    width: calc((var(--mcw) * 88 + 8) * var(--u)); height: calc((var(--mch) * 88) * var(--u)); padding: calc(var(--u) * 6); border-radius: calc(var(--u) * 14); }
+  .f-sw, .f-step, .f-cot, .f-orb, .f-tabs, .f-al, .f-dlgd, .f-chart { display: none; }
+  .dj { font-size: calc(var(--u) * 17); left: calc(50% + (var(--x) - 195) * var(--u)); gap: calc(var(--u) * 4); }
+  .dj svg { width: calc(var(--u) * 28); height: calc(var(--u) * 28); }
+  .j-hex, .j-back { display: none; }
+  .j-tok { --x: 14; --y: 378; --w: 112; --rt: -4; align-items: flex-start; text-align: left; }
+  .j-dark { --x: 266; --y: 370; --w: 112; --rt: 4; }
+  .dmark { top: calc(var(--top) + var(--u) * 390); gap: calc(var(--u) * 12); }
+  .dm-t { width: calc(var(--u) * 96); }
+  .dmark .eb { font-size: calc(var(--u) * 22); }
+  .hero.ds { --end: 552; }
+}
 
 /* ---------- my part: swimlanes of pull requests ---------- */
 .lanes { position: relative; width: var(--wide); margin: 64px auto 0; padding-top: 36px; }

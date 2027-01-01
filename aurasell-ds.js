@@ -1,4 +1,4 @@
-// Aurasell Design System case study: the hero tunnel, the pull-request lanes, the adoption chart and the clips.
+// Aurasell Design System case study: the hero parts, the pull-request lanes, the adoption chart and the clips.
 (() => {
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const NS = 'http://www.w3.org/2000/svg';
@@ -6,68 +6,51 @@
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const fmt = (n) => n.toLocaleString('en-US');
 
-  // ---------- hero: components glide along the lines into the mark ----------
-  const tun = document.getElementById('tun');
-  if (tun) {
-    const cards = [...tun.querySelectorAll('.tc')], svg = tun.querySelector('svg.tl'), mark = tun.querySelector('.tmark');
-    const N = cards.length, T = 52000, COL = ['#9f73ff', '#2bc4b0', '#f5a524', '#38a8f5', '#f2709c'];
-    let W = 0, H = 0, paths = [], running = false, seen = false, raf = 0;
-    const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
-    const layout = () => {
-      W = tun.clientWidth; H = tun.clientHeight;
-      const k = clamp(W / 1260, .5, 1), cx = W / 2, cy = H / 2, rm = mark.offsetWidth / 2;
-      const sides = [[], []];
-      cards.forEach((c, i) => sides[i % 2].push(i));
-      paths = new Array(N);
-      sides.forEach((list, s) => {
-        const side = s ? 1 : -1, n = list.length;
-        list.forEach((i, j) => {
-          const img = cards[i].querySelector('img'), w = +cards[i].dataset.w * k, h = w * img.height / img.width;
-          const lane = ((j * 2) % n + .5) / n;
-          const y0 = clamp(cy + (lane - .5) * H * .9, h / 2 + 14, H - h / 2 - 14);
-          const x0 = side < 0 ? w / 2 + 14 : W - w / 2 - 14;
-          paths[i] = { w, h, x0, y0, qx: cx + side * W * .2, qy: cy + (y0 - cy) * .1, cx, cy, side, rm };
-          cards[i].style.width = w + 'px';
-        });
-      });
-      svg.replaceChildren();
-      const defs = el('defs', {}, svg);
-      [-1, 1].forEach((side) => {
-        COL.forEach((c, ci) => {
-          const g = el('linearGradient', { id: `tg${side}${ci}`, gradientUnits: 'userSpaceOnUse', x1: side < 0 ? 0 : W, y1: 0, x2: cx, y2: 0 }, defs);
-          el('stop', { offset: 0, 'stop-color': c, 'stop-opacity': 0 }, g);
-          el('stop', { offset: .45, 'stop-color': c, 'stop-opacity': .55 }, g);
-          el('stop', { offset: .92, 'stop-color': c, 'stop-opacity': .35 }, g);
-          el('stop', { offset: 1, 'stop-color': c, 'stop-opacity': 0 }, g);
-        });
-      });
-      paths.forEach((p, i) => {
-        const edge = p.side < 0 ? -10 : W + 10;
-        el('path', { d: `M${edge} ${p.y0} L${p.x0} ${p.y0} Q${p.qx} ${p.qy} ${p.cx} ${p.cy}`, fill: 'none', stroke: `url(#tg${p.side}${i % COL.length})`, 'stroke-width': 1 }, svg);
-      });
+  // ---------- hero: as you scroll through the pinned stage, the tiles glide down the tunnel into the Aurasell mark ----------
+  // Each tile has one long, soft window of the scroll (a: when it sets off, d: how long it takes), so the wall drains steadily
+  // and never jumps; spin and bend give each its own path. The mark sits above the tiles, so they slip in behind it.
+  // The stage follows the scroll through a short lerp, so a wheel or trackpad flick still lands as a glide.
+  const hero = document.querySelector('.hero.ds');
+  if (hero) {
+    const wrap = hero.querySelector('.dsw'), mark = hero.querySelector('.dm-t'), tiles = [...hero.querySelectorAll('.dp')], jokes = [...hero.querySelectorAll('.dj')];
+    const soft = (t) => t * t * t * (t * (t * 6 - 15) + 10);
+    const ways = tiles.map((_, i) => ({ a: ((i * 7) % 15) / 15 * .3, d: .55 + ((i * 11) % 7) / 7 * .14, spin: (i % 2 ? 1 : -1) * (18 + ((i * 29) % 60)), bend: ((i * 5) % 9 - 4) * .06 }));
+    let rest = [], mx = 0, my = 0, raf = 0, cur = 0, goal = 0;
+    const measure = () => {
+      tiles.forEach((n) => { n.style.translate = n.style.rotate = n.style.scale = n.style.opacity = ''; });
+      rest = tiles.map((n) => ({ x: n.offsetLeft + n.offsetWidth / 2, y: n.offsetTop + n.offsetHeight / 2, r: parseFloat(getComputedStyle(n).getPropertyValue('--tr')) || 0, shown: n.offsetWidth > 0 }));
+      const m = mark.parentElement; mx = m.offsetLeft + mark.offsetLeft + mark.offsetWidth / 2; my = m.offsetTop + mark.offsetTop + mark.offsetHeight / 2;
     };
-    const place = (now) => {
-      for (let i = 0; i < N; i++) {
-        const p = paths[i], t = ((now / T) + i / N) % 1, u = Math.pow(t, 1.45), v = 1 - u;
-        const x = v * v * p.x0 + 2 * v * u * p.qx + u * u * p.cx, y = v * v * p.y0 + 2 * v * u * p.qy + u * u * p.cy;
-        const s = 1 - .9 * Math.pow(u, .85);
-        const dist = Math.hypot(x - p.cx, y - p.cy);
-        const o = smooth(0, .07, t) * smooth(p.rm * 1.1, p.rm * 2.8, dist);
-        const c = cards[i];
-        c.style.transform = `translate3d(${x - p.w / 2}px, ${y - p.h / 2}px, 0) scale(${s})`;
-        c.style.opacity = o.toFixed(3);
-        c.style.zIndex = Math.round(s * 400);
-      }
+    const progress = () => { const r = wrap.getBoundingClientRect(); return clamp(-r.top / Math.max(1, r.height - innerHeight), 0, 1); };
+    const paint = (p) => {
+      let home = 0, shown = 0;
+      tiles.forEach((n, i) => {
+        const o = rest[i], w = ways[i];
+        if (!o.shown) return;
+        shown++;
+        const t = soft(clamp((p - w.a) / w.d, 0, 1)), dx = mx - o.x, dy = my - o.y, b = Math.sin(Math.PI * t) * w.bend;
+        home += t;
+        n.style.translate = t ? `${(dx * t - dy * b).toFixed(2)}px ${(dy * t + dx * b).toFixed(2)}px` : '';
+        n.style.rotate = t ? `${(o.r + w.spin * t).toFixed(2)}deg` : '';
+        n.style.scale = t ? `${(1 - .93 * Math.pow(t, .8)).toFixed(4)}` : '';
+        n.style.opacity = t > .8 ? `${((1 - t) / .2).toFixed(3)}` : '';
+      });
+      const q = clamp(p / .1, 0, 1);
+      jokes.forEach((n) => { n.style.opacity = q ? `${(1 - q).toFixed(3)}` : ''; n.style.translate = q ? `0 ${(-20 * q).toFixed(1)}px` : ''; });
+      mark.style.scale = shown ? `${(1 + .06 * home / shown).toFixed(4)}` : '';
     };
-    const frame = (now) => { place(now); raf = running ? requestAnimationFrame(frame) : 0; };
-    const start = () => { if (running || still.matches) return; running = true; raf = requestAnimationFrame(frame); };
-    const stop = () => { running = false; cancelAnimationFrame(raf); };
-    const resting = 9000; // a still frame for reduced motion: components spread along their lines
-    layout(); place(resting);
-    addEventListener('resize', () => { layout(); if (!running) place(resting); });
-    new IntersectionObserver(([e]) => { seen = e.isIntersecting; seen && !document.hidden ? start() : stop(); }).observe(tun);
-    document.addEventListener('visibilitychange', () => (document.hidden ? stop() : seen && start()));
-    still.addEventListener('change', () => (still.matches ? (stop(), place(resting)) : seen && start()));
+    const tick = () => {
+      cur += (goal - cur) * .16;
+      if (Math.abs(goal - cur) < .0005) cur = goal;
+      paint(cur);
+      raf = cur === goal ? 0 : requestAnimationFrame(tick);
+    };
+    const ask = () => { if (still.matches) return; goal = progress(); if (!raf) raf = requestAnimationFrame(tick); };
+    addEventListener('scroll', ask, { passive: true });
+    addEventListener('resize', () => { measure(); cur = goal = progress(); paint(cur); });
+    still.addEventListener('change', () => { measure(); if (!still.matches) { cur = goal = progress(); paint(cur); } });
+    measure();
+    if (!still.matches) { cur = goal = progress(); paint(cur); }
   }
 
   // ---------- my part: one dot per pull request ----------
