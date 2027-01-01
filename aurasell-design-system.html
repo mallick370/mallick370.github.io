@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="header.css?v=20261231res">
 <link rel="stylesheet" href="study.css?v=20261231fix1">
 <link rel="stylesheet" href="transition.css?v=20261231mid">
-<link rel="stylesheet" href="aurasell-ds.css?v=20261231snd4">
+<link rel="stylesheet" href="aurasell-ds.css?v=20270101fb3">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="cs">
@@ -27,7 +27,7 @@
 <a class="skip" href="#overview">Skip to the case study</a>
 <header class="sh sticky">
   <a class="sh-home" href="index.html" aria-label="Mayukh Mallick, home"><img class="sh-mark" src="assets/mayukh-mark.jpg" alt="" width="24" height="24"><span class="sh-path"><span class="sh-name">Mayukh Mallick</span><span class="sh-sep" aria-hidden="true">/</span><span class="sh-here">Aurasell Design System</span></span></a>
-  <nav class="sh-ch" aria-label="Chapters"><a href="#overview">Overview</a><a href="#role">My part</a><a href="#problem">Problem</a><a href="#foundations">Foundations</a><a href="#motion">Motion</a><a href="#sound">Sound</a><a href="#rams-skill">Rams</a><a href="#results">Results</a></nav>
+  <nav class="sh-ch" aria-label="Chapters"><a href="#overview">Overview</a><a href="#role">My part</a><a href="#problem">Problem</a><a href="#foundations">Foundations</a><a href="#motion">Motion</a><a href="#sound">Sound</a><a href="#rams">Rams</a><a href="#results">Results</a></nav>
   <div class="sh-r"><nav class="sh-nav" aria-label="Site"><a href="index.html#work">Work</a><a href="about.html" class="sh-opt">About</a><a href="https://drive.google.com/file/d/1-JZFGbHOA5dz-EjMepoAYr3hyfAK_iZG/view?usp=sharing" target="_blank" rel="noopener">Resume</a></nav><button class="sh-cta" id="contactBtn" type="button"><span class="sh-cta-l">Get in touch</span><span class="sh-cta-s">Contact</span></button></div>
   <i class="sh-prog" aria-hidden="true"></i>
 </header>
@@ -191,31 +191,94 @@
 </div></div></div>
 </section>
 
-<section class="ch alt" id="rams-skill" aria-labelledby="rk-h">
-<div class="wrap sp rv"><p class="eb">The rams skill</p><h2 class="hd" id="rk-h">A design review anyone can run.</h2><p class="lede">On 12 November I added <strong>rams</strong> to our coding agents’ skills. It reviews a screen against Dieter Rams’s ten principles of good design, fixes what it finds and remembers what the team decides. A designer, an engineer or an agent can run it as the last pass before shipping.</p></div>
-<div class="rk-v">
-  <div class="mo rv"><div class="mo-m"><div class="m stage voice"><video data-clip src="assets/work/aurasell-ds/k-rams.mp4" poster="assets/work/aurasell-ds/k-rams.jpg" muted loop playsinline preload="none" aria-label="Sachin Kotni, staff UI engineer, talks through the sequence builder he refined with rams"></video><button class="unmute" type="button" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8h3l4-3.5v11L6 12H3z" fill="currentColor"/><path class="on" d="M13 7.2a4 4 0 0 1 0 5.6M15.4 5a7 7 0 0 1 0 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path class="off" d="m13.5 8 4 4m0-4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Play with sound</span></button></div></div><div><p class="k">In use</p><h3>A developer refined a page with rams, without a designer.</h3><p>Sachin Kotni, staff UI engineer, on the sequence builder. Turn the sound on to hear Sachin.</p></div></div>
-  <div class="wrap rv"><blockquote class="q sq"><p>“I fell in love with this basically.”</p><p class="sq-s">“…Mayukh’s skill suggested me… I’m on a LinkedIn message… I clicked on plus… it suggested me that we should do something like a branch on a LinkedIn message and it says ‘LinkedIn message replied’.”</p><footer><b>Sachin Kotni</b><span>Staff UI Engineer</span></footer></blockquote></div>
-</div>
-<div class="rproof">
-  <div class="sc rv"><h3>I ran it on this page</h3><p class="sc-c">Its first finding was the one you’d notice yourself: big numbers ran into their labels at laptop width.</p>
-    <div class="sc-t" role="img" aria-label="The rams score for this page went from 27 to 32 out of 40"><b class="o">27</b><span aria-hidden="true">→</span><b>32</b><small>out of 40</small></div>
-    <div class="sc-rows">
-      <div class="sc-r" role="img" aria-label="Aesthetic, 2 to 3"><span class="nm">Aesthetic</span><span class="cells"><i class="b"></i><i class="b"></i><i class="a"></i><i></i></span><span class="v">2 → 3</span></div>
-      <div class="sc-r" role="img" aria-label="Understandable, 3 to 4"><span class="nm">Understandable</span><span class="cells"><i class="b"></i><i class="b"></i><i class="b"></i><i class="a"></i></span><span class="v">3 → 4</span></div>
-      <div class="sc-r" role="img" aria-label="Thorough, 1 to 3"><span class="nm">Thorough</span><span class="cells"><i class="b"></i><i class="a"></i><i class="a"></i><i></i></span><span class="v">1 → 3</span></div>
-      <div class="sc-r" role="img" aria-label="As little design as possible, 2 to 3"><span class="nm">As little design as possible</span><span class="cells"><i class="b"></i><i class="b"></i><i class="a"></i><i></i></span><span class="v">2 → 3</span></div>
-    </div>
+<section class="ch dk pc tight" id="rams" aria-labelledby="rk-t">
+<div class="pc-hero">
+  <video data-clip src="assets/work/aurasell-ds/k-rams-hero.mp4" poster="assets/work/aurasell-ds/k-rams-8s.jpg" muted loop playsinline preload="none" aria-label="The sequence builder: plus under a LinkedIn message opens a menu that leads with the branch LinkedIn message replied"></video>
+  <div class="pc-ht">
+    <p class="pc-e">The rams skill</p>
+    <h2 id="rk-t">The design system ships with its own critic.</h2>
+    <p>It reviews a screen, fixes what it finds and remembers what the team decides.</p>
+    <button class="rk-play" type="button" aria-haspopup="dialog" aria-controls="rk-modal"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3.8v12.4a.8.8 0 0 0 1.2.7l10-6.2a.8.8 0 0 0 0-1.4l-10-6.2A.8.8 0 0 0 6 3.8z" fill="currentColor"/></svg><span>View video</span></button>
   </div>
-  <div class="hrs rv" style="--d:.08s"><h3>The team’s taste, written down</h3><p class="sc-c"><strong>17 house rules</strong> so far, from forms to meeting feeds. Five people have added to them or changed them.</p>
-    <ul>
-      <li><p>A badge whose fill cannot be told from the surface under it goes solid</p><small>Everywhere</small></li>
-      <li><p>Form actions sit on the leading edge under the last field, primary first, then secondary</p><small>Page forms</small></li>
-      <li><p>An AI panel sits on the chat surface token, not on the plain background</p><small>Chat and agent panels</small></li>
-    </ul>
+</div>
+<div class="pc-q rv">
+  <h3>“I fell in love with this basically.”</h3>
+  <div class="pc-qb">
+    <img src="assets/people/sachin-kotni.jpg" alt="Sachin Kotni" width="72" height="72" loading="lazy" decoding="async">
+    <p>Sachin Kotni, staff UI engineer, after refining the sequence builder with rams and no designer.</p>
+  </div>
+</div>
+<dialog class="rk-modal" id="rk-modal" aria-labelledby="rk-mt">
+  <div class="rk-mh">
+    <img src="assets/people/sachin-kotni.jpg" alt="" width="40" height="40" loading="lazy" decoding="async">
+    <span><b id="rk-mt">Sachin Kotni</b><span>Staff UI Engineer, on the sequence builder</span></span>
+    <button class="rk-x" type="button" aria-label="Close video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+  </div>
+  <video src="assets/work/aurasell-ds/k-rams.mp4" poster="assets/work/aurasell-ds/k-rams-8s.jpg" controls playsinline preload="none" aria-label="Sachin Kotni, staff UI engineer, talks through the sequence builder he refined with rams"></video>
+</dialog>
+<div class="pc-head">
+  <h3 id="rk-h">/rams</h3>
+  <p class="pc-tag">A design review anyone can run.</p>
+  <p>On 12 November I added <strong>rams</strong> to our coding agents’ skills.</p>
+</div>
+<div class="fb">
+  <div class="fb-c rv">
+    <div class="fb-i" aria-hidden="true">
+      <ul class="mk mk-ten"><li>Innovative</li><li>Useful</li><li>Aesthetic</li><li>Understandable</li><li>Unobtrusive</li><li>Honest</li><li>Long-lasting</li><li>Thorough</li><li>Environmentally friendly</li><li>As little design as possible</li></ul>
+    </div>
+    <div class="fb-t"><h4>Ten principles</h4><p>Every screen is judged against Dieter Rams’s ten, each out of four.</p></div>
+  </div>
+  <div class="fb-c rv" style="--d:.06s">
+    <div class="fb-i">
+      <div class="mk mk-sc">
+        <div class="sc-t" role="img" aria-label="The rams score for this page went from 27 to 32 out of 40"><b class="o">27</b><span aria-hidden="true">→</span><b>32</b><small>out of 40</small></div>
+        <div class="sc-rows">
+          <div class="sc-r" role="img" aria-label="Aesthetic, 2 to 3"><span class="nm">Aesthetic</span><span class="cells"><i class="b"></i><i class="b"></i><i class="a"></i><i></i></span><span class="v">2 → 3</span></div>
+          <div class="sc-r" role="img" aria-label="Understandable, 3 to 4"><span class="nm">Understandable</span><span class="cells"><i class="b"></i><i class="b"></i><i class="b"></i><i class="a"></i></span><span class="v">3 → 4</span></div>
+          <div class="sc-r" role="img" aria-label="Thorough, 1 to 3"><span class="nm">Thorough</span><span class="cells"><i class="b"></i><i class="a"></i><i class="a"></i><i></i></span><span class="v">1 → 3</span></div>
+          <div class="sc-r" role="img" aria-label="As little design as possible, 2 to 3"><span class="nm">As little design as possible</span><span class="cells"><i class="b"></i><i class="b"></i><i class="a"></i><i></i></span><span class="v">2 → 3</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="fb-t"><h4>I ran it on this page</h4><p>Four principles moved up, and the score went from 27 to 32.</p></div>
+  </div>
+  <div class="fb-c rv">
+    <div class="fb-i" aria-hidden="true">
+      <div class="mk-fix">
+        <div class="mk mk-tile bad"><i class="n"></i><i class="l"></i><i class="l s"></i></div>
+        <svg class="mk-arr" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div class="mk mk-tile"><i class="n"></i><i class="l"></i><i class="l s"></i></div>
+      </div>
+    </div>
+    <div class="fb-t"><h4>It fixes what it finds</h4><p>Its first finding here: big numbers ran into their labels at laptop width.</p></div>
+  </div>
+  <div class="fb-c rv" style="--d:.06s">
+    <div class="fb-i" aria-hidden="true">
+      <div class="mk-run">
+        <div class="mk-who"><span>Designer</span><span>Engineer</span><span>Agent</span></div>
+        <div class="mk mk-chat"><span class="cmd">/rams</span><i class="caret"></i></div>
+      </div>
+    </div>
+    <div class="fb-t"><h4>Anyone can run it</h4><p>A designer, an engineer or an agent types one command.</p></div>
+  </div>
+  <div class="fb-c rv">
+    <div class="fb-i" aria-hidden="true">
+      <ol class="mk-flow"><li>Built</li><li class="on">/rams</li><li>Shipped</li></ol>
+    </div>
+    <div class="fb-t"><h4>The last pass before shipping</h4><p>Run it when a screen is built, just before the change goes out.</p></div>
+  </div>
+  <div class="fb-c rv" style="--d:.06s">
+    <div class="fb-i" aria-hidden="true">
+      <div class="mk mk-file">
+        <p class="fn">house-rules.md</p>
+        <ul><li>A badge whose fill cannot be told from the surface under it goes solid</li><li>Form actions sit on the leading edge under the last field</li><li>An AI panel sits on the chat surface token</li></ul>
+      </div>
+    </div>
+    <div class="fb-t"><h4>It remembers what the team decides</h4><p>17 house rules so far, added or changed by five people.</p></div>
   </div>
 </div>
 </section>
+
 
 <section class="ch" id="results" aria-labelledby="rs-h">
 <div class="wrap c rv"><p class="eb">Results</p><h2 class="hd" id="rs-h">Engineers build with it, not around it.</h2></div>
@@ -258,7 +321,7 @@
 </footer>
 <script src="chrome.js?v=20261231tone2"></script>
 <script src="study.js?v=20261231top1"></script>
-<script src="aurasell-ds.js?v=20261231snd2"></script>
+<script src="aurasell-ds.js?v=20270101pc"></script>
 <script type="module" src="ads-sound.js?v=20261231vol60"></script>
 </body>
 </html>
