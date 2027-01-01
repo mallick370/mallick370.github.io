@@ -581,3 +581,45 @@ main { display: block; }
 }
 @media (prefers-reduced-transparency: reduce) {
 }
+
+/* During the call opens like the rams section: the demo plays behind the heading and fades out before the words */
+.la-hero { --vh: min(100svh, 920px); position: relative; z-index: 1; }
+.torn .la-hero { margin-top: calc(var(--tear-d, 55svh) - 100svh - 150px); }
+@media (prefers-reduced-motion: reduce) { .torn .la-hero { margin-top: 0; } }
+/* about three-quarters of the clip shows in full; it fades over the last quarter, and the words start where it has all but gone */
+.la-bg { display: block; width: 100%; height: var(--vh); min-height: 560px; object-fit: cover; object-position: 50% 30%; filter: brightness(.85);
+  --fade: linear-gradient(180deg, rgba(0, 0, 0, .3), rgba(0, 0, 0, .8) 3%, #000 6%, #000 72%, rgba(0, 0, 0, .86) 76%, rgba(0, 0, 0, .62) 80%, rgba(0, 0, 0, .38) 84%, rgba(0, 0, 0, .2) 88%, rgba(0, 0, 0, .08) 92%, rgba(0, 0, 0, .03) 96%, transparent);
+  -webkit-mask-image: var(--fade); mask-image: var(--fade); }
+.la-ht { position: relative; width: min(1120px, var(--wide)); margin: calc(var(--vh) * -.04) auto 0; text-align: center; }
+.la-ht .lede { margin-left: auto; margin-right: auto; }
+@media (max-width: 760px) { .la-hero { --vh: 72svh; } .la-bg { min-height: 0; } }
+
+/* Live Assist demo: the same button and dialog as the rams film on the design system page, playing Aurasell's YouTube demo */
+.la-play { display: inline-flex; align-items: center; gap: 8px; margin-top: 28px; min-height: 44px; padding: 0 20px 0 16px; border: 0; border-radius: 980px; background: #fff; color: #1d1d1f; font: 600 15px/1 var(--font); cursor: pointer; transition: background-color .2s var(--ease), transform .12s var(--ease); }
+.la-play:hover { background: rgba(255, 255, 255, .86); }
+.la-play:active { transform: scale(.97); }
+.la-play svg { width: 16px; height: 16px; }
+.la-modal { width: min(1200px, calc(100vw - 32px)); max-width: none; text-align: left; max-height: calc(100svh - 32px); padding: 0; border: 0; border-radius: 24px; overflow: hidden; background: #2b2a27; color: #f5f5f7; box-shadow: 0 0 0 1px rgba(255, 255, 255, .08), 0 40px 120px rgba(0, 0, 0, .6); }
+.la-modal::backdrop { background: rgba(0, 0, 0, .78); }
+.la-modal[open] { animation: la-grow .42s var(--ease); }
+.la-modal[open]::backdrop { animation: la-dim .42s var(--ease); }
+.la-modal.closing { animation: la-shrink .28s var(--ease) forwards; }
+.la-modal.closing::backdrop { animation: la-undim .28s var(--ease) forwards; }
+@keyframes la-grow { from { opacity: 0; transform: scale(.2); } }
+@keyframes la-shrink { to { opacity: 0; transform: scale(.2); } }
+@keyframes la-dim { from { opacity: 0; } }
+@keyframes la-undim { to { opacity: 0; } }
+.la-mh { display: flex; align-items: center; gap: 12px; padding: 12px 12px 12px 20px; }
+.la-mh > span { flex: 1; min-width: 0; font-size: 15px; line-height: 1.3; }
+.la-mh b, .la-mh > span > span { display: block; }
+.la-mh b { font-weight: 600; }
+.la-mh > span > span { color: #a1a1a6; }
+.la-x { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .1); color: #f5f5f7; cursor: pointer; transition: background-color .2s var(--ease); }
+.la-x:hover { background: rgba(255, 255, 255, .18); }
+.la-x svg { width: 20px; height: 20px; }
+.la-v { width: min(100%, calc((100svh - 32px - 68px) * 16 / 9)); margin: 0 auto; aspect-ratio: 16 / 9; background: #000; }
+.la-v iframe { display: block; width: 100%; height: 100%; border: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .la-modal[open] { animation-name: la-dim; }
+  .la-modal.closing { animation-name: la-undim; }
+}

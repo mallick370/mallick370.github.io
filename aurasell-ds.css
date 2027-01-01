@@ -430,15 +430,15 @@ body.dark .try {
 
 /* rams, laid out like a product page: a moving hero with the line over its fade, two big cards, then a header and a grid */
 .pc { text-align: center; }
-.pc-hero { position: relative; z-index: 1; height: min(100svh, 920px); min-height: 560px; overflow: hidden; }
+.pc-hero { --vh: min(100svh, 920px); position: relative; z-index: 1; }
 /* the torn paper opens straight onto the clip: pulled up under the tear's edge, only when there is a tear */
 .torn .pc-hero { margin-top: calc(var(--tear-d, 55svh) - 100svh - 150px); }
 @media (prefers-reduced-motion: reduce) { .torn .pc-hero { margin-top: 0; } }
-.pc-hero video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 45% 30%; filter: brightness(.85);
-  /* eased ramps: the clip melts in at the top and is gone before the words begin */
-  --fade: linear-gradient(180deg, rgba(0, 0, 0, .3), rgba(0, 0, 0, .8) 3%, #000 6%, #000 20%, rgba(0, 0, 0, .86) 24%, rgba(0, 0, 0, .62) 29%, rgba(0, 0, 0, .38) 34%, rgba(0, 0, 0, .2) 39%, rgba(0, 0, 0, .08) 44%, rgba(0, 0, 0, .03) 52%, transparent 64%);
+/* about three-quarters of the clip shows in full; it fades over the last quarter, and the words start where it has all but gone */
+.pc-hero video { display: block; width: 100%; height: var(--vh); min-height: 560px; object-fit: cover; object-position: 45% 30%; filter: brightness(.85);
+  --fade: linear-gradient(180deg, rgba(0, 0, 0, .3), rgba(0, 0, 0, .8) 3%, #000 6%, #000 72%, rgba(0, 0, 0, .86) 76%, rgba(0, 0, 0, .62) 80%, rgba(0, 0, 0, .38) 84%, rgba(0, 0, 0, .2) 88%, rgba(0, 0, 0, .08) 92%, rgba(0, 0, 0, .03) 96%, transparent);
   -webkit-mask-image: var(--fade); mask-image: var(--fade); }
-.pc-ht { position: absolute; left: 50%; bottom: clamp(48px, 9svh, 96px); width: min(1120px, var(--wide)); translate: -50% 0; }
+.pc-ht { position: relative; width: min(1120px, var(--wide)); margin: calc(var(--vh) * -.04) auto 0; }
 .pc-e { margin: 0 0 16px; font-size: 16px; font-weight: 600; letter-spacing: .04em; color: var(--ink); }
 .pc-ht h2 { max-width: 12em; margin: 0 auto; font-size: clamp(44px, 6.4vw, 96px); font-weight: 600; line-height: 1; letter-spacing: -.05em; color: var(--ink); text-wrap: balance; }
 .pc-ht > p:not(.pc-e) { max-width: 30em; margin: 22px auto 0; font-size: clamp(17px, 1.5vw, 21px); line-height: 1.5; color: var(--ink-2); text-wrap: pretty; }
@@ -456,7 +456,8 @@ body.dark .try {
 .pc-head > p:not(.pc-e):not(.pc-tag) { margin: 16px 0 0; font-size: clamp(17px, 1.4vw, 19px); line-height: 1.5; color: var(--ink-2); }
 .pc-head strong { font-weight: 600; color: var(--ink); }
 @media (max-width: 760px) {
-  .pc-hero { height: 88svh; }
+  .pc-hero { --vh: 72svh; }
+  .pc-hero video { min-height: 0; }
 }
 /* what the skill does: one card each, a picture of it first and two short lines under it */
 .fb { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; width: var(--wide); margin: clamp(48px, 6vw, 72px) auto 0; text-align: left; }

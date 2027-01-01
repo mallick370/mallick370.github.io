@@ -11,11 +11,11 @@
 
   // the studies, in the order of the Work list, with the titles, lines and pictures already on the site
   const STUDIES = [
-    { href: 'meetings-live-assist.html', t: 'Meetings and Live Assist', d: 'Before the call, during it, and after.', img: 'assets/work/meetings/la-browser-2.jpg' },
-    { href: 'aurasell-design-system.html', t: 'Aurasell Design System', d: 'Made to be felt, not noticed.', img: 'assets/work/aurasell-ds/hero.png', pos: '50% 100%' },
-    { href: 'backstage-catalog.html', t: 'Backstage Catalog', d: 'A catalog teams shape themselves.', img: 'assets/work/PRCOkp9XwsbrXHglDOK003zRE.png' },
-    { href: 'cde.html', t: 'Cloud Dev Environments', d: 'The editor is the loading screen.', img: 'assets/work/oONAxX7yo8MstWz8AGh56ikWK8.png', pos: '50% 20%' },
-    { href: 'litmus-design-system.html', t: 'Litmus Design System', d: 'One language for every screen.', img: 'assets/work/fV4goKh9ADugt5x0AKAUuxVpZ3U.png', pos: '50% 50%' },
+    { href: 'meetings-live-assist.html', t: 'Meetings and Live Assist', d: 'Before the call, during it, and after.', img: 'assets/work/nav/meetings-live-assist.jpg' },
+    { href: 'aurasell-design-system.html', t: 'Aurasell Design System', d: 'Made to be felt, not noticed.', img: 'assets/work/nav/aurasell-design-system.jpg' },
+    { href: 'backstage-catalog.html', t: 'Backstage Catalog', d: 'A catalog teams shape themselves.', img: 'assets/work/nav/backstage-catalog.jpg' },
+    { href: 'cde.html', t: 'Cloud Dev Environments', d: 'The editor is the loading screen.', img: 'assets/work/nav/cde.jpg' },
+    { href: 'litmus-design-system.html', t: 'Litmus Design System', d: 'One language for every screen.', img: 'assets/work/nav/litmus-design-system.jpg' },
   ];
   const page = location.pathname.split('/').pop() || 'index.html';
   const home = Math.max(0, STUDIES.findIndex((s) => s.href === page));
