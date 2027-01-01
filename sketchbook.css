@@ -18,6 +18,8 @@ body { margin: 0; font-family: var(--font); color: var(--ink); background: var(-
 .hand { font-family: var(--hand); font-weight: 500; }
 /* handwriting is pencil: graphite grey, with grain where the lead skips on the paper */
 .hand, .sticky p, .pen-t { filter: url(#graphite); }
+/* touch: the grain is invisible in motion and costs a full repaint per frame, so it rests while the camera moves */
+body.moving .hand, body.moving .sticky p, body.moving .pen-t { filter: none; }
 a { color: inherit; }
 .track { width: 1px; }
 
@@ -181,6 +183,15 @@ body.cnv .tb-zoom { opacity: 1; }
 .pg-toc a:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 4px; }
 .pg-toc i { flex: 1; border-bottom: .06em dotted #8b857c; transform: translateY(-.2em); }
 .pg-toc b { font-weight: 600; }
+/* touch: each entry is a full-height row to tap, not a line of text */
+@media (pointer: coarse) {
+  .pg-toc a { padding: .14em 0; }
+  /* the room comes from the gaps above the title and the list, so the list still ends above the doodle */
+  .pg-t { margin-top: .3em; }
+  .pg-k { margin: .9em 0 .2em; }
+  .pg-u { flex-shrink: 0; }
+}
+
 .pg-doodle { margin-top: auto; width: 11em; height: auto; fill: none; stroke: #6b665e; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: .75; }
 .pg-sig { margin: .2em 0 0; align-self: stretch; display: flex; justify-content: space-between; align-items: baseline; font-size: 1.4em; color: var(--graphite); }
 .pg-sig span { font-size: .62em; color: var(--graphite-2); transform: rotate(-2deg); }

@@ -22,6 +22,7 @@
   .lede a { color: var(--ink); }
   .range { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 999px; margin-bottom: 28px; }
   .range button { appearance: none; border: 0; background: none; color: var(--muted); font: 600 13px Figtree, system-ui, sans-serif; padding: 8px 14px; border-radius: 999px; cursor: pointer; }
+  @media (pointer: coarse) { .range button { position: relative; } .range button::before { content: ""; position: absolute; inset: -7px 0; } }
   .range button.on { background: var(--ink); color: #000; }
   .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 40px; }
   .card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 22px 22px 20px; min-height: 140px; display: flex; flex-direction: column; justify-content: space-between; }
@@ -49,7 +50,7 @@
   }
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="header.css?v=20270101mob1">
+<link rel="stylesheet" href="header.css?v=20270101mob7">
 <link rel="stylesheet" href="work-nav.css?v=20270101wn">
 <link rel="stylesheet" href="transition.css?v=20261231mid">
 </head>

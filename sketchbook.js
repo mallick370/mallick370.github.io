@@ -4,6 +4,8 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const RM = matchMedia('(prefers-reduced-motion: reduce)');
+  // phones and tablets repaint the whole canvas for every label resize and pencil grain; they do both only at rest
+  const TOUCH = matchMedia('(pointer: coarse)').matches;
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const lerp = (a, b, t) => a + (b - a) * t;
   const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
@@ -154,7 +156,7 @@
   let ux = 0, uy = 0, uz = 1, uvx = 0, uvy = 0, uvz = 0, following = true;
   let cam = null, active = -1, settled = false, manual = null;
   let cwx = 0, cwy = 0, cvx = 0, cvy = 0, curReady = false;
-  let lastInv = 0, lastInfo = '';
+  let lastInv = 0, lastS = 0, lastInfo = '';
 
   const camAt = (Yc, A) => {
     const u = (Yc - introH) / segH;
@@ -182,7 +184,11 @@
     const s = base.s * uz, tx = base.tx * uz + ux, ty = base.ty * uz + uy;
     world.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(${s})`;
     const inv = 1 / s;
-    if (Math.abs(inv - lastInv) / inv > .004) { world.style.setProperty('--inv', inv.toFixed(4)); lastInv = inv; }
+    const still = Math.abs(s - lastS) < s * 1e-4; lastS = s;
+    let stale = false;
+    if (Math.abs(inv - lastInv) / inv > .004) {
+      if (!TOUCH || still) { world.style.setProperty('--inv', inv.toFixed(4)); lastInv = inv; } else stale = true;
+    }
     world.classList.toggle('far', s < .14);
     let g = 32 * s; while (g < 11) g *= 4;
     cv.style.backgroundSize = `${g}px ${g}px`;
@@ -249,7 +255,7 @@
     cur.classList.toggle('show', alpha > .95);
     nowName.textContent = st.name;
     nowIdx.textContent = `${cams[active].stop + 1} / ${STOPS.length}`;
-    return Math.hypot(gx - cwx, gy - cwy) * s > .3 || Math.abs(cvx) + Math.abs(cvy) > .5;
+    return stale || Math.hypot(gx - cwx, gy - cwy) * s > .3 || Math.abs(cvx) + Math.abs(cvy) > .5;
   };
 
   const updateInfo = (st, pick, vi) => {
@@ -477,6 +483,7 @@
     if (p > .7 && renderCanvas(Y, dt, alpha)) busy = true;
     if (p <= .7) { cur.classList.remove('show'); chat.classList.remove('show'); curReady = false; }
 
+    if (TOUCH) body.classList.toggle('moving', busy);
     if (busy) { raf = requestAnimationFrame(frame); }
     else last = 0;
   }

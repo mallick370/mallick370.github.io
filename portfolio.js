@@ -50,7 +50,16 @@
 
   // ---------- geometry: measured on load and resize, never mid-frame ----------
   const STORY = 10900;
-  const geo = { sw: 0, sh: 0, cs: 1, cy: 0.5, k: 1, R: 1400, ww: 150, wh: 242, top: 0, wTop: 0, wLen: 1, sTop: 0, sH: 1, phone: false };
+  const geo = { sw: 0, sh: 0, cs: 1, cy: 0.5, k: 1, R: 1400, ww: 150, wh: 242, top: 0, wTop: 0, wLen: 1, sTop: 0, sH: 1, phone: false, fit: null };
+  // stage y of an element's box, before any transform the scroll has put on it
+  const stageTop = (el) => { let y = 0; for (let e = el; e && e !== stage; e = e.offsetParent) y += e.offsetTop; return y; };
+  // phones: the card sits in whatever room the words leave, so it never covers them. dy moves it, s shrinks it only if it must
+  // Mt, Mb: clearance above and below, larger where the words slide in or out
+  const room = (top, bottom, Mt = 16, Mb = 16) => {
+    const h = 420 * geo.cs, c = geo.sh * geo.cy, a = top + Mt, b = bottom - Mb;
+    if (b - a >= h) { const dy = Math.max(0, a - (c - h / 2)) - Math.max(0, (c + h / 2) - b); return { dy, s: 1 }; }
+    return { dy: (a + b) / 2 - c, s: Math.max(0.5, (b - a) / h) };
+  };
   function measure() {
     const sw = stage.clientWidth, sh = stage.clientHeight, phone = sw <= 760;
     geo.sw = sw; geo.sh = sh; geo.phone = phone;
@@ -64,6 +73,20 @@
     slots.forEach((el) => { el.style.setProperty('--ww', geo.ww.toFixed(1) + 'px'); el.style.setProperty('--wh', geo.wh.toFixed(1) + 'px'); });
     geo.top = story.offsetTop;
     geo.sTop = statement.offsetTop; geo.sH = statement.offsetHeight;
+    if (phone) {
+      const hz = $('.zl', hero), chip = $('.zr.b', hero);
+      // the hero lifts 48px as it leaves
+      const heroRoom = room(stageTop(hz) + hz.offsetHeight, chip.offsetHeight ? stageTop(chip) : sh, 16, 56);
+      const panelTop = Math.min(...panels.map((el) => stageTop(el)));
+      const storyRoom = room(stageTop(words) + words.offsetHeight, panelTop);
+      // the timeline's words rise 28px in and 36px out; measure the role line with its longest text in it
+      const a0 = tlNowA.textContent, b0 = tlNowB.textContent;
+      tlNowA.textContent = 'Feb 2021 · ChaosNative'; tlNowB.textContent = 'Senior Product Designer';
+      const t2 = $('#L-blue .t2'), blueRoom = room(stageTop(t2) + t2.offsetHeight, stageTop(tlNow), 40, 44);
+      tlNowA.textContent = a0; tlNowB.textContent = b0;
+      geo.fit = { hero: heroRoom, story: storyRoom, blue: blueRoom };
+      $('#tl').style.top = `calc(${geo.cy * 100}% + ${blueRoom.dy.toFixed(1)}px)`;
+    } else { geo.fit = null; $('#tl').style.top = ''; }
   }
   // the wheel's slot centres, in stage pixels: the top slot sits at 41% of the height
   const slotCentre = (a, wy) => { const r = a * Math.PI / 180; return [geo.sw / 2 + geo.R * Math.sin(r), geo.sh * 0.41 + geo.R + wy - geo.R * Math.cos(r)]; };
@@ -184,6 +207,12 @@
       const a = slotAngle(a0, 0), [x, y] = slotCentre(a, wy);
       const cx = geo.sw / 2, cy = geo.sh * geo.cy;
       tx = (x - cx) * seat; ty = (y - cy) * seat; sc = lerp(1, geo.wh / (420 * geo.cs), seat); rz = a * seat;
+    }
+    if (geo.fit) {
+      // hero room, then the words' room, then the timeline's, then home to be seated in the wheel
+      const k1 = up(p, 550, 1050), k2 = up(p, 3600, 4500), k3 = up(p, 7800, 8450), F = geo.fit;
+      ty += lerp(lerp(lerp(F.hero.dy, F.story.dy, k1), F.blue.dy, k2), 0, k3);
+      sc *= lerp(lerp(lerp(F.hero.s, F.story.s, k1), F.blue.s, k2), 1, k3);
     }
     if (reduce) op = 1 - up(p, 8300, 8800);
     cardwrap.style.transform = `translate(${tx.toFixed(1)}px,${ty.toFixed(1)}px) rotate(${rz.toFixed(2)}deg) scale(${sc.toFixed(4)})`;

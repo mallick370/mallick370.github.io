@@ -172,6 +172,18 @@ a { color: inherit; }
 }
 .proof b { font-size: 3.6em; line-height: .9; font-weight: 500; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
 .proof span { font-size: 1.15em; line-height: 1.2; font-weight: 500; text-align: right; }
+/* when the card is drawn small (phones, tablets) its words keep a readable floor; the card itself keeps its size */
+.cardbox .label span { font-size: max(1em, 8px); }
+.sheet .row dt { font-size: max(.9em, 11px); }
+.sheet .row dd { font-size: max(1.34em, 12px); }
+.cardbox .proof span { font-size: max(1.15em, 11px); }
+/* phones draw the card smallest: a tighter sheet makes room for the larger words */
+@media (max-width: 760px) {
+  .sheet { gap: .4em; padding: .8em .9em; }
+  .sheet .row { gap: .1em; }
+  .sheet .row dt { font-size: max(.9em, 10px); }
+  .sheet .row dd { font-size: max(1.34em, 11px); line-height: 1.15; }
+}
 
 /* blue: experience -------------------------------------------------- */
 .layer { position: absolute; inset: 0; visibility: hidden; }
