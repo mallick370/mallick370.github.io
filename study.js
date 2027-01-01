@@ -245,3 +245,41 @@
   new ResizeObserver(remeasure).observe(document.body);
   measure(); paint(ys);
 })();
+
+// Live Assist demo: the button opens Aurasell's YouTube demo in a dialog that grows out of it; closing it removes the player so the sound stops
+(() => {
+  const btn = document.querySelector('.la-play'), dlg = document.getElementById('la-demo');
+  if (!btn || !dlg) return;
+  const box = dlg.querySelector('.la-v');
+  const bg = document.querySelector('.la-bg');
+  if (bg) {
+    const still = matchMedia('(prefers-reduced-motion: reduce)');
+    new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting && !still.matches && !dlg.open) { bg.preload = 'auto'; bg.play().catch(() => {}); } else bg.pause(); }), { rootMargin: '120px 0px' }).observe(bg);
+  }
+  const origin = () => {
+    const b = btn.getBoundingClientRect(), d = dlg.getBoundingClientRect();
+    dlg.style.transformOrigin = `${b.left + b.width / 2 - d.left}px ${b.top + b.height / 2 - d.top}px`;
+  };
+  btn.addEventListener('click', () => {
+    const f = document.createElement('iframe');
+    f.src = `https://www.youtube-nocookie.com/embed/${box.dataset.yt}?autoplay=1&rel=0&playsinline=1`;
+    f.title = 'Built 4 Operators: Live Assist, a demo video by Aurasell';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
+    box.replaceChildren(f);
+    dlg.showModal(); origin();
+    if (bg) bg.pause();
+  });
+  const close = () => {
+    if (!dlg.open || dlg.classList.contains('closing')) return;
+    origin(); dlg.classList.add('closing');
+    let done = false;
+    const end = () => { if (done) return; done = true; dlg.classList.remove('closing'); dlg.close(); };
+    dlg.addEventListener('animationend', (e) => { if (e.target === dlg) end(); }, { once: true });
+    setTimeout(end, 400);
+  };
+  dlg.querySelector('.la-x').addEventListener('click', close);
+  dlg.addEventListener('cancel', (e) => { e.preventDefault(); close(); });
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) close(); });
+  dlg.addEventListener('close', () => { box.replaceChildren(); if (bg && bg.getBoundingClientRect().bottom > 0 && !matchMedia('(prefers-reduced-motion: reduce)').matches) bg.play().catch(() => {}); btn.focus(); });
+})();

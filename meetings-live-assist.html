@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="chrome.css?v=20261231bar2">
 <link rel="stylesheet" href="header.css?v=20261231res">
 <link rel="stylesheet" href="work-nav.css?v=20270101wn">
-<link rel="stylesheet" href="study.css?v=20270101pk13">
+<link rel="stylesheet" href="study.css?v=20270101la8">
 <link rel="stylesheet" href="transition.css?v=20261231mid">
 <link rel="stylesheet" href="footer.css?v=20270101ft">
 <style>:root{--acc:#0066cc} #live-assist{--paper:#000}</style>
@@ -102,8 +102,18 @@
 <div class="wrap"><div class="cards" style="--n:3"><div class="tile rv" style="--d:0.00s"><h3>A rail that follows.</h3><p>As the list scrolls, a marker slides along the timeline to the day at the top.</p></div><div class="tile rv" style="--d:0.08s"><h3>Only days that matter.</h3><p>The date picker marks the days that have meetings and turns the empty ones off.</p></div><div class="tile rv" style="--d:0.16s"><h3>A calendar that flips.</h3><p>When the day changes, the date tile flips like a desk calendar. With reduced motion, it fades.</p></div></div></div>
 </section>
 
-<section class="ch dk" id="live-assist">
-<div class="wrap c rv"><p class="eb">During the call</p><h2 class="hd">Help while the buyer is still talking.</h2><p class="lede">Live Assist listens while Aurasell records. When the buyer asks, <strong>it does the looking</strong>: the team's CRM, its battle cards, call prep and past calls.</p></div><div class="wrap"><p class="hand-aside rv">Some say it has read every battle card the team ever wrote. All we know is, it's called Live Assist.</p></div><div class="gap"></div>
+<section class="ch dk tight" id="live-assist">
+<div class="la-hero">
+  <video class="la-bg" src="assets/work/meetings/la-demo-bg.mp4?v=2" poster="assets/work/meetings/la-demo-bg.jpg?v=2" muted loop playsinline preload="auto" aria-label="A sales call with the Live Assist panel open: the buyer asks about pricing, then about Salesforce, and an answer appears under each question"></video>
+  <div class="la-ht"><p class="eb">During the call</p><h2 class="hd">Help while the buyer is still talking.</h2><p class="lede">Live Assist listens while Aurasell records. When the buyer asks, <strong>it does the looking</strong>: the team's CRM, its battle cards, call prep and past calls.</p><button class="la-play" type="button" aria-haspopup="dialog" aria-controls="la-demo"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3.8v12.4a.8.8 0 0 0 1.2.7l10-6.2a.8.8 0 0 0 0-1.4l-10-6.2A.8.8 0 0 0 6 3.8z" fill="currentColor"/></svg><span>Watch the product demo</span></button></div>
+</div>
+<dialog class="la-modal" id="la-demo" aria-labelledby="la-mt">
+  <div class="la-mh">
+    <span><b id="la-mt">Built 4 Operators: Live Assist</b><span>Aurasell on YouTube</span></span>
+    <button class="la-x" type="button" aria-label="Close video"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+  </div>
+  <div class="la-v" data-yt="0iMtjWyYNXs"></div>
+</dialog><div class="wrap"><p class="hand-aside rv">Some say it has read every battle card the team ever wrote. All we know is, it's called Live Assist.</p></div><div class="gap"></div>
 <div class="seq"><div class="seq-m"><div class="m"><img class="fr" src="assets/work/meetings/la-browser-1.jpg" alt="A video call with the Aurasell bar at the top, and a one-line question under it: Can you suggest a yearly subscription price, asked at 3:53" loading="lazy" decoding="async"><img class="fr" src="assets/work/meetings/la-browser-2.jpg" alt="The Live Assist panel open over the rep's shared screen, with tabs for Live Assist, Summary, Transcript and Meeting Detail" loading="lazy" decoding="async"><img class="fr" src="assets/work/meetings/la-browser-latest.jpg" alt="The same call with Aurasell as a slim rail on the right edge" loading="lazy" decoding="async"></div><div class="seq-dots" aria-hidden="true"><i></i><i></i><i></i></div></div><div class="seq-steps"><div class="step on"><p class="k">A moment</p><h3>A question gets one line.</h3><p>When the buyer asks something, it appears under the bar with the time it was asked. One glance, and the rep knows help is ready.</p></div><div class="step"><p class="k">The answer</p><h3>Open it, and it's there.</h3><p>The answer, the summary, the transcript and the meeting's details are one tab apart. Anything else, the rep can ask. A summary of the last ten minutes is one tap.</p></div><div class="step"><p class="k">Out of the way</p><h3>Or keep it at the side.</h3><p>The bar folds into a slim rail on the edge of the call, so the faces stay in front.</p></div></div></div>
 <div class="gap"></div>
 <div class="wrap c rv"><h2 class="hd sm">Know the kind before you read.</h2><p class="lede">A question, a competitor, a buying signal. Each kind has <strong>its own colour and label</strong>, and the time it was said opens that moment of the recording.</p></div><div class="gap s"></div>
@@ -179,8 +189,8 @@
   </div>
 </footer>
 <script src="chrome.js?v=20270101yc"></script>
-<script src="work-nav.js?v=20270101wn"></script>
-<script src="study.js?v=20270101pk13"></script>
+<script src="work-nav.js?v=20270101wn2"></script>
+<script src="study.js?v=20270101la8"></script>
 <script>if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('video[autoplay]').forEach(v=>{v.removeAttribute('autoplay');v.pause();v.controls=true})</script>
 <script src="footer.js?v=20270101ft"></script>
 </body>
