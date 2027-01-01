@@ -253,6 +253,9 @@ body.cnv .cv { visibility: visible; }
 .fr img { display: block; width: 100%; height: 100%; object-fit: contain; background: var(--mat, #fff); }
 .fr > img { padding: 40px; }
 .fr > video { display: block; width: 100%; height: 100%; padding: 40px; object-fit: contain; background: var(--mat, #fff); }
+.fr > video.bleed { padding: 0; object-fit: cover; }
+/* a line over the bottom of a playing frame, on a dark wash so it reads over any frame of the clip */
+.fr-ov { position: absolute; left: 0; right: 0; bottom: 0; padding: 96px 40px 30px; background: linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.55) 45%, rgba(0,0,0,.82)); color: #fff; font: 600 27px/1.25 var(--font); letter-spacing: -.01em; text-wrap: balance; pointer-events: none; }
 /* a picture cut off in its source runs off that edge instead of stopping short inside the mat */
 .fr.bl-r > img { padding-right: 0; object-position: right; }
 .fr.bl-b > img { padding-bottom: 0; object-position: bottom; }
@@ -285,6 +288,15 @@ body.cnv .cv { visibility: visible; }
 .sticky.g { --c: #c9efb7; }
 .sticky.b { --c: #c4e2ff; }
 .sticky.cover-note p { font-size: 27px; line-height: .95; }
+/* what people said: set like the notes from the team, a face and a name, then the words in bold type */
+.sticky.q { padding: 36px 36px 40px; }
+.q-by { display: flex; align-items: center; gap: 18px; }
+.q-by img { flex: none; width: 76px; height: 76px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 3px rgba(255,255,255,.7); }
+.q-by span { display: flex; flex-direction: column; gap: 4px; font: 400 22px/1.2 var(--font); color: rgba(38,34,28,.72); }
+.q-by b { font-weight: 600; font-size: 26px; color: #26221c; }
+.sticky.q p { margin-top: 28px; font: 600 48px/1.12 var(--font); letter-spacing: -.02em; color: #26221c; filter: none; }
+/* stickers slapped on the notes: die-cut, a white edge and a little lift */
+.stk { position: absolute; width: 104px; height: auto; transform: rotate(var(--r, 0deg)); filter: drop-shadow(0 6px 8px rgba(60,40,10,.28)); overflow: visible; pointer-events: none; }
 .sticky.cover-note small { font-size: 19px; color: #6e5300; }
 
 /* pencil marks: drawn on when the camera arrives */
