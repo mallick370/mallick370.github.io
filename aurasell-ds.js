@@ -47,7 +47,14 @@
     };
     const ask = () => { if (still.matches) return; goal = progress(); if (!raf) raf = requestAnimationFrame(tick); };
     addEventListener('scroll', ask, { passive: true });
-    addEventListener('resize', () => { measure(); cur = goal = progress(); paint(cur); });
+    // the address bar sliding in or out only changes the height a little: keep the tiles' places, just follow the scroll
+    let lw = innerWidth, lh = innerHeight;
+    addEventListener('resize', () => {
+      const bar = innerWidth === lw && Math.abs(innerHeight - lh) < 160;
+      lw = innerWidth; lh = innerHeight;
+      if (!bar) measure();
+      cur = goal = progress(); paint(cur);
+    });
     still.addEventListener('change', () => { measure(); if (!still.matches) { cur = goal = progress(); paint(cur); } });
     measure();
     if (!still.matches) { cur = goal = progress(); paint(cur); }

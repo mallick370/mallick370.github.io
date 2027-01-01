@@ -5,8 +5,9 @@
 .sh {
   --sh-bg: rgba(250, 249, 246, .8); --sh-ink: #23211e; --sh-dim: #6b655d; --sh-line: #e6e1d8; --sh-hover: #f1ede6;
   --sh-cta: #23211e; --sh-cta-ink: #fff; --sh-cta-hover: #3a3733;
-  position: fixed; inset: 0 0 auto; z-index: 30; height: 48px; box-sizing: border-box;
-  display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 10px 0 14px;
+  position: fixed; inset: 0 0 auto; z-index: 30; height: calc(48px + var(--st, 0px)); box-sizing: border-box;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: var(--st, 0px) calc(10px + var(--sr, 0px)) 0 calc(14px + var(--sl, 0px));
   font: 400 13px/1 Figtree, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; letter-spacing: -.005em;
   color: var(--sh-ink); background: var(--sh-bg); box-shadow: inset 0 -1px 0 var(--sh-line);
   -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
@@ -30,20 +31,21 @@
 .sh-tools { display: flex; align-items: center; gap: 4px; }
 .sh-nav { display: flex; align-items: center; gap: 2px; }
 .sh-nav a { display: flex; align-items: center; height: 32px; padding: 0 10px; border-radius: 8px; font-weight: 500; transition: background-color .15s; }
-.sh-nav a:hover { background: var(--sh-hover); }
+@media (hover: hover) and (pointer: fine) { .sh-nav a:hover { background: var(--sh-hover); } .sh-cta:hover { background: var(--sh-cta-hover); } }
+.sh-nav a:active { background: var(--sh-hover); }
 .sh-nav a[aria-current] { background: var(--sh-hover); }
 .sh-cta {
   appearance: none; border: 0; cursor: pointer; height: 32px; padding: 0 14px; border-radius: 8px;
   font: 500 13px/1 Figtree, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
   color: var(--sh-cta-ink); background: var(--sh-cta); transition: transform .1s ease-out, background-color .15s;
 }
-.sh-cta:hover { background: var(--sh-cta-hover); }
 .sh-cta-s { display: none; }
 .sh-cta:active { transform: scale(.97); }
+.sh a, .sh button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .sh :focus-visible { outline: 2px solid #2f7cf6; outline-offset: 2px; border-radius: 8px; }
 .sh .tool { color: var(--sh-ink); }
 @media (max-width: 760px) {
-  .sh { padding: 0 8px 0 12px; gap: 10px; }
+  .sh { padding-left: calc(12px + var(--sl, 0px)); padding-right: calc(8px + var(--sr, 0px)); gap: 10px; }
   .sh-name, .sh-sep { display: none; }
   .sh-nav a.sh-opt { display: none; }
   .sh-nav a { padding: 0 7px; }
@@ -52,7 +54,7 @@
   .sh-tools { display: none; }
 }
 @media (max-width: 380px) {
-  .sh { padding: 0 6px 0 10px; gap: 6px; }
+  .sh { padding-left: calc(10px + var(--sl, 0px)); padding-right: calc(6px + var(--sr, 0px)); gap: 6px; }
   .sh-home { gap: 8px; }
   .sh-r { gap: 4px; }
   .sh-nav a { padding: 0 6px; }

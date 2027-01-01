@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Aurasell Design System · Case study · Mayukh Mallick</title>
 <meta name="description" content="In twelve weeks Aurasell's web app moved off its old UI kit and onto one design system, core-ui: from 2,910 files on the old kit to 4. How I designed its foundations, motion and sound, and what I'd do differently. A case study by Mayukh Mallick.">
 <meta name="theme-color" content="#ffffff">
@@ -15,20 +15,20 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="chrome.css?v=20261231bar2">
-<link rel="stylesheet" href="header.css?v=20261231res">
+<link rel="stylesheet" href="chrome.css?v=20270101mob2">
+<link rel="stylesheet" href="header.css?v=20270101mob1">
 <link rel="stylesheet" href="work-nav.css?v=20270101wn">
-<link rel="stylesheet" href="study.css?v=20261231fix1">
+<link rel="stylesheet" href="study.css?v=20270101mob2">
 <link rel="stylesheet" href="transition.css?v=20261231mid">
-<link rel="stylesheet" href="footer.css?v=20270101ft">
-<link rel="stylesheet" href="aurasell-ds.css?v=20270101bn9">
+<link rel="stylesheet" href="footer.css?v=20270101mob2">
+<link rel="stylesheet" href="aurasell-ds.css?v=20270101mob2">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="cs">
 <script src="transition.js?v=20261231back"></script>
 <a class="skip" href="#overview">Skip to the case study</a>
 <header class="sh sticky">
-  <a class="sh-home" href="index.html" aria-label="Mayukh Mallick, home"><img class="sh-mark" src="assets/mayukh-mark.jpg" alt="" width="24" height="24"><span class="sh-path"><span class="sh-name">Mayukh Mallick</span><span class="sh-sep" aria-hidden="true">/</span><span class="sh-here">Aurasell Design System</span></span></a>
+  <a class="sh-home" href="index.html" aria-label="Mayukh Mallick, home"><img decoding="async" class="sh-mark" src="assets/mayukh-mark.jpg" alt="" width="24" height="24"><span class="sh-path"><span class="sh-name">Mayukh Mallick</span><span class="sh-sep" aria-hidden="true">/</span><span class="sh-here">Aurasell Design System</span></span></a>
   <nav class="sh-ch" aria-label="Chapters"><a href="#overview">Overview</a><a href="#role">My part</a><a href="#problem">Problem</a><a href="#foundations">Foundations</a><a href="#motion">Motion</a><a href="#sound">Sound</a><a href="#rams">Rams</a><a href="#results">Results</a></nav>
   <div class="sh-r"><nav class="sh-nav" aria-label="Site"><a href="index.html#work">Work</a><a href="about.html" class="sh-opt">About</a><a href="https://drive.google.com/file/d/1-JZFGbHOA5dz-EjMepoAYr3hyfAK_iZG/view?usp=sharing" target="_blank" rel="noopener">Resume</a></nav><button class="sh-cta" id="contactBtn" type="button"><span class="sh-cta-l">Get in touch</span><span class="sh-cta-s">Contact</span></button></div>
   <i class="sh-prog" aria-hidden="true"></i>
@@ -40,21 +40,21 @@
   <div class="dsw">
     <div class="dss">
     <div class="dpile" role="img" aria-label="Fifteen real core-ui components, from buttons and a calendar to dialogs in light and dark, stacked in columns that funnel down into the Aurasell mark">
-      <figure class="dp f-btn" style="--i:0"><img src="assets/work/aurasell-ds/t/buttons.png" width="720" height="144" alt=""></figure>
-      <figure class="dp f-step" style="--i:1"><img src="assets/work/aurasell-ds/t/stepper.png" width="760" height="223" alt=""></figure>
-      <figure class="dp f-al" style="--i:2"><img src="assets/work/aurasell-ds/t/alert.png" width="720" height="205" alt=""></figure>
-      <figure class="dp f-orb" style="--i:3"><img src="assets/work/aurasell-ds/t/orb.png" width="760" height="329" alt=""></figure>
-      <figure class="dp f-dlg" style="--i:4"><img src="assets/work/aurasell-ds/t/dialog-open.png" width="770" height="413" alt=""></figure>
-      <figure class="dp f-in" style="--i:5"><img src="assets/work/aurasell-ds/t/input.png" width="624" height="352" alt=""></figure>
-      <figure class="dp f-chart" style="--i:6"><img src="assets/work/aurasell-ds/t/bklit-bar-chart.png" width="720" height="384" alt=""></figure>
-      <figure class="dp f-cal" style="--i:7"><img src="assets/work/aurasell-ds/t/calendar.png" width="760" height="732" alt=""></figure>
-      <figure class="dp f-menu" style="--i:8"><img src="assets/work/aurasell-ds/t/menu-open.png" width="760" height="640" alt=""></figure>
-      <figure class="dp f-tabs" style="--i:9"><img src="assets/work/aurasell-ds/t/tabs.png" width="720" height="260" alt=""></figure>
-      <figure class="dp f-dlgd" style="--i:10"><img src="assets/work/aurasell-ds/t/dialog-dark.png" width="770" height="413" alt=""></figure>
-      <figure class="dp f-cb" style="--i:11"><img src="assets/work/aurasell-ds/t/checkbox.png" width="474" height="256" alt=""></figure>
-      <figure class="dp f-cot" style="--i:12"><img src="assets/work/aurasell-ds/t/chain-of-thought.png" width="760" height="215" alt=""></figure>
-      <figure class="dp f-sl" style="--i:13"><img src="assets/work/aurasell-ds/t/slider.png" width="624" height="176" alt=""></figure>
-      <figure class="dp f-sw" style="--i:14"><img src="assets/work/aurasell-ds/t/switch.png" width="688" height="152" alt=""></figure>
+      <figure class="dp f-btn" style="--i:0"><img decoding="async" src="assets/work/aurasell-ds/t/buttons.png" width="720" height="144" alt=""></figure>
+      <figure class="dp f-step" style="--i:1"><img decoding="async" src="assets/work/aurasell-ds/t/stepper.png" width="760" height="223" alt=""></figure>
+      <figure class="dp f-al" style="--i:2"><img decoding="async" src="assets/work/aurasell-ds/t/alert.png" width="720" height="205" alt=""></figure>
+      <figure class="dp f-orb" style="--i:3"><img decoding="async" src="assets/work/aurasell-ds/t/orb.png" width="760" height="329" alt=""></figure>
+      <figure class="dp f-dlg" style="--i:4"><img decoding="async" src="assets/work/aurasell-ds/t/dialog-open.png" width="770" height="413" alt=""></figure>
+      <figure class="dp f-in" style="--i:5"><img decoding="async" src="assets/work/aurasell-ds/t/input.png" width="624" height="352" alt=""></figure>
+      <figure class="dp f-chart" style="--i:6"><img decoding="async" src="assets/work/aurasell-ds/t/bklit-bar-chart.png" width="720" height="384" alt=""></figure>
+      <figure class="dp f-cal" style="--i:7"><img decoding="async" src="assets/work/aurasell-ds/t/calendar.png" width="760" height="732" alt=""></figure>
+      <figure class="dp f-menu" style="--i:8"><img decoding="async" src="assets/work/aurasell-ds/t/menu-open.png" width="760" height="640" alt=""></figure>
+      <figure class="dp f-tabs" style="--i:9"><img decoding="async" src="assets/work/aurasell-ds/t/tabs.png" width="720" height="260" alt=""></figure>
+      <figure class="dp f-dlgd" style="--i:10"><img decoding="async" src="assets/work/aurasell-ds/t/dialog-dark.png" width="770" height="413" alt=""></figure>
+      <figure class="dp f-cb" style="--i:11"><img decoding="async" src="assets/work/aurasell-ds/t/checkbox.png" width="474" height="256" alt=""></figure>
+      <figure class="dp f-cot" style="--i:12"><img decoding="async" src="assets/work/aurasell-ds/t/chain-of-thought.png" width="760" height="215" alt=""></figure>
+      <figure class="dp f-sl" style="--i:13"><img decoding="async" src="assets/work/aurasell-ds/t/slider.png" width="624" height="176" alt=""></figure>
+      <figure class="dp f-sw" style="--i:14"><img decoding="async" src="assets/work/aurasell-ds/t/switch.png" width="688" height="152" alt=""></figure>
       <p class="dj j-hex"><svg viewBox="0 0 48 48"><path d="M9.6 38.2l5.5-5.8 3.3 3.1-5.6 5.7z"/><path d="M16.9 33.9L39.8 9.6M19.1 35.8L41.2 11.4M39.8 9.6c.7-.6 1.5-.1 1.4 1.8"/><path d="M11.4 36.8l2.6 2.5"/></svg><span>These aren’t the hex codes you’re looking for.</span></p>
       <p class="dj j-back"><svg viewBox="0 0 48 48"><path d="M5.9 14.6l34.6-.6.5 14.8-34.8.4z"/><path d="M13.2 21.8l13.4-.2"/><path d="M30.4 25.3l2.4 13.1 3.5-4.6 5.9.6z"/></svg><span>“I’ll be back,” said every one-off button.</span></p>
       <p class="dj j-tok"><svg viewBox="0 0 48 48"><path d="M24.2 6.2l15.3 7.7-15.4 8-15.2-7.9z"/><path d="M8.8 22.6l15.2 7.8 15.4-8M8.9 30.9l15.2 7.8 15.3-8"/></svg><span>Tokens. Assemble.</span></p>
@@ -344,11 +344,11 @@
     </div>
   </div>
 </footer>
-<script src="chrome.js?v=20270101sh1"></script>
+<script src="chrome.js?v=20270101mob1"></script>
 <script src="work-nav.js?v=20270101wn2"></script>
 <script src="smooth.js?v=20270101sm1"></script>
-<script src="study.js?v=20261231top1"></script>
-<script src="aurasell-ds.js?v=20270101bn9"></script>
+<script src="study.js?v=20270101mob1"></script>
+<script src="aurasell-ds.js?v=20270101mob1"></script>
 <script type="module" src="ads-sound.js?v=20261231vol60"></script>
 <script src="footer.js?v=20270101ft"></script>
 <script async src="https://bestportfolio.in/badge.js" data-portfolio="mayukh-mallick"></script>
