@@ -145,7 +145,10 @@
 
   // ---------- scroll-linked pictures ----------
   const prog = document.querySelector('.sh-prog');
-  const hero = document.querySelector('.hero-m'), heroTxt = document.querySelector('.hero-txt');
+  const hero = document.querySelector('.hero:not(.pk) .hero-m'), heroTxt = document.querySelector('.hero-txt');
+  // the Meetings hero: a pinned title that rolls from before the call to after it, then the list rises over it
+  const pk = document.querySelector('.hero.pk .pk-pin');
+  const pkRoll = pk && pk.querySelector('.pk-roll'), pkB = pk ? [...pk.querySelectorAll('.pk-b')] : [], pkStage = pk && pk.querySelector('.pk-stage'), pkFig = document.querySelector('.pk-m');
   const zooms = $$('.zm');
   const stms = $$('.stm').map((el) => ({ el, w: $$('.w', el) }));
   const bas = $$('.ba').map((el) => ({ el, f: el.querySelector('.ba-f'), tb: el.querySelector('.ba-tag.b'), ta: el.querySelector('.ba-tag.a') }));
@@ -158,6 +161,15 @@
   const measure = () => {
     vh = innerHeight; docH = root.scrollHeight;
     zooms.forEach((z) => { z._t = top(z.parentElement); });
+    if (pk) {
+      // the list comes to rest just under the roll's last line, at the moment the title lets go
+      if (!still.matches) {
+        const last = pkRoll.querySelector('.pk-last'), win = pkRoll.getBoundingClientRect(), st = pkStage.getBoundingClientRect();
+        const lineBottom = win.top - st.top + (win.height + last.offsetHeight) / 2 - (last.offsetHeight - parseFloat(getComputedStyle(last).fontSize) * 1.04) / 2;
+        pkFig.style.marginTop = `${Math.round(lineBottom + Math.min(48, vh * .05) - vh)}px`;
+      }
+      pk._t = top(pk); pk._h = Math.max(1, pk.offsetHeight - vh); pkFig._t = top(pkFig);
+    }
     tears.forEach((t) => { cut(t); t.y = top(t.s); });
     stms.forEach((s) => { const d = s.el.classList.contains('torn') ? s.el.querySelector('.tear').offsetHeight * .55 : 0; s.t = top(s.el) + d; s.h = s.el.offsetHeight - d; });
     bas.forEach((b) => { b.t = top(b.el); b.h = b.el.offsetHeight; });
@@ -172,6 +184,15 @@
       const p = clamp(y / (vh * .7));
       hero.style.transform = `scale(${.9 + .1 * ease(p)})`;
       if (heroTxt) { heroTxt.style.opacity = 1 - clamp((y - vh * .05) / (vh * .45)); heroTxt.style.transform = `translate3d(0, ${y * -.12}px, 0)`; }
+    }
+    if (pk && moving) {
+      const p = clamp((y - pk._t) / pk._h);
+      const st = p < .04 ? 0 : p < .16 ? 1 : p < .3 ? 2 : p < .46 ? 3 : 4, on = Math.min(2, Math.max(0, st - 1));
+      pkRoll.dataset.s = st;
+      pkStage.classList.toggle('end', st === 4);
+      pkB.forEach((b, i) => { b.classList.toggle('on', i === on); b.classList.toggle('gone', i < on); });
+      pkFig.style.transform = `scale(${.9 + .1 * ease(clamp((y + vh - pkFig._t) / (vh * .9)))})`;
+
     }
     if (moving) zooms.forEach((z) => {
       const p = clamp((y + vh - z._t) / (vh * .75));
