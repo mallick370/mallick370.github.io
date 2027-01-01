@@ -94,6 +94,7 @@
 .dot { position: absolute; width: 20px; height: 20px; margin: -10px 0 0 -10px; padding: 0; border: 0; border-radius: 50%; background: transparent; display: grid; place-items: center; cursor: default; }
 .dot::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--c-new); box-shadow: 0 0 0 2px var(--bg); transition: transform .2s var(--ease); }
 .dot.n { width: 24px; height: 24px; margin: -12px 0 0 -12px; }
+@media (pointer: coarse) { .dot::before { content: ""; position: absolute; inset: -12px; border-radius: 50%; } .dot.n::before { inset: -10px; } }
 .dot.n::after { content: attr(data-n); width: 20px; height: 20px; display: grid; place-items: center; font-size: 11px; font-weight: 600; color: #000; }
 .tip i + b { margin-top: 8px; }
 .dot:focus-visible::after, .dot.on::after { transform: scale(1.5); }
