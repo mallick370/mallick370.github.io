@@ -1,0 +1,66 @@
+/* ---------- Work in the header: hover it and the case studies open beneath it ----------
+   A paper card under the link: the five studies on the left, a picture of the one you're on at the right.
+   work-nav.js builds it, only where there's a mouse and room for it; on touch Work stays a plain link.
+   It opens in 150ms (a fade and a 4px drop), the picture settles in after it, and it closes a beat after you leave. */
+.wn {
+  --wn-ink: #23211e; --wn-dim: #6b655d; --wn-paper: #fbf9f4; --wn-well: #f1ede6; --wn-on: rgba(35, 33, 30, .06);
+  --wn-ease: cubic-bezier(0, 0, .2, 1);
+  position: absolute; top: 100%; left: 0; z-index: 1; width: 640px; padding-top: 6px; box-sizing: border-box;
+  color: var(--wn-ink); text-align: left; letter-spacing: -.005em;
+  opacity: 0; transform: translateY(-4px); visibility: hidden; pointer-events: none;
+  transition: opacity .15s var(--wn-ease), transform .15s var(--wn-ease), visibility 0s linear .15s;
+}
+.wn.on { opacity: 1; transform: none; visibility: visible; pointer-events: auto; transition-delay: 0s; }
+/* a strip over the gap between the link and the card, so the pointer can cross it */
+.wn::before { content: ""; position: absolute; left: 0; right: 0; top: -14px; height: 20px; }
+.wn-card {
+  position: relative; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.2fr); gap: 4px; padding: 6px;
+  border-radius: 16px; background: var(--wn-paper);
+  box-shadow: 0 0 0 1px rgba(35, 33, 30, .08), 0 10px 32px -6px rgba(35, 33, 30, .16), 0 2px 6px rgba(35, 33, 30, .05);
+}
+/* the paper's tooth, the same fine specks as the case studies */
+.wn-card::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: .7;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .24 0 0 0 0 .2 0 0 0 0 .14 -.5 0 0 0 .3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+.wn-list { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.wn-list li { margin: 0; }
+/* the header's own link rules (.sh-nav a) reach in here, so these name the panel to win */
+.sh .wn a.wn-i {
+  display: block; height: auto; padding: 10px 12px; border-radius: 10px; color: var(--wn-ink); background: transparent;
+  font-weight: 400; transition: background-color .15s var(--wn-ease);
+}
+.sh .wn a.wn-i.act { background: var(--wn-on); }
+.sh .wn a.wn-i:focus-visible { outline: 2px solid #2f7cf6; outline-offset: -2px; border-radius: 10px; }
+.wn-t { display: block; font-size: 14px; font-weight: 500; line-height: 1.3; }
+.wn-d { display: block; margin-top: 2px; font-size: 13px; line-height: 1.4; color: var(--wn-dim); }
+/* the picture: each study's image on the well, the one you're on showing */
+.wn-pv { position: relative; z-index: 1; overflow: hidden; border-radius: 12px; background: var(--wn-well); min-height: 100%; }
+.wn-pv img {
+  position: absolute; left: 50%; top: 50%; width: 88%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 0;
+  border-radius: 8px; background: #fff; opacity: 0;
+  box-shadow: 0 0 0 1px rgba(35, 33, 30, .07), 0 12px 28px -8px rgba(35, 33, 30, .26), 0 4px 12px -6px rgba(35, 33, 30, .14);
+  transform: translate(-50%, -50%); transition: opacity .16s var(--wn-ease);
+}
+.wn-pv img.act { opacity: 1; }
+.wn.wn-snap .wn-pv img { transition: none; }
+/* on opening the picture settles: it rises 6px and grows from 97% as the card lands */
+.wn-pv .wn-in { position: absolute; inset: 0; transition: transform .32s cubic-bezier(.2, .8, .2, 1), opacity .32s cubic-bezier(.2, .8, .2, 1); }
+.wn:not(.on) .wn-in { transform: translateY(6px) scale(.97); opacity: .7; transition-delay: .15s; transition-duration: 0s; }
+/* the Work link: a small chevron that turns over while the card is open, and the link keeps its hover fill */
+.sh-nav a.wn-a { gap: 4px; }
+.wn-chev { width: 10px; height: 10px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; opacity: .6; transition: transform .2s var(--wn-ease); }
+.sh-nav a.wn-a[aria-expanded="true"] { background: var(--sh-hover); }
+.sh-nav a.wn-a[aria-expanded="true"] .wn-chev { transform: rotate(180deg); }
+/* no room for the card: Work is a plain link again */
+@media (max-width: 859px) { .wn, .wn-chev { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .wn, .wn.on, .wn-pv img, .wn-pv .wn-in, .wn:not(.on) .wn-in, .wn-chev, .sh .wn a.wn-i { transition: none; }
+  .wn, .wn:not(.on) .wn-in { transform: none; opacity: 1; }
+  .wn:not(.on) { opacity: 0; }
+  .sh-nav a.wn-a[aria-expanded="true"] .wn-chev { transform: rotate(180deg); }
+}
+@media (forced-colors: active) {
+  .wn-card { border: 1px solid CanvasText; }
+  .sh .wn a.wn-i.act { outline: 1px solid LinkText; }
+}
