@@ -76,6 +76,89 @@
     gal.addEventListener('scroll', sync, { passive: true });
     addEventListener('resize', sync);
     sync();
+
+    // timed dots, as on apple.com: each stop fills its dot, then the row moves on by itself
+    const DUR = 6000, cards = $$('.card', gal);
+    if (cards.length < 2) return;
+    const name = (gal.getAttribute('aria-label') || 'highlights').toLowerCase();
+    const tm = document.createElement('div');
+    tm.className = 'gal-tm';
+    tm.innerHTML = '<div class="gal-dots"></div><button type="button" class="gal-pp"><svg viewBox="0 0 18 18" aria-hidden="true"></svg></button>';
+    gal.after(tm);
+    const dotsEl = tm.firstChild, pp = tm.lastChild, ico = pp.firstChild;
+    const ICON = {
+      pause: '<path d="M6 4v10M12 4v10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',
+      play: '<path d="M6 3.6v10.8a.6.6 0 0 0 .9.5l8.4-5.4a.6.6 0 0 0 0-1L6.9 3.1a.6.6 0 0 0-.9.5Z" fill="currentColor"/>',
+      replay: '<path d="M4.2 9.6A5 5 0 1 0 6 5.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M4.8 2.6 5.6 5.6l3-.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+    };
+    let stops = [], dots = [], idx = 0, t = 0, playing = !still.matches, done = false, seen = false, inView = false, auto = 0, last = 0, raf = 0;
+    // where the row can come to rest: a card at the left edge, or the end of the row
+    const measure = () => {
+      const max = gal.scrollWidth - gal.clientWidth, pad = parseFloat(getComputedStyle(gal).scrollPaddingLeft) || 0, g = gal.getBoundingClientRect().left;
+      const s = [];
+      cards.forEach((c) => { const x = Math.round(clamp(c.getBoundingClientRect().left - g + gal.scrollLeft - pad, 0, max)); if (!s.length || x - s[s.length - 1] > 2) s.push(x); });
+      return s;
+    };
+    const near = () => stops.reduce((b, x, i) => (Math.abs(x - gal.scrollLeft) < Math.abs(stops[b] - gal.scrollLeft) ? i : b), 0);
+    const paint = () => {
+      dots.forEach((d, i) => { d.classList.toggle('on', i === idx); if (i === idx) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
+      dots[idx]?.style.setProperty('--p', clamp(t / DUR));
+      const k = done ? 'replay' : playing ? 'pause' : 'play';
+      ico.innerHTML = ICON[k];
+      pp.setAttribute('aria-label', `${k[0].toUpperCase() + k.slice(1)} ${name}`);
+    };
+    const build = () => {
+      stops = measure();
+      tm.hidden = stops.length < 2;
+      if (dots.length !== stops.length) {
+        dotsEl.innerHTML = stops.map((_, i) => `<button type="button" aria-label="Show ${name} ${i + 1} of ${stops.length}"><i></i></button>`).join('');
+        dots = [...dotsEl.children];
+        dots.forEach((d, i) => d.addEventListener('click', () => go(i)));
+      }
+      idx = Math.min(near(), stops.length - 1);
+      paint();
+    };
+    // a move the page makes itself: the scroll it causes must not read as the visitor taking over
+    const go = (i) => {
+      idx = i; t = 0; done = false; auto = performance.now() + 900;
+      gal.scrollTo({ left: stops[i], behavior: still.matches ? 'auto' : 'smooth' });
+      paint(); loop();
+    };
+    const tick = (now) => {
+      raf = 0;
+      if (!playing || !inView || tm.hidden) return;
+      t += Math.min(now - (last || now), 100); last = now;
+      if (t >= DUR) {
+        if (idx < stops.length - 1) return go(idx + 1);
+        t = DUR; playing = false; done = true; paint(); return;
+      }
+      dots[idx].style.setProperty('--p', t / DUR);
+      raf = requestAnimationFrame(tick);
+    };
+    const loop = () => { if (!raf && playing && inView) { last = 0; raf = requestAnimationFrame(tick); } };
+    const hold = () => { if (playing) { playing = false; paint(); } };
+    pp.addEventListener('click', () => {
+      if (done) { playing = true; go(0); return; }
+      playing = !playing; paint(); loop();
+    });
+    prev.addEventListener('click', () => { t = 0; });
+    next.addEventListener('click', () => { t = 0; });
+    // a swipe, a wheel across, or the arrow keys: the visitor is reading, so the timer stops
+    gal.addEventListener('pointerdown', hold, { passive: true });
+    gal.addEventListener('wheel', (e) => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) hold(); }, { passive: true });
+    gal.addEventListener('keydown', (e) => { if (e.key.startsWith('Arrow') || e.key === 'Home' || e.key === 'End') hold(); });
+    gal.addEventListener('scroll', () => {
+      if (performance.now() < auto) return;
+      const i = near();
+      if (i !== idx) { idx = i; t = 0; done = false; paint(); }
+    }, { passive: true });
+    addEventListener('resize', build);
+    new IntersectionObserver(([e]) => {
+      inView = e.isIntersecting;
+      if (inView && !seen) { seen = true; t = 0; }
+      if (inView) loop();
+    }, { threshold: .5 }).observe(gal);
+    build();
   });
 
   // ---------- statement: split into words ----------
@@ -158,6 +241,9 @@
   const zooms = $$('.zm');
   const stms = $$('.stm').map((el) => ({ el, w: $$('.w', el) }));
   const bas = $$('.ba').map((el) => ({ el, f: el.querySelector('.ba-f'), tb: el.querySelector('.ba-tag.b'), ta: el.querySelector('.ba-tag.a') }));
+  // During the call: the pinned stage, the laptop that rises and pulls back, and the clip the scroll runs
+  const laEl = document.querySelector('.la-hero');
+  const la = laEl && { el: laEl, st: laEl.querySelector('.la-st'), lap: laEl.querySelector('.la-lap'), lid: laEl.querySelector('.la-lid'), scr: laEl.querySelector('.la-scr'), txt: laEl.querySelector('.la-ht'), cta: laEl.querySelector('.la-cta'), v: laEl.querySelector('.la-vid'), loop: laEl.querySelector('.la-loop'), want: 0 };
   const seqs = $$('.seq').map((el) => ({
     el, m: el.querySelector('.seq-m'), fr: $$('.fr', el), steps: $$('.step', el), dots: $$('.seq-dots i', el), on: -1,
   }));
@@ -180,8 +266,51 @@
     stms.forEach((s) => { const d = s.el.classList.contains('torn') ? s.el.querySelector('.tear').offsetHeight * .55 : 0; s.t = top(s.el) + d; s.h = s.el.offsetHeight - d; });
     bas.forEach((b) => { b.t = top(b.el); b.h = b.el.offsetHeight; });
     seqs.forEach((q) => { q.c = q.steps.map((s) => top(s) + s.offsetHeight / 2); });
+    if (la) {
+      // the run starts the moment the stage pins, with the heading in the middle of the window: no dead scroll before the call comes up
+      la.t = top(la.el); la.h = Math.max(1, la.el.offsetHeight - vh);
+      la.el.parentElement.style.setProperty('--la-top', `${Math.max(0, Math.round(top(la.el) - top(la.el.parentElement)))}px`);
+      // untransformed sizes: where the screen sits in the laptop, and how far the laptop sits from the stage's centre
+      const lw = la.lap.offsetWidth, sw = la.scr.offsetWidth, sh = la.scr.offsetHeight;
+      // measured against the stage, which always spans the whole window, not the laptop's own wrapper
+      const sy = la.scr.offsetTop + la.lid.offsetTop + sh / 2, st = la.st, ly = la.lap.offsetTop + la.lap.parentElement.offsetTop;
+      la.lap.style.transformOrigin = `${lw / 2}px ${sy}px`;
+      // full screen: the call covers a landscape window; on a phone held upright it spans the width
+      const vw = st.clientWidth;
+      la.S = Math.max(vw / sw, vh / sh) * 1.01;
+      la.dy = vh / 2 - (ly + sy);
+      // until it pulls back, only the screen shows: the clip is cut to the screen, then opens to the whole laptop
+      const sx = la.scr.offsetLeft, st0 = la.scr.offsetTop;
+      la.cut = [st0, lw - sx - sw, la.lap.offsetHeight - st0 - sh, sx];
+    }
   };
 
+  // one seek at a time: a new one starts only when the last has landed, always toward the latest target
+  // scroll → clip time. Each stretch runs 1:1 with the scroll; the clip's own zooms (1.3–2.0s in, 15.2–15.95s out) get a stretch each, so they move as slowly as the hand
+  const LA_K = [[0, 0], [.22, 1.3], [.32, 2], [.42, 15.2], [.5, 15.95], [.86, 21.15]];
+  const scrub = () => {
+    const v = la.v;
+    if (!v.seeking && Math.abs(v.currentTime - la.want) > .02) v.currentTime = la.want;
+  };
+  if (la) {
+    la.v.addEventListener('seeked', scrub);
+    la.v.addEventListener('loadedmetadata', () => { measure(); paint(ys); });
+    // both clips come down whole the moment the page opens, behind the loading screen: seeking never waits on the network,
+    // and the laptop's clip is decoded and parked on its first frame before the visitor ever reaches it, so it plays the instant the shrink ends
+    const blob = (src) => fetch(src).then((r) => (r.ok ? r.blob() : Promise.reject())).then((b) => URL.createObjectURL(b)).catch(() => src);
+    const v = la.v, lp = la.loop;
+    blob(v.dataset.src).then((u) => {
+      v.src = u;
+      // iOS paints a seeked frame only once the clip has been started, so start it and stop it straight away
+      v.play().then(() => { v.pause(); scrub(); }).catch(() => {});
+    });
+    lp.addEventListener('loadeddata', () => {
+      lp.currentTime = 5.3;
+      lp.play().then(() => { if (!la.play) lp.pause(); }).catch(() => {});
+      if (la.set) lp.classList.add('on');
+    }, { once: true });
+    blob(lp.dataset.src).then((u) => { lp.src = u; lp.load(); });
+  }
   const paint = (y) => {
     tears.forEach((t) => tearAt(t, scrollY));
     if (prog) prog.style.transform = `scaleX(${clamp(y / Math.max(1, docH - vh))})`;
@@ -215,6 +344,32 @@
       b.f.style.setProperty('--x', x.toFixed(2) + '%');
       b.tb.style.opacity = clamp(x / 12); b.ta.style.opacity = clamp((100 - x) / 12);
     });
+    if (la && moving) {
+      const p = clamp((y - la.t) / la.h);
+      // the call comes up from the bottom like scenery behind the words: full-bleed, feathered, drifting up a little
+      // rise 0–.2 · heading clears .1–.22 · the clip's zoom into the panel .22–.32 · the answer .32–.42 · its zoom back out .42–.5 · into the laptop .5–.86 · the laptop plays on
+      const io = (t) => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+      const r = ease(clamp(p / .2)), z = io(clamp((p - .5) / .36));
+      const sc = la.S + (1 - la.S) * z, ty = la.dy * (1 - z) + (1 - r) * vh * .18;
+      la.lap.style.transform = `translate3d(0, ${ty.toFixed(1)}px, 0) scale(${sc.toFixed(4)})`;
+      const k = 1 - clamp(z * 3);
+      la.lap.style.clipPath = k ? `inset(${la.cut.map((c) => (c * k).toFixed(1) + 'px').join(' ')} round ${(4 * k).toFixed(1)}px)` : 'none';
+      const a = -30 + 130 * r;
+      la.lap.style.maskImage = la.lap.style.webkitMaskImage = r < 1 ? `linear-gradient(to top, #000 ${a.toFixed(1)}%, transparent ${(a + 30).toFixed(1)}%)` : '';
+      const f = clamp((p - .1) / .12);
+      la.scr.style.setProperty('--dim', (.9 * (1 - f)).toFixed(3));
+      la.txt.style.opacity = (1 - f).toFixed(3); la.txt.style.visibility = f < 1 ? '' : 'hidden';
+      la.st.style.setProperty('--bd', (1 - clamp((z - .35) / .45)).toFixed(3));
+      const c = clamp((z - .8) / .2);
+      la.cta.style.opacity = c.toFixed(3); la.cta.style.visibility = c ? '' : 'hidden';
+      // full screen, the scroll runs the zoomed edit: into the panel for the pricing answer, then back out to the whole call before the shrink.
+      // once the laptop settles, the desktop clip takes over and plays on by itself, starting where the Salesforce answer lands
+      const v = la.v, lp = la.loop, set = p >= .86, play = set && y < la.t + la.h + vh * 1.5;
+      if (set !== la.set) { la.set = set; lp.classList.toggle('on', set && lp.readyState >= 2); if (set && lp.readyState >= 1) lp.currentTime = 5.3; }
+      if (play !== la.play) { la.play = play; if (play) lp.play().catch(() => {}); else lp.pause(); }
+      // the wide opening holds while the heading reads; the shrink ends on the clip's last frame, the loop's 5.3s
+      if (v.duration) { let i = 1; while (i < LA_K.length - 1 && p > LA_K[i][0]) i++; const [p0, t0] = LA_K[i - 1], [p1, t1] = LA_K[i]; la.want = t0 + (t1 - t0) * clamp((p - p0) / (p1 - p0)); scrub(); }
+    }
     seqs.forEach((q) => {
       let on = 0;
       q.c.forEach((c, i) => { if (c < y + vh * .72) on = i; });
@@ -226,17 +381,20 @@
     });
   };
 
-  // critically damped spring toward the real scroll position (response .22 s)
+  // critically damped spring toward the real scroll position (response .22 s; .45 s through the call)
   const W = 2 * Math.PI / .22;
+  // the call and the laptop glide: a slower spring (.45 s) while that stage is pinned, so a wheel's steps read as one smooth move
+  const WLA = 2 * Math.PI / .45;
+  const spring = (to) => (la && to > la.t - vh * .5 && to < la.t + la.h + vh * .5 ? WLA : W);
   let ys = scrollY, vs = 0, last = 0, raf = 0;
   const frame = (t) => {
     const dt = Math.min(.05, last ? (t - last) / 1000 : 1 / 60); last = t;
     const to = scrollY;
     if (still.matches) { ys = to; vs = 0; }
     else {
-      const x0 = ys - to, e = Math.exp(-W * dt);
-      const x = (x0 + (vs + W * x0) * dt) * e;
-      vs = (vs - W * (vs + W * x0) * dt) * e;
+      const w = spring(to), x0 = ys - to, e = Math.exp(-w * dt);
+      const x = (x0 + (vs + w * x0) * dt) * e;
+      vs = (vs - w * (vs + w * x0) * dt) * e;
       ys = to + x;
     }
     paint(ys);
