@@ -1,0 +1,176 @@
+/* ---------- phones: the sketchbook becomes an order pad ----------
+   Bound at the top like a waiter's pad, one sheet per project, perforated between sheets,
+   each project's case study on the tear-off stub at its foot. Plain page scroll, no camera. */
+html.pad { scroll-behavior: smooth; scroll-padding-top: calc(60px + env(safe-area-inset-top, 0px)); }
+@media (prefers-reduced-motion: reduce) { html.pad { scroll-behavior: auto; } }
+html.pad .view, html.pad .track { display: none; }
+html.pad .tb-follow, html.pad .tb-zoom { display: none; }
+
+.pd {
+  --pd-x: 18px;
+  position: relative; width: min(100% - 24px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px), 520px);
+  margin: calc(48px + env(safe-area-inset-top, 0px) + 18px) auto calc(36px + env(safe-area-inset-bottom, 0px));
+}
+
+/* the binding: a strip of board, two staples through it */
+.pd-bind {
+  position: relative; z-index: 2; height: 30px; border-radius: 8px 8px 2px 2px; background-color: var(--board);
+  background-image: var(--noise), repeating-linear-gradient(90deg, rgba(0,0,0,.09) 0 1px, transparent 1px 3px), linear-gradient(180deg, rgba(255,255,255,.08), rgba(0,0,0,.18));
+  box-shadow: 0 1px 1px rgba(0,0,0,.2), 0 8px 14px -8px rgba(40,28,15,.5);
+}
+.pd-bind::before, .pd-bind::after {
+  content: ""; position: absolute; top: 12px; width: 40px; height: 5px; border-radius: 3px;
+  background: linear-gradient(180deg, #f2f0ec, #a9a49b 60%, #7d786f); box-shadow: 0 1px 1px rgba(0,0,0,.45);
+}
+.pd-bind::before { left: 22%; } .pd-bind::after { right: 22%; }
+
+/* the pad's cover: the same cloth board and name label as the book */
+.pd-cover {
+  position: relative; padding: 22px var(--pd-x) 26px; background-color: var(--board);
+  background-image: var(--noise), repeating-linear-gradient(0deg, rgba(255,255,255,.035) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgba(0,0,0,.09) 0 1px, transparent 1px 3px);
+  box-shadow: inset 0 -2px 0 rgba(0,0,0,.3), 0 10px 20px -10px rgba(40,28,15,.4);
+}
+.pd .label { position: relative; left: auto; right: auto; top: auto; }
+.pd-cover .sticky.cover-note { position: relative; right: auto; bottom: auto; width: 150px; height: 150px; aspect-ratio: auto; margin: 22px 6px 0 auto; padding: 14px 14px 12px; }
+.pd-cover .sticky.cover-note p { font-size: 27px; line-height: .95; }
+
+/* sheets: paper, ruled faintly, perforated where they tear from the one above */
+.pd-sh {
+  position: relative; padding: 24px var(--pd-x) 28px; background-color: var(--paper);
+  box-shadow: 0 1px 1px rgba(0,0,0,.06), 0 14px 24px -18px rgba(40,28,15,.35);
+}
+.pd-sh::after { content: ""; position: absolute; inset: 0; background: var(--noise); opacity: .1; mix-blend-mode: multiply; pointer-events: none; }
+.pd-sh + .pd-sh, .pd-cover + .pd-sh { margin-top: 0; }
+.pd-sh::before, .pd-stub::before {
+  content: ""; position: absolute; left: 0; right: 0; top: -3px; height: 6px; z-index: 1;
+  background: radial-gradient(circle at 4px 3px, var(--desk) 1.7px, transparent 2.2px) 0 0 / 9px 6px repeat-x;
+}
+.pd-cover + .pd-sh::before { display: none; }
+/* the sheet under the cover: tucked under the binding's shadow */
+.pd-cover + .pd-sh { box-shadow: inset 0 14px 14px -14px rgba(40,28,15,.35), 0 14px 24px -18px rgba(40,28,15,.35); }
+
+/* the last sheets peeking out under the pad, then its board back */
+.pd-base { position: relative; height: 14px; }
+.pd-base::before, .pd-base::after { content: ""; position: absolute; top: 0; border-radius: 0 0 3px 3px; }
+.pd-base::before { left: 3px; right: 3px; height: 5px; background: #efeadf; box-shadow: 0 1px 1px rgba(0,0,0,.1); }
+.pd-base::after { left: 6px; right: 6px; top: 5px; height: 7px; background: var(--board); box-shadow: 0 6px 10px -4px rgba(40,28,15,.45); }
+
+/* the inside cover, as a sheet: who the pad belongs to */
+.pd-ep { display: flex; flex-direction: column; }
+.pd-ep .polaroid { margin: 14px 0 16px 10px; width: 176px; }
+.pd-ep .polaroid img { width: 158px; height: 124px; }
+.pd-ep .ep-note { font-size: 23px; }
+.pd-ep .ep-note.small { font-size: 20px; }
+.pd-ep .ep-found { margin-top: 12px; padding-top: 12px; }
+.pd-ep .ep-found a { display: flex; align-items: center; min-height: 44px; font-size: 22px; }
+
+/* the contents page, exactly as in the book */
+.pd-pg { padding: 0; aspect-ratio: 400 / 556; container-type: inline-size; }
+.pd-pg .pg { position: absolute; inset: 0; }
+
+/* a project sheet's head: when, its number, its name */
+.pd-top { display: flex; justify-content: space-between; align-items: baseline; margin: 0 0 6px; }
+.pd-when { font: 400 12px/1.3 var(--font); color: var(--muted); }
+.pd-no { font: 600 20px/1 var(--font); color: var(--me); font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+.pd-t { margin: 0 0 22px; font: 600 26px/1.12 var(--font); letter-spacing: -.02em; color: var(--ink); text-wrap: balance; }
+
+/* frames: the whole frame is a button that opens the picture full screen */
+.pd-fr {
+  appearance: none; display: block; width: 100%; margin: 0 0 26px; padding: 0; border: 0; background: none; text-align: left;
+  font: inherit; color: inherit; cursor: zoom-in; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.pd-mat {
+  position: relative; display: block; overflow: hidden; padding: 10px; border-radius: 2px; background: var(--mat, #fff);
+  box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 6px 18px rgba(40,28,15,.08); transition: transform .14s ease-out;
+}
+.pd-fr:active .pd-mat { transform: scale(.985); }
+.pd-mat img, .pd-mat video { display: block; width: 100%; height: 100%; object-fit: contain; background: var(--mat, #fff); }
+.pd-mat.bleed { padding: 0; }
+.pd-mat.bleed video { object-fit: cover; }
+.pd-mat.bl-b { padding-bottom: 0; }
+.pd-mat.bl-b img { object-position: bottom; }
+.pd-cap { display: flex; align-items: flex-start; gap: 12px; margin-top: 9px; }
+.pd-cap > span { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.pd-ck { font: 400 12px/1.3 var(--font); color: var(--muted); }
+.pd-cn { font: 500 15px/1.3 var(--font); color: var(--ink); }
+.pd-cs { margin-top: 3px; font: 400 14px/1.45 var(--font); color: var(--muted); text-wrap: pretty; }
+.pd-cap svg { flex: none; width: 16px; height: 16px; margin-top: 1px; fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.pd-fr:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; border-radius: 4px; }
+
+/* sticky notes stuck on the sheet, alternating sides */
+.pd .sticky { position: relative; width: 58%; height: auto; aspect-ratio: 1; padding: 16px 16px 14px; margin: 4px 4px 30px; }
+.pd .sticky.pd-r { margin-left: auto; }
+.pd .sticky p { font-size: 29px; line-height: .98; }
+.pd .sticky .by { font-size: 12px; }
+.pd .sticky.q { width: auto; aspect-ratio: auto; margin: 4px 10px 30px; padding: 18px 18px 22px; }
+.pd .q-by { gap: 12px; }
+.pd .q-by img { width: 44px; height: 44px; box-shadow: 0 0 0 2px rgba(255,255,255,.7); }
+.pd .q-by span { font-size: 12px; gap: 2px; }
+.pd .q-by b { font-size: 14px; }
+.pd .sticky.q p { margin-top: 14px; font-size: 22px; line-height: 1.18; }
+/* the stickers slapped on the quotes, off their lower corner, clear of the words */
+.pd .stk { width: 50px; right: -12px; bottom: -20px; left: auto; top: auto; }
+.pd .sticky.q:has(.stk) { padding-bottom: 38px; }
+
+/* pencil notes in the margin */
+.pd-pen { margin: -12px 6px 26px auto; width: max-content; max-width: 100%; font-size: 25px; line-height: 1.05; color: var(--graphite); transform: rotate(-2deg); }
+
+/* the tear-off stub: the way into the case study */
+.pd-stub { position: relative; margin: 8px calc(-1 * var(--pd-x)) -28px; padding: 18px var(--pd-x) 20px; }
+.pd-go {
+  display: flex; align-items: center; justify-content: center; gap: 6px; height: 48px; border-radius: 12px;
+  background: var(--ink); color: #fff; font: 500 15px/1 var(--font); text-decoration: none; touch-action: manipulation;
+  transition: transform .12s ease-out, background-color .15s;
+}
+.pd-go:active { transform: scale(.97); }
+@media (hover: hover) and (pointer: fine) { .pd-go:hover { background: var(--me); } }
+.pd-go:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+
+/* other work: the folders from the canvas, drawn at the sheet's width (pad.js sets the zoom) */
+.pd .fr.fold { position: relative; width: 1140px; height: 1320px; margin: 0 0 24px; cursor: pointer; }
+.pd .fr::before { content: none; }
+.pd .fold-tag { font-size: 40px; }
+.pd .fold-front p { font-size: 46px; }
+
+/* notes from the team */
+.pd .cmt { width: auto; margin: 0 0 14px; padding: 16px 18px 18px; border-radius: 18px 18px 18px 4px; }
+.pd .cmt figcaption { gap: 12px; }
+.pd .cmt .av { width: 44px; height: 44px; }
+.pd .cmt figcaption span { font-size: 12px; gap: 2px; }
+.pd .cmt figcaption b { font-size: 14px; }
+.pd .cmt blockquote { margin-top: 12px; font-size: 16px; line-height: 1.45; }
+
+/* say hello */
+.pd-hi .hi-k { font-size: 12px; }
+.pd-hi .hi-say { display: inline-block; margin-top: 10px; font-size: 60px; line-height: .95; }
+.pd-hi .hi-sub { margin-top: 12px; font-size: 25px; line-height: 1.05; }
+.pd-hi .hi-links { margin: 22px 0 30px; gap: 8px; }
+.pd-hi .hi-btn { display: inline-flex; align-items: center; height: 44px; padding: 0 16px; border-radius: 12px; font-size: 15px; touch-action: manipulation; }
+.pd-hi .hi-btn:active { transform: scale(.97); }
+.pd-hi .sticky { width: 68%; aspect-ratio: auto; min-height: 200px; margin-bottom: 8px; }
+.pd-hi .sticky p { font-size: 27px; margin-bottom: 16px; }
+
+/* full screen: one picture, pinch to zoom, tap the cross or swipe back to close */
+.pd-lb {
+  position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; justify-content: center;
+  padding: calc(56px + env(safe-area-inset-top, 0px)) calc(12px + env(safe-area-inset-right, 0px)) calc(20px + env(safe-area-inset-bottom, 0px)) calc(12px + env(safe-area-inset-left, 0px));
+  background: rgba(24,22,19,.98); opacity: 0; transition: opacity .2s ease-out; overscroll-behavior: contain;
+}
+.pd-lb[hidden] { display: none; }
+.pd-lb.open { opacity: 1; }
+.pd-lb-m { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; transform: scale(.96); transition: transform .28s cubic-bezier(.2,.8,.2,1); }
+.pd-lb.open .pd-lb-m { transform: none; }
+.pd-lb-m img, .pd-lb-m video { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; border-radius: 4px; background: var(--mat, #fff); }
+.pd-lb-c { margin: 14px 4px 0; display: flex; flex-direction: column; gap: 3px; color: #f5f3ef; }
+.pd-lb-c .pd-ck { color: #a39e96; }
+.pd-lb-c .pd-cn { color: #f5f3ef; }
+.pd-lb-x {
+  position: absolute; top: calc(6px + env(safe-area-inset-top, 0px)); right: calc(6px + env(safe-area-inset-right, 0px));
+  appearance: none; border: 0; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+  background: rgba(255,255,255,.12); color: #fff; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.pd-lb-x:active { transform: scale(.94); }
+.pd-lb-x svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.pd-lb-x:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+html.pd-lock, html.pd-lock body { overflow: hidden; }
+@media (prefers-reduced-motion: reduce) { .pd-lb-m { transition: none; transform: none; } .pd-mat, .pd-go { transition: none; } }

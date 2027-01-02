@@ -286,6 +286,15 @@ main { display: block; }
 .m.pad.sm img { max-height: 240px; }
 .zm { transform-origin: 50% 100%; will-change: transform; }
 .fc { margin: 16px 0 0; font-size: 14px; color: var(--ink-2); text-align: center; }
+/* each illustration says what it shows in pencil, inside its own frame, so a visitor reads it with the picture, not under it */
+.fh { margin: 0; font: 600 clamp(22px, 2vw, 28px)/1.35 "Hand", cursive; color: var(--ink); text-align: center; text-wrap: balance; rotate: -1deg; filter: url(#graphite); }
+.m.pad { gap: clamp(16px, 2vw, 24px); }
+.m > .fh { padding: 20px 24px 24px; }
+.m.pad > .fh { padding: 0; }
+.g2 .m.pad:has(> .fh) { grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); }
+.stack.hw { gap: clamp(20px, 2.4vw, 32px); }
+.stack.hw .sk { display: grid; gap: 8px; }
+.stack.hw .fh { text-align: left; font-size: clamp(20px, 1.8vw, 26px); transform-origin: 0 50%; }
 .f { margin-block: 0; }
 .f.wide { margin-inline: auto; }
 .g2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
@@ -337,6 +346,22 @@ main { display: block; }
 .gal-ctl button:active { transform: scale(.94); }
 .gal-ctl button:disabled { opacity: .35; cursor: default; }
 .gal-ctl svg { width: 18px; height: 18px; }
+/* timed dots under the row: the current dot stretches and fills while its card is up, then the row moves on */
+.gal-tm { display: flex; justify-content: center; align-items: center; gap: 16px; margin-top: 8px; }
+.gal-tm[hidden] { display: none; }
+.gal-dots { display: flex; align-items: center; height: 56px; padding: 0 8px; border-radius: 28px; background: color-mix(in srgb, var(--ink) 9%, transparent); }
+.gal-dots button, .gal-pp { appearance: none; border: 0; margin: 0; cursor: pointer; color: var(--ink); -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.gal-dots button { display: grid; place-items: center; height: 56px; padding: 0 8px; background: none; }
+.gal-dots i { position: relative; display: block; width: 8px; height: 8px; border-radius: 4px; overflow: hidden; background: color-mix(in srgb, var(--ink) 28%, transparent); transition: width .4s var(--ease), background .25s; }
+.gal-dots i::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 100%; border-radius: inherit; background: var(--ink); transform: scaleX(0); transform-origin: 0 50%; }
+.gal-dots .on i { width: 48px; }
+.gal-dots .on i::after { transform: scaleX(var(--p, 0)); }
+@media (hover: hover) and (pointer: fine) { .gal-dots button:not(.on):hover i { background: color-mix(in srgb, var(--ink) 48%, transparent); } }
+.gal-dots button:focus-visible { outline: 2px solid var(--acc); outline-offset: -8px; border-radius: 12px; }
+.gal-pp { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: color-mix(in srgb, var(--ink) 9%, transparent); transition: background .2s, transform .1s ease-out; }
+@media (hover: hover) and (pointer: fine) { .gal-pp:hover { background: color-mix(in srgb, var(--ink) 14%, transparent); } }
+.gal-pp:active { transform: scale(.94); }
+.gal-pp svg { width: 18px; height: 18px; }
 
 /* ---------- accent numbers ---------- */
 .gt { color: var(--acc); }
@@ -586,17 +611,58 @@ main { display: block; }
 @media (prefers-reduced-transparency: reduce) {
 }
 
-/* During the call opens like the rams section: the demo plays behind the heading and fades out before the words */
-.la-hero { --vh: min(100svh, 920px); position: relative; z-index: 1; }
-.torn .la-hero { margin-top: calc(var(--tear-d, 55svh) - 100svh - 150px); }
-@media (prefers-reduced-motion: reduce) { .torn .la-hero { margin-top: 0; } }
-/* about three-quarters of the clip shows in full; it fades over the last quarter, and the words start where it has all but gone */
-.la-bg { display: block; width: 100%; height: var(--vh); min-height: 560px; object-fit: cover; object-position: 50% 30%; filter: brightness(.85);
-  --fade: linear-gradient(180deg, rgba(0, 0, 0, .3), rgba(0, 0, 0, .8) 3%, #000 6%, #000 72%, rgba(0, 0, 0, .86) 76%, rgba(0, 0, 0, .62) 80%, rgba(0, 0, 0, .38) 84%, rgba(0, 0, 0, .2) 88%, rgba(0, 0, 0, .08) 92%, rgba(0, 0, 0, .03) 96%, transparent);
-  -webkit-mask-image: var(--fade); mask-image: var(--fade); }
-.la-ht { position: relative; width: min(1120px, var(--wide)); margin: calc(var(--vh) * -.04) auto 0; text-align: center; }
+/* During the call, told like apple.com's performance film: the heading waits alone, the call rises over it
+   and fills the screen, then the view pulls back until the call is playing on a laptop; the scroll runs the clip */
+.la-hero { position: relative; height: 300svh; }
+/* the tear opens straight onto the call's black, not the grained paper: solid black from the section's top down to the stage */
+#live-assist { background: linear-gradient(#0b0b0c, #0b0b0c) 0 0 / 100% calc(var(--la-top, 45svh) + 2px) no-repeat, var(--grain), var(--dots) 0 0 / 24px 24px, var(--bg); }
+/* under the tear, so the sheet rips open onto the heading */
+.torn .la-hero { margin-top: calc(-1 * var(--tear-d, 55svh)); }
+.la-st { position: sticky; top: 0; height: 100svh; overflow: hidden; display: grid; place-items: center; padding-top: var(--bar); }
+/* until the call has become a laptop, the stage is the call's own black, the same as the bezel; it fades to the paper as the laptop settles */
+.la-st::before { content: ""; position: absolute; inset: 0; background: #0b0b0c; opacity: var(--bd, 1); pointer-events: none; }
+.la-ht, .la-rest { grid-area: 1 / 1; }
+/* the laptop, with the demo button under it that arrives once the laptop has settled */
+/* --lw is the lid's width at rest, sized so lid, base and the button under it fit below the chapter bar */
+.la-rest { position: relative; --lw: min(1000px, 88vw, calc((100svh - var(--bar) - 208px) * 1.47)); display: flex; flex-direction: column; align-items: center; }
+.la-cta { margin-top: max(56px, calc(var(--lw) * .08 + 16px)); }
+.la-cta .la-play { margin-top: 0; }
+/* the heading stays on top while the call comes up behind it like scenery */
+.la-ht { position: relative; z-index: 1; width: min(1120px, var(--wide)); text-align: center; }
 .la-ht .lede { margin-left: auto; margin-right: auto; }
-@media (max-width: 760px) { .la-hero { --vh: 72svh; } .la-bg { min-height: 0; } }
+/* the laptop: --lw is the lid's width at rest, sized so lid and base fit under the chapter bar */
+.la-lap {
+  position: relative; width: var(--lw); will-change: transform;
+}
+.la-lid {
+  position: relative; padding: calc(var(--lw) * .024) calc(var(--lw) * .024) calc(var(--lw) * .034);
+  border-radius: calc(var(--lw) * .028) calc(var(--lw) * .028) calc(var(--lw) * .008) calc(var(--lw) * .008);
+  background: #0b0b0c; box-shadow: inset 0 0 0 1px #2c2c2e, 0 0 0 calc(var(--lw) * .0025) #5b5b60, 0 0 0 calc(var(--lw) * .004) #1d1d1f;
+}
+/* the camera, a dot in the top bezel */
+.la-lid::before { content: ""; position: absolute; top: calc(var(--lw) * .0095); left: 50%; width: calc(var(--lw) * .0055); aspect-ratio: 1; border-radius: 50%; background: #1f2430; box-shadow: 0 0 0 1px #000; translate: -50% 0; }
+.la-scr { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: calc(var(--lw) * .004); background: #000; }
+.la-vid { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* in the laptop the call plays on as it looks on a real desktop, with no zoom: a second clip, framed to match, fades in over the first */
+.la-loop { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .35s var(--ease); }
+.la-loop.on { opacity: 1; }
+/* dim while the words sit over it, then full strength */
+.la-scr::after { content: ""; position: absolute; inset: 0; background: #000; opacity: var(--dim, 0); pointer-events: none; }
+/* the base: a brushed slab wider than the lid, with the thumb notch cut in its front edge */
+.la-base {
+  position: relative; left: -6%; width: 112%; height: calc(var(--lw) * .026);
+  border-radius: 0 0 calc(var(--lw) * .05) calc(var(--lw) * .05) / 0 0 calc(var(--lw) * .02) calc(var(--lw) * .02);
+  background: linear-gradient(180deg, #c6c6cb 0, #8e8e93 14%, #4a4a4e 46%, #2a2a2d 80%, #1a1a1c 100%);
+  box-shadow: 0 calc(var(--lw) * .03) calc(var(--lw) * .05) calc(var(--lw) * -.01) rgba(0, 0, 0, .7);
+}
+.la-base::before { content: ""; position: absolute; top: 0; left: 50%; width: 15%; height: 42%; translate: -50% 0; border-radius: 0 0 calc(var(--lw) * .012) calc(var(--lw) * .012); background: linear-gradient(180deg, #5c5c61, #8a8a8f); }
+.la-base::after { content: ""; position: absolute; left: 4%; right: 4%; bottom: calc(var(--lw) * -.06); height: calc(var(--lw) * .05); border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, .55), transparent); z-index: -1; }
+@media (prefers-reduced-motion: reduce) {
+  .la-hero, .torn .la-hero { height: auto; margin-top: 0; }
+  .la-st::before { display: none; }
+  #live-assist { background: var(--grain), var(--dots) 0 0 / 24px 24px, var(--bg); }
+  .la-st { position: relative; height: auto; overflow: visible; display: flex; flex-direction: column; align-items: center; gap: clamp(48px, 6vw, 80px); padding: var(--bar) 0 0; }
+}
 
 /* Live Assist demo: the same button and dialog as the rams film on the design system page, playing Aurasell's YouTube demo */
 .la-play { display: inline-flex; align-items: center; gap: 8px; margin-top: 28px; min-height: 44px; padding: 0 20px 0 16px; border: 0; border-radius: 980px; background: #fff; color: #1d1d1f; font: 600 15px/1 var(--font); cursor: pointer; transition: background-color .2s var(--ease), transform .12s var(--ease); }

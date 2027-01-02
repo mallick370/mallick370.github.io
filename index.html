@@ -22,7 +22,10 @@
 <link rel="stylesheet" href="sketchbook.css?v=20270101mob5">
 <link rel="stylesheet" href="header.css?v=20270101mob7">
 <link rel="stylesheet" href="work-nav.css?v=20270101wn">
-<link rel="stylesheet" href="transition.css?v=20261231mid">
+<link rel="stylesheet" href="transition.css?v=20270103lk1">
+<link rel="stylesheet" href="pad.css?v=20270102pad2">
+<!-- phones (and phones on their side) get the order pad instead of the canvas; crossing the line reloads -->
+<script>(function(){var q=function(){return matchMedia('(max-width: 819px)').matches||(matchMedia('(pointer: coarse)').matches&&innerHeight<600)},p=q(),t;document.documentElement.classList.toggle('pad',p);addEventListener('resize',function(){clearTimeout(t);t=setTimeout(function(){if(q()!==p)location.reload()},300)})})()</script>
 </head>
 <body>
 <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
@@ -291,7 +294,8 @@
 
 <script src="chrome.js?v=20270101mob1"></script>
 <script src="work-nav.js?v=20270101wn2"></script>
-<script src="sketchbook.js?v=20270101mob4"></script>
+<script src="pad.js?v=20270102pad2"></script>
+<script src="sketchbook.js?v=20270102pad1"></script>
 <script>if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('video[autoplay]').forEach(v=>{v.removeAttribute('autoplay');v.pause()})</script>
 <script async src="https://bestportfolio.in/badge.js" data-portfolio="mayukh-mallick"></script>
 </body>

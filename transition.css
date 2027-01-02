@@ -9,6 +9,9 @@
 }
 .pt.js { animation: none; }
 .pt.busy { pointer-events: auto; }
+/* while the sheet is up the page behind it stays put: no wheel, touch or key scroll reaches it */
+html:has(.pt.busy) { overflow: hidden; }
+.pt.busy { touch-action: none; overscroll-behavior: none; }
 .pt.off { visibility: hidden; }
 .pt svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 /* the joke sits in the middle of the barrel, light on the black card, over a soft dark pool that quiets the rings behind it */

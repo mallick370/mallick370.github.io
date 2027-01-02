@@ -1,6 +1,7 @@
 // Sketchbook: scroll opens a real book, dives into its first page, and that page becomes a design file.
 // One scroll position drives everything; a critically damped spring smooths it, and every motion reads from it.
 (() => {
+  if (document.documentElement.classList.contains('pad')) return; // phones: pad.js draws the order pad instead
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const RM = matchMedia('(prefers-reduced-motion: reduce)');
